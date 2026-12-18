@@ -44,3 +44,12 @@ Screenshots (`qa/screenshots/`, not committed): closed, opened, and top and full
 - The envelope replays once per browser session (`sessionStorage`); a guest who closes the tab sees it again.
 - Landscape phones (844x390) are supported with a side-by-side layout, but the envelope is small there.
 - Hosting must provide an SPA fallback for `/our-story`, `/details`, `/rsvp`.
+
+## Saumya & Animesh personalization (pre-invitation RSVP)
+- Content from the supplied PDF applied across Home, Our Story (welcome + photos), Details, RSVP; layout/artwork unchanged.
+  Scenes are regenerated with `python3 scripts/personalize_scenes.py` (originals kept in `scripts/scenes-orig/`).
+- Photos: 01-07 under `public/assets/photographs/saumya-animesh/` (user-provided; `07-envelope-couple.webp` is the card photo).
+- Map: `https://maps.app.goo.gl/gKgmH5heS2ksLBst8` (supplied by the couple) on the Details map buttons; the link was not resolved or verified here.
+- Year, exact times, address, RSVP deadline and endpoint are unconfirmed: no countdown, no invented details, RSVP form states that replies are not delivered until an endpoint is configured.
+- Results: `tsc` + `vite build` pass. Playwright (chromium + webkit): 77 pass; the "no console errors" test fails in both browsers on GSAP warnings (`[data-heart-fill] not found`) from the separate uncommitted `src/lib/sceneMotion.ts` / `Petals.tsx` work, not from this change. One webkit content test was flaky once and passed on rerun.
+- Visual checks were done at 1440, 390 and 320 only; 1920, 1280 and 768 were not reviewed by eye.

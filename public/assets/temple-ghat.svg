@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 540" fill="#183b42" stroke="#e3b775" stroke-width="1.65" stroke-linejoin="round">
+  <style>
+    @media (prefers-reduced-motion:no-preference) {
+      .flag { transform-origin: 0 -352px; animation: flutter 2.4s ease-in-out infinite alternate }
+      .flame { transform-origin: 0 -7px; animation: glow .76s ease-in-out infinite alternate }
+      .reflection { animation: shimmer 3.7s ease-in-out infinite alternate }
+      .floating { animation: drift 5s ease-in-out infinite alternate }
+      .ripples { stroke-dasharray: 40 18 76 14; animation: water 9s linear infinite }
+    }
+    @keyframes flutter { from { transform: skewY(-6deg) scaleX(.78) } 55% {transform:skewY(6deg) scaleX(.97)} to { transform:skewY(-3deg) scaleX(1.1) } }
+    @keyframes glow { from {transform:scaleY(.8) rotate(-9deg);opacity:.7} to {transform:scaleY(1.45) rotate(8deg)} }
+    @keyframes shimmer { to {opacity:.4; transform:translateX(5px)} }
+    @keyframes drift { to { transform:translate(24px,-5px) } }
+    @keyframes water { to { stroke-dashoffset:-148 } }
+  </style>
+  <defs>
+    <linearGradient id="stone"><stop stop-color="#132e39"/><stop offset=".48" stop-color="#53716a"/><stop offset="1" stop-color="#1c3941"/></linearGradient>
+    <linearGradient id="light" x2="0" y2="1"><stop stop-color="#995235"/><stop offset="1" stop-color="#ffe79e"/></linearGradient>
+    <g id="diya" fill="#ffce6f" stroke="#ffda98">
+      <path d="M-9-5H9Q0 6-9-5Z"/><path class="flame" d="M0-8Q-5-10 1-19Q6-9 0-8" fill="#fff9d3"/>
+    </g>
+    <g id="lamps"><use href="#diya"/><use href="#diya" x="32"/><use href="#diya" x="64"/><use href="#diya" x="96"/><use href="#diya" x="128"/></g>
+    <g id="spire">
+      <path d="M-101 0Q-95-126-24-257H24Q95-126 101 0Z" fill="url(#stone)"/>
+      <path d="M-84 0Q-80-135-20-257M-60 0Q-56-123-14-257M-41 0Q-37-142-9-257M-25 0L-4-257M84 0Q80-135 20-257M60 0Q56-123 14-257M41 0Q37-142 9-257M25 0L4-257" fill="none"/>
+      <path d="M-100-14H100M-98-28H98M-96-42H96M-94-56H94M-91-70H91M-88-84H88M-85-98H85M-81-112H81M-77-126H77M-72-140H72M-68-154H68M-63-168H63M-58-182H58M-52-196H52M-46-210H46M-39-224H39M-33-238H33M-26-252H26"/>
+      <path d="M-23 0L-6-240H6L23 0Z"/><path d="M0-5V-241" stroke-dasharray="6 5" stroke-width="6"/>
+      <path d="M-32-258H32L25-264H-25ZM-35-270H35L28-280H-28Z" fill="#be8748"/>
+      <path d="M-27-274H28" stroke-dasharray="3 4" stroke-width="10"/>
+      <path d="M-16-282L-7-288L-10-296L0-312L10-296L7-288L16-282Z" fill="#ffc562"/>
+      <path d="M0-304V-369" stroke-width="3"/>
+      <path class="flag" d="M1-366Q23-375 50-361T91-354L48-350L65-341Q35-351 1-337Z" fill="#f38735" stroke="#ffbf64"/>
+    </g>
+    <g id="pillar">
+      <path d="M-14 0V-9H-10V-18H-6V-62L-18-74V-80H18V-74L6-62V-18H10V-9H14V0Z" fill="url(#stone)"/>
+      <path d="M-10-18H10M-14-9H14M-8-58H8M-8-53H8M0-21V-50M-12-68H12"/>
+    </g>
+    <g id="hall">
+      <path d="M-108 0V-85H108V0Z"/><path d="M-84 0V-63H84V0Z" fill="url(#light)"/>
+      <use href="#pillar" x="-90"/><use href="#pillar" x="-45"/><use href="#pillar"/><use href="#pillar" x="45"/><use href="#pillar" x="90"/>
+      <path d="M-109-80L-122-92H122L109-80ZM-98-92V-103H98V-92Z"/>
+      <path d="M-93-97H94" stroke-width="5" stroke-dasharray="4 6"/>
+    </g>
+    <g id="mandapa">
+      <use href="#hall"/>
+      <path d="M-110-104L-89-120H-98L-72-136H-80L-51-151H-59L-29-168H-36L0-192L36-168H29L59-151H51L80-136H72L98-120H89L110-104Z" fill="url(#stone)"/>
+      <path d="M-89-120H89M-72-136H72M-51-151H51M-29-168H29M-68-104L0-190L68-104M-32-104L0-190L32-104" fill="none"/>
+      <path d="M-7-190L0-213L7-190Z" fill="#ffcf77"/>
+    </g>
+    <g id="ghat">
+      <use href="#spire" transform="translate(282 322) scale(.62)"/>
+      <use href="#spire" transform="translate(114 302) scale(.78)"/>
+      <use href="#spire" transform="translate(49 320) scale(.4)"/>
+      <use href="#spire" transform="translate(181 320) scale(.4)"/>
+      <use href="#hall" transform="translate(114 390) scale(.92)"/>
+      <use href="#mandapa" transform="translate(298 390) scale(.93)"/>
+      <use href="#mandapa" transform="translate(450 390) scale(.56)"/>
+      <path d="M0 390H516V401H536V412H556V423H576V434H596V445H0"/>
+      <path d="M0 401H516M0 412H536M0 423H556M0 434H576M0 445H640"/>
+      <use href="#lamps" x="21" y="389"/><use href="#lamps" x="182" y="389"/><use href="#lamps" x="346" y="389"/>
+      <use href="#diya" x="511" y="411"/><use href="#diya" x="555" y="433"/>
+    </g>
+  </defs>
+  <g class="reflection" opacity=".23"><use href="#ghat" transform="translate(0 556.25) scale(1 -.25)"/></g>
+  <use href="#ghat"/>
+  <path class="ripples" d="M0 457H630M16 473H132M229 477H367M411 467H531M167 501H322M75 522H125M404 514H583" opacity=".48"/>
+  <g class="floating"><use href="#diya" x="240" y="476"/><use href="#diya" x="460" y="501"/><use href="#diya" x="82" y="514"/></g>
+</svg>

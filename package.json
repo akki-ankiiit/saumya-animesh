@@ -1,5 +1,5 @@
 {
-  "name": "wedding-love-letter",
+  "name": "saumya-animesh",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -8,15 +8,17 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "assets": "python3 scripts/make_assets.py",
     "verify": "python3 scripts/verify_build.py",
     "test": "playwright test"
   },
   "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
     "@fontsource/corinthia": "^5.3.1",
     "@fontsource/cormorant-garamond": "^5.3.1",
-    "@fontsource/italiana": "^5.3.1",
-    "@fontsource/open-sans": "^5.3.1",
+    "@supabase/supabase-js": "^2.120.1",
+    "gsap": "^3.15.1",
+    "jspdf": "^4.2.1",
+    "lucide-react": "^1.94.0",
     "motion": "^15.0.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

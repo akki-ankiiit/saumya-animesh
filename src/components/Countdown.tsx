@@ -1,30 +1,86 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { wedding } from '../data/wedding'
 import { remainingUntil, zonedTimeToUtc } from '../lib/dates'
 
-const target = zonedTimeToUtc(wedding.date.local, wedding.date.timeZone)
+const target = wedding.date.local ? zonedTimeToUtc(wedding.date.local, wedding.date.timeZone) : null
+const endOfWeddingDay = wedding.date.local
+  ? zonedTimeToUtc(`${wedding.date.local.slice(0, 10)}T00:00`, wedding.date.timeZone) + 86400000
+  : 0
 const pad = (n: number) => String(n).padStart(2, '0')
 
-/** Replaces the original's embedded countdown widget; same layout (DD : HH : MM : SS with small captions). */
-export function Countdown() {
-  const [now, setNow] = useState(() => Date.now())
-  useEffect(() => {
-    const id = window.setInterval(() => setNow(Date.now()), 1000)
-    return () => window.clearInterval(id)
-  }, [])
-  const r = remainingUntil(target, now)
-  const { labels, doneText } = wedding.countdown
-  if (r.done) return <p className="cd cd--done" role="status">{doneText}</p>
-  const units = [['days', r.days, String(r.days)], ['hours', r.hours, pad(r.hours)], ['minutes', r.minutes, pad(r.minutes)], ['seconds', r.seconds, pad(r.seconds)]] as const
+function Digit({ value }: { value: string }) {
+  const reel = useRef<HTMLSpanElement>(null)
+  const previous = useRef(value)
+  useLayoutEffect(() => {
+    const el = reel.current!
+    const last = previous.current
+    previous.current = value
+    if (last === value || matchMedia('(prefers-reduced-motion: reduce)').matches || document.hidden) return
+    el.dataset.last = last
+    const roll = el.animate({ transform: ['translateY(-100%)', 'translateY(0)'] }, {
+      duration: 460, easing: 'cubic-bezier(.22,1,.36,1)',
+    })
+    return () => roll.cancel()
+  }, [value])
   return (
-    <div className="cd" role="timer" aria-label={`${r.days} days, ${r.hours} hours, ${r.minutes} minutes until the wedding`}>
-      {units.map(([k, , txt], i) => (
-        <div className="cd__u" key={k}>
-          <span className="cd__n" data-unit={k}>{txt}</span>
-          <span className="cd__l">{labels[k]}</span>
-          {i < 3 && <span className="cd__c" aria-hidden="true">:</span>}
-        </div>
-      ))}
-    </div>
+    <span className="digit">
+      <span ref={reel}>{value}</span>
+    </span>
+  )
+}
+
+export function Countdown() {
+  const [now, setNow] = useState(Date.now)
+  useEffect(() => {
+    if (!target) return
+    let timeout: number
+    function tick() {
+      clearTimeout(timeout)
+      const time = Date.now()
+      setNow(time)
+      if (document.hidden || time >= endOfWeddingDay) return
+      timeout = window.setTimeout(tick, time >= target! ? endOfWeddingDay - time : 1000 - (time % 1000))
+    }
+    tick()
+    document.addEventListener('visibilitychange', tick)
+    return () => {
+      clearTimeout(timeout)
+      document.removeEventListener('visibilitychange', tick)
+    }
+  }, [])
+  if (!target) return <h2>{wedding.date.display}</h2>
+  const r = remainingUntil(target, now)
+  if (r.done)
+    return (
+      <h2 role="status">
+        {now < endOfWeddingDay ? wedding.countdown.doneText : 'Thank you for celebrating with us'}
+      </h2>
+    )
+  return (
+    <>
+      <h2>Until our Pheras</h2>
+      <p>24 January 2027 · 11:00 AM IST</p>
+      <div
+        className="cd"
+        role="timer"
+        aria-label={`${r.days} days, ${r.hours} hours, ${r.minutes} minutes and ${r.seconds} seconds until the wedding day`}
+      >
+        {(['days', 'hours', 'minutes', 'seconds'] as const).map((k) => (
+          <div className="cd__u" key={k}>
+            <span className="cd__n" data-unit={k}>
+              {pad(r[k])
+                .split('')
+                .map((value, i) => (
+                  <Digit key={i} value={value} />
+                ))}
+            </span>
+            <span className="cd__l">{wedding.countdown.labels[k]}</span>
+          </div>
+        ))}
+      </div>
+      <a className="calendar-link" href="/assets/wedding.ics" download>
+        Save both days to calendar
+      </a>
+    </>
   )
 }

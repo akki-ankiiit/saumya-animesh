@@ -2,8 +2,8 @@ import { SAMPLE_WIDTHS, loaders } from '../scenes'
 
 export type RowBase = { x: number; y: number; w: number; h: number; o?: number }
 export type Row =
-  | (RowBase & { k: 't'; s: string; f: string; z: number; c: string; b?: string; i?: 1; l?: number; r?: number; u?: 1; ts?: string; a?: string })
-  | (RowBase & { k: 'i'; h5: string; e: string; W: number; H: number; r?: number; cl?: number[]; cp?: { id: string; x: number; y: number; w: number; h: number; ow: number; oh: number }; m?: unknown; d?: string; fi?: string })
+  | (RowBase & { k: 't'; s: string; f: string; z: number; c: string; b?: string; i?: 1; l?: number; r?: number; u?: 1; ts?: string; a?: string; m?: number; p?: 1; lh?: number; lt?: 1 })
+  | (RowBase & { k: 'i'; h5: string; e: string; W: number; H: number; r?: number; cl?: number[]; cp?: { id: string; x: number; y: number; w: number; h: number; ow: number; oh: number }; m?: unknown; d?: string; fi?: string; u?: string; op?: string; al?: string })
   | (RowBase & { k: 'b'; bg?: string; bi?: string; d?: string; bd?: string; bs?: string; cl?: number[]; cp?: { id: string; x: number; y: number; w: number; h: number; ow: number; oh: number } })
   | (RowBase & { k: 's'; html: string; c: string; fl: string; cl?: number[] })
   | (RowBase & { k: 'f'; src: string })

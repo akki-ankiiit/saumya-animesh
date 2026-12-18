@@ -22,3 +22,14 @@
 .sc-cardgroup { position: absolute; left: 0; top: 0; width: 100%; will-change: transform; }
 .cardtext { animation: cardtext-in 0.5s ease-out 0.35s backwards; }
 @keyframes cardtext-in { from { opacity: 0; } }
+
+.sc-heart { transform-origin: 50% 55%; overflow: visible; }
+.sc-heart svg { overflow: visible; }
+[data-rise] { will-change: transform, opacity; }
+
+.petals { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; }
+.petal { position: absolute; left: 0; top: 0; opacity: 0; perspective: 300px; will-change: transform, opacity; }
+.petal__in { width: 100%; height: 100%; filter: drop-shadow(0 2px 2px rgba(60, 10, 20, 0.25)); will-change: transform; }
+
+.sc-p { white-space: pre-line; }
+.letter { display: inline-block; white-space: pre; }

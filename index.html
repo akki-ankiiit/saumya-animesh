@@ -3,8 +3,28 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#faf7f5" />
-    <title>You are invited</title>
+    <meta name="theme-color" content="#500e1e" />
+    <script>
+      const path = location.pathname.replace(/\/+$/, '')
+      if (!path.startsWith('/admin')) {
+        const font = document.createElement('link')
+        font.rel = 'preload'
+        font.as = 'font'
+        font.crossOrigin = 'anonymous'
+        font.href = '/assets/fonts-ofl/lora-400.woff2'
+        document.head.append(font)
+      }
+      if (!path || path === '/our-story') {
+        const hero = document.createElement('link')
+        hero.rel = 'preload'
+        hero.as = 'image'
+        hero.fetchPriority = 'high'
+        hero.href = path ? '/assets/photographs/saumya-animesh/01-invitation-couple.webp' : '/assets/original/953e874989442d245738c516d9d7e109.webp'
+        document.head.append(hero)
+      }
+    </script>
+    <title>Wedding Invitation | Saumya &amp; Animesh</title>
+    <meta name="description" content="Saumya and Animesh invite you to celebrate their wedding on 23rd and 24th January 2027 at Grand Lotus, Bilaspur." />
     <link rel="icon" href="data:," />
   </head>
   <body>

@@ -18,7 +18,7 @@ img { user-select: none; -webkit-user-drag: none; }
 .rf { font-family: 'LoraO', 'Lora', Georgia, serif; color: #701c1c; background: #fff8f2; border-radius: 16px; padding: 22px 28px; height: 100%; overflow: auto; font-size: 15px; }
 .rf__f { border: 0; padding: 0; margin: 0 0 16px; min-width: 0; display: block; }
 .rf label, .rf legend { display: block; font-weight: 700; margin-bottom: 8px; padding: 0; line-height: 1.35; }
-.rf input[type=text], .rf textarea { width: 100%; font: inherit; color: #701c1c; background: transparent; border: 1px solid #c9969a; border-radius: 8px; padding: 9px 10px; }
+.rf input[type=text], .rf input[type=tel], .rf textarea { width: 100%; font: inherit; color: #701c1c; background: transparent; border: 1px solid #c9969a; border-radius: 8px; padding: 9px 10px; }
 .rf textarea { resize: vertical; min-height: 64px; }
 .rf input:focus-visible, .rf textarea:focus-visible { outline: 2px solid #701c1c; outline-offset: 1px; }
 .rf [aria-invalid=true] { border-color: #b3261e; border-width: 2px; }
@@ -35,3 +35,9 @@ img { user-select: none; -webkit-user-drag: none; }
 .rf__alert ul { margin: 4px 0 0; padding-left: 18px; font-weight: 400; }
 .rf--done { text-align: center; display: grid; gap: 14px; align-content: center; outline: none; }
 .rf__h { font-size: 20px; margin: 0; }
+.rf input[type=text], .rf input[type=number] { width: 100%; font: inherit; color: #701c1c; background: transparent; border: 1px solid #c9969a; border-radius: 8px; padding: 9px 10px; }
+.rf input[type=number]:focus-visible { outline: 2px solid #701c1c; outline-offset: 1px; }
+.rf__row { display: flex; gap: 8px; }
+.rf__row .rf__opt { flex: 1; margin-bottom: 0; text-align: center; padding: 12px 6px; }
+.rf .rf__opt--s { padding: 10px 12px; text-align: left; }
+.rf .rf__opt input[type=checkbox] { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }

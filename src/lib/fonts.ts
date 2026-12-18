@@ -1,17 +1,11 @@
 /**
- * Loads the original's commercial fonts if (and only if) their files exist in src/assets/fonts-restricted/.
- * That folder is git-ignored: Roxborough CF (Connary Fagen), Abramo Script (PeachCreme) and two Monotype / Modular Infotech
- * fonts are third-party commercial software and need their own web licence before publishing. Without the files the
- * CSS fallbacks (Italiana, Corinthia, Cormorant Garamond, Lora) are used and no failing request is made.
+ * Load only the optional Abramo Script font used in the invitation. Without the local
+ * licensed file, CSS falls back to Corinthia without a failing network request.
  */
-const files = import.meta.glob('../assets/fonts-restricted/*.woff', { query: '?url', import: 'default', eager: true }) as Record<string, string>
+const files = import.meta.glob('../assets/fonts-restricted/abramo-script-*.woff', { query: '?url', import: 'default', eager: true }) as Record<string, string>
 
 const MAP: Record<string, { family: string; weight: number }> = {
   'abramo-script-400': { family: 'AbramoO', weight: 400 },
-  'roxborough-cf-400': { family: 'RoxboroughO', weight: 400 },
-  'monotype-sans-400': { family: 'MonoSansO', weight: 400 },
-  'monotype-sans-800': { family: 'MonoSansO', weight: 800 },
-  'modular-body-400': { family: 'BodyO', weight: 400 },
 }
 
 export const restrictedFontsAvailable = Object.keys(files).length > 0

@@ -1,0 +1,77 @@
+import { wedding } from '../data/wedding'
+import { useCallback, useRef, useState } from 'react'
+import { usePrefersReducedMotion } from '../lib/hooks'
+import { Diya } from './Diya'
+
+export function Closing() {
+  const [lights, setLights] = useState<number[]>([])
+  const next = useRef(0)
+  const reduced = usePrefersReducedMotion()
+  const extinguish = useCallback((id: number) => setLights((items) => items.filter((n) => n !== id)), [])
+  const arch =
+    'M12 390V175Q0 133 32 122Q23 88 68 75Q66 44 124 33Q160 24 180 4Q200 24 236 33Q294 44 292 75Q337 88 328 122Q360 133 348 175V390Z'
+  return (
+    <footer className="night">
+      <div className="sky" aria-hidden="true">
+        <div className="moon" />
+        {Array.from({ length: 46 }, (_, i) => (
+          <i
+            key={i}
+            style={{
+              left: `${(i * 47) % 99}%`,
+              top: `${(i * i * 13 + 7) % 71}%`,
+              animationDelay: `-${i * 0.37}s`,
+            }}
+          />
+        ))}
+        <img src="/assets/temple-ghat.svg" alt="" />
+        <img src="/assets/temple-ghat.svg" alt="" />
+      </div>
+      <svg className="jharokha" viewBox="-12 -14 384 420" role="img" aria-label={wedding.photos.closing.alt}>
+        <defs>
+          <clipPath id="arch">
+            <path d={arch} />
+          </clipPath>
+        </defs>
+        <g stroke="currentColor" fill="none">
+          <path d={arch} strokeWidth="19" />
+          <path d={arch} stroke="#193940" strokeWidth="16" />
+          <path d={arch} strokeWidth="11" strokeDasharray="1 5" />
+          <path d={arch} strokeWidth="6" />
+        </g>
+        <g clipPath="url(#arch)">
+          <image href={wedding.photos.closing.src} x="-62" y="-64" width="484" height="726" />
+        </g>
+      </svg>
+      <div className="farewell">
+        <p>With love</p>
+        <div className="script">{wedding.siteTitle}</div>
+        <p>
+          {wedding.date.display} <span>✦</span> {wedding.venue.city}
+        </p>
+        <button
+          type="button"
+          className={lights.length ? 'light-diya glowing' : 'light-diya'}
+          onClick={(event) => {
+            const button = event.currentTarget
+            const footer = button.closest('footer')!
+            if (footer.getBoundingClientRect().bottom > window.innerHeight + 1) {
+              footer.scrollIntoView({ block: 'end', behavior: reduced ? 'instant' : 'smooth' })
+            }
+            const number = ++next.current
+            setLights((items) => (reduced ? [number] : [...items.slice(-4), number]))
+          }}
+        >
+          <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">
+            <path d="M2 18Q16 21 30 18Q16 39 2 18Z" />
+            <path className="wick" fill="currentColor" d="M16 15C9 15 14 8 17 2C17 8 24 13 16 15Z" />
+          </svg>
+          Light a diya
+        </button>
+      </div>
+      {lights.map((number) => (
+        <Diya key={number} number={number} reduced={reduced} onDone={extinguish} />
+      ))}
+    </footer>
+  )
+}

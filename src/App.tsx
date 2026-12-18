@@ -1,111 +1,404 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import { animate } from 'motion'
-import { OriginalNav } from './components/OriginalNav'
-import { SceneView } from './components/SceneView'
+import { useLayoutEffect, useRef, useState, type MouseEvent } from 'react'
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { Petals } from './components/Petals'
+import { Artwork, Lotus } from './components/Artwork'
 import { Countdown } from './components/Countdown'
+import { Closing } from './components/Closing'
+import { Gallery } from './components/Gallery'
 import { RsvpForm } from './components/RsvpForm'
-import { HREF_TO_PATH, loadScene, routeFromPath, sampleFor, type Route, type Scene } from './lib/scenes'
+import { wedding as w } from './data/wedding'
+import { routeFromPath, ROUTE_PATHS, type Route } from './lib/scenes'
 import { usePrefersReducedMotion } from './lib/hooks'
 import { installRestrictedFonts } from './lib/fonts'
-import { wedding } from './data/wedding'
+import { revealText } from './lib/revealText'
+import '@fontsource/cormorant-garamond/latin-600.css'
+import '@fontsource/corinthia/latin-400.css'
+import './styles/invitation.css'
 
 installRestrictedFonts()
+gsap.registerPlugin(ScrollTrigger)
+const titles = { home: 'Home', 'our-story': 'Our Story', details: 'Details', rsvp: 'RSVP' }
+const place = `${w.venue.name}, ${w.venue.city}`
 
-interface Shown { route: Route; scene: Scene; key: number }
+function Cover() {
+  return (
+    <section className="cover wine">
+      <Artwork />
+      <a className="letter-link" href="/our-story" aria-label={w.envelope.sealLabel}>
+        <div className="stationery">
+          <img className="paper" fetchPriority="high" src="/assets/original/953e874989442d245738c516d9d7e109.webp" alt="" />
+          <span className="paper-light" aria-hidden="true" />
+          <div className="ink">
+            <Lotus />
+            <h1>{w.siteTitle.toUpperCase()}</h1>
+            <span className="script">{w.envelope.script}</span>
+          </div>
+          <div className="wax">
+            <img src="/assets/champagne-wax.webp" alt="" width="799" height="782" />
+            <span className="wax-light" aria-hidden="true" />
+            <div className="imprint" aria-hidden="true">
+              <Lotus />
+              <span>
+                S<small>&amp;</small>A
+              </span>
+            </div>
+          </div>
+        </div>
+        <span className="open">CLICK TO OPEN</span>
+      </a>
+    </section>
+  )
+}
 
-function useViewport() {
-  const [v, setV] = useState({ w: window.innerWidth, h: window.innerHeight })
-  useEffect(() => {
-    let raf = 0
-    const on = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => setV({ w: window.innerWidth, h: window.innerHeight })) }
-    window.addEventListener('resize', on)
-    return () => window.removeEventListener('resize', on)
-  }, [])
-  return v
+function Calendar() {
+  return (
+    <section className="calendar">
+      <Countdown />
+    </section>
+  )
+}
+
+function Story() {
+  return (
+    <>
+      <section className="wine welcome">
+        <Artwork />
+        <div className="lace">
+          <div className="lace-print">
+            <img className="paper" src="/assets/original/55f30d36a3a0295185ce66e02eb5991a.webp" alt="" />
+            <div className="photo-window">
+              <img className="portrait" fetchPriority="high" {...w.photos.card} />
+              <span className="photo-sheen" aria-hidden="true" />
+            </div>
+            <span className="script">{w.envelope.cardTitle}</span>
+          </div>
+        </div>
+        <div className="copy">
+          <Lotus />
+          <h1>{w.siteTitle}</h1>
+          <p className="script">are getting married</p>
+          <p>{w.welcomeNote}</p>
+          <p>
+            <span>{w.date.display}</span>
+            <br />
+            {place}
+          </p>
+          <a className="action" href="/rsvp">
+            RSVP
+          </a>
+        </div>
+      </section>
+      <Calendar />
+      <Gallery />
+      <Timeline />
+    </>
+  )
+}
+
+function Timeline() {
+  return (
+    <section className="schedule">
+      <Lotus />
+      <h2>Wedding timeline</h2>
+      <ol>
+        {w.events.map((event) => (
+          <li key={event.id}>
+            <div className="moment">
+              {event.day}
+              {event.day === 23 ? 'rd' : 'th'} {event.month}
+              <em>{event.timeLabel}</em>
+            </div>
+            <div className="track" aria-hidden="true">
+              <i />
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.7">
+                <path
+                  id={event.id}
+                  d="M16 28C13 25 2 18 2 11A7.5 7.5 0 0 1 16 7A7.5 7.5 0 0 1 30 11C30 18 19 25 16 28Z"
+                />
+                <use href={`#${event.id}`} fill="currentColor" />
+              </svg>
+            </div>
+            <strong>{event.name}</strong>
+          </li>
+        ))}
+      </ol>
+      <p>{place}</p>
+      <a className="action" href="/rsvp">
+        Send your RSVP
+      </a>
+    </section>
+  )
+}
+
+function Details() {
+  return (
+    <>
+      <section className="wine venue">
+        <Artwork />
+        <Lotus />
+        <h1>{w.venue.name}</h1>
+        <div className="script">{w.venue.city}</div>
+        <p>{w.date.display}</p>
+        <a href={w.venue.mapUrl} className="action" target="_blank" rel="noreferrer">
+          View map
+        </a>
+      </section>
+      <Calendar />
+      <Timeline />
+      <section className="travel">
+        <h2>Stay &amp; travel</h2>
+        <p>
+          All four celebrations will take place at {place}. If you’re travelling to join us, please let us know
+          when you RSVP how many rooms you’ll need and for which nights.
+        </p>
+      </section>
+    </>
+  )
+}
+
+function Reply() {
+  return (
+    <>
+      <section className="wine reply">
+        <Artwork />
+        <Lotus />
+        <h1>Kindly respond</h1>
+        <p>{w.guestMessage}</p>
+        <RsvpForm />
+      </section>
+      <section className="questions">
+        <h2>Guest questions</h2>
+        <details>
+          <summary>When is the wedding ceremony?</summary>
+          <p>Join us for the Pheras at 11:00 AM IST on 24th January 2027 at {place}.</p>
+        </details>
+        <details>
+          <summary>When and where are we celebrating?</summary>
+          <p>
+            {w.details.intro} <a href="/details">View the wedding timeline and map.</a>
+          </p>
+        </details>
+        <details>
+          <summary>Can I attend just one day?</summary>
+          <p>Yes. Select the day you can join us, then choose the events you’ll attend.</p>
+        </details>
+      </section>
+    </>
+  )
 }
 
 export default function App() {
+  const [route, setRoute] = useState(() => routeFromPath(location.pathname))
   const reduced = usePrefersReducedMotion()
-  const vp = useViewport()
-  const [path, setPath] = useState(() => window.location.pathname)
-  const route = routeFromPath(path)
-  const [shown, setShown] = useState<Shown | null>(null)
-  const [leaving, setLeaving] = useState<(Shown & { y: number }) | null>(null)
-  const [navScene, setNavScene] = useState<Scene | null>(null)
-  const keyRef = useRef(0)
-  const shownRef = useRef<Shown | null>(null)
-  const leaveEl = useRef<HTMLDivElement>(null)
-  shownRef.current = shown
-
-  const go = useCallback((to: string) => {
-    if (to === window.location.pathname) return
-    window.history.pushState({}, '', to)
-    setPath(to)
-  }, [])
-
-  useEffect(() => {
-    if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual'
-    const on = () => setPath(window.location.pathname)
-    window.addEventListener('popstate', on)
-    return () => window.removeEventListener('popstate', on)
-  }, [])
-
-  // navigation bar scene (from the home page sample for this width)
-  useEffect(() => { void loadScene('home', vp.w).then(setNavScene) }, [sampleFor(vp.w)])
-
-  useEffect(() => {
-    let cancelled = false
-    void loadScene(route, vp.w).then((scene) => {
-      if (cancelled) return
-      const cur = shownRef.current
-      if (cur && cur.route === route) { setShown({ ...cur, scene }); return }   // only the viewport sample changed
-      const y = window.scrollY
-      setLeaving(cur ? { ...cur, y } : null)
-      setShown({ route, scene, key: ++keyRef.current })
-      window.scrollTo(0, 0)
-      document.title = route === 'home' ? 'You are invited' : `${{ 'our-story': 'Our Story', details: 'Details', rsvp: 'RSVP' }[route]} | ${wedding.siteTitle}`
+  const root = useRef<HTMLElement>(null)
+  const music = useRef<HTMLAudioElement>(null)
+  const [playing, setPlaying] = useState(false)
+  const [musicError, setMusicError] = useState(false)
+  const musicStarted = useRef(false)
+  function playMusic() {
+    const audio = music.current!
+    // The track includes a six-second fade-in and a low background level, including on iOS.
+    if (audio.currentTime > 0) {
+      gsap.fromTo(audio, { volume: 0 }, { volume: 1, duration: 1.5, ease: 'sine.inOut', overwrite: true })
+    }
+    setMusicError(false)
+    void audio.play().catch((error) => {
+      if (error.name !== 'AbortError' && error.name !== 'NotAllowedError') setMusicError(true)
     })
-    return () => { cancelled = true }
-  }, [route, sampleFor(vp.w)])
-
-  // outgoing page fades out over the page that is already mounted underneath (measured: ~0.23 s, ease-out)
-  useEffect(() => {
-    if (!leaving) return
-    if (reduced || !leaveEl.current) { setLeaving(null); return }
-    const c = animate(leaveEl.current, { opacity: [1, 0] }, { duration: 0.24, ease: [0.2, 0.6, 0.3, 1] })
-    void c.then(() => setLeaving(null))
-    return () => c.stop()
-  }, [leaving, reduced])
-
-  const renderPage = (p: Shown, interactive: boolean) => {
-    const s = vp.w / p.scene.w
-    const isHome = p.route === 'home'
-    const avail = vp.h - 50
-    const pageH = isHome ? avail : p.scene.h * s
-    const dy = isHome ? Math.max(0, (avail - p.scene.ch * s) / 2) : 0
-    return (
-      <div className={`page page--${p.route}`} style={{ height: pageH, width: vp.w }}>
-        <div style={{ position: 'absolute', left: 0, top: dy, width: vp.w }}>
-          <SceneView
-            scene={p.scene} scale={s} route={p.route} idPrefix={`${p.route}-${p.key}-`} reduced={reduced} play={interactive} onNavigate={go} hrefMap={HREF_TO_PATH}
-            renderFrame={(r) => (r.src === 'tickcounter' ? <Countdown /> : <RsvpForm width={r.w} height={r.h} />)}
-          />
-        </div>
-      </div>
-    )
   }
+  useLayoutEffect(() => {
+    // Browsers that block audible autoplay require a user gesture before play().
+    const start = (event: Event) => {
+      if (musicStarted.current || !music.current?.paused) return
+      if (event.target instanceof Element && event.target.closest('.music')) return
+      playMusic()
+    }
+    const gestures = ['pointerup', 'keydown', 'click']
+    gestures.forEach((type) => window.addEventListener(type, start, true))
+    return () => gestures.forEach((type) => window.removeEventListener(type, start, true))
+  }, [])
+  useLayoutEffect(() => {
+    const back = () => setRoute(routeFromPath(location.pathname))
+    history.scrollRestoration = 'manual'
+    window.addEventListener('popstate', back)
+    return () => window.removeEventListener('popstate', back)
+  }, [])
+  function navigate(e: MouseEvent) {
+    const link = (e.target as Element).closest('a')
+    if (
+      !link ||
+      link.target ||
+      link.hasAttribute('download') ||
+      link.origin !== location.origin ||
+      e.metaKey ||
+      e.ctrlKey ||
+      e.shiftKey ||
+      e.altKey ||
+      e.button
+    )
+      return
+    e.preventDefault()
+    if (location.pathname !== link.pathname) history.pushState({}, '', link.pathname)
+    setRoute(routeFromPath(link.pathname))
+    window.scrollTo(0, 0)
+  }
+  useLayoutEffect(() => {
+    document.title = `${route === 'home' ? w.envelope.script : titles[route]} | ${w.siteTitle}`
+    const page = root.current!
+    page.focus({ preventScroll: true })
+    window.scrollTo(0, 0)
+  }, [route])
+  useLayoutEffect(() => {
+    if (reduced) return
+    const page = root.current!
+    const card = page.querySelector<HTMLElement>('.lace-print')
+    const ctx = gsap.context(() => {
+      revealText(page)
+      if (card) {
+        gsap.timeline({ defaults: { ease: 'power2.out' } })
+          .from(card, { yPercent: 20, rotation: -7, scale: 0.91, duration: 2.2 })
+          .from(card, { opacity: 0, duration: 0.9 }, 0)
+          .from('.photo-window img', { scale: 1.13, duration: 3.4 }, 0)
+          .fromTo('.photo-sheen', { xPercent: -110 }, { xPercent: 110, duration: 1.8, ease: 'sine.inOut' }, 0.55)
+          .from('.lace .script', { y: 10, opacity: 0, duration: 1 }, 0.95)
+      }
+      if (route === 'home') {
+        gsap.timeline({ defaults: { ease: 'power2.out' } })
+          .from('.stationery', { scale: 0.94, yPercent: 12, rotation: -2, duration: 2.2 })
+          .from('.wax', { scale: 1.12, yPercent: -9, rotation: -8, duration: 1.8, ease: 'sine.inOut' }, 0.35)
+          .from('.wax', { opacity: 0, duration: 1.2, ease: 'sine.inOut' }, 0.35)
+          .from('.open', { opacity: 0, y: 8, duration: 1 }, 0.85)
+      }
+      const calendar = page.querySelector('.calendar')
+      if (calendar?.querySelector('.cd__u')) {
+        gsap.from('.cd__u', {
+          opacity: 0,
+          y: 18,
+          rotateX: -35,
+          stagger: 0.09,
+          duration: 0.75,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: calendar.querySelector('.cd'), start: 'top 91%', once: true },
+        })
+      }
+      const gallery = page.querySelector('.gallery')
+      if (gallery)
+        gsap.from(gallery.children, {
+          clipPath: 'inset(0 0 100% 0)',
+          stagger: 0.12,
+          duration: 0.9,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: gallery, start: 'top 88%', once: true },
+        })
+      const night = page.querySelector('footer')
+      if (night) {
+        gsap.from('.jharokha', {
+          y: 24,
+          opacity: 0,
+          duration: 1,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: night, start: 'top 92%', once: true },
+        })
+        gsap
+          .timeline({ scrollTrigger: { trigger: night, start: 'top bottom', end: 'bottom bottom', scrub: 0.6 } })
+          .from('.moon', { y: 100, opacity: 0.25, duration: 1, ease: 'none' }, 0)
+          .from('.sky img', { yPercent: 25, opacity: 0.3, duration: 0.65, ease: 'power1.out' }, 0.35)
+      }
+      const list = page.querySelector('.schedule ol')
+      if (!list) return
+      const sequence = gsap.timeline({
+        scrollTrigger: { trigger: list, start: 'top 64%', end: 'bottom 64%', scrub: 0.45 },
+      })
+      list.querySelectorAll('li').forEach((row, i) => {
+        const heart = row.querySelector('svg')!
+        sequence
+          .from(row.querySelector('i'), { scaleY: 0, transformOrigin: 'top', duration: 1, ease: 'none' }, i)
+          .fromTo(
+            heart.querySelector('use'),
+            { clipPath: 'inset(100% 0 0 0)' },
+            { clipPath: 'inset(0% 0 0 0)', duration: 0.42, ease: 'none' },
+            i + 0.29,
+          )
+          .to(heart, { scale: 1.22, duration: 0.2, yoyo: true, repeat: 1 }, i + 0.38)
+      })
+    }, page)
+    const observer = new ResizeObserver(() => ScrollTrigger.refresh())
+    observer.observe(page)
+    return () => {
+      observer.disconnect()
+      ctx.revert()
+    }
+  }, [route, reduced])
 
   return (
-    <>
-      {navScene && <OriginalNav scene={navScene} vw={vp.w} active={route} onNavigate={go} reduced={reduced} />}
-      <main className="stage-root" style={{ paddingTop: 50 }}>
-        {shown && <div key={shown.key}>{renderPage(shown, true)}</div>}
-        {leaving && (
-          <div ref={leaveEl} className="leaving" style={{ top: 50, height: vp.h - 50 }}>
-            <div style={{ transform: `translateY(${-leaving.y}px)` }}>{renderPage(leaving, false)}</div>
-          </div>
+    <div onClick={navigate}>
+      {!reduced && <Petals />}
+      <audio
+        ref={music}
+        src="/assets/mangal-rang.mp3"
+        loop
+        autoPlay
+        onPlaying={() => {
+          musicStarted.current = true
+          setPlaying(true)
+        }}
+        onPause={(event) => {
+          gsap.killTweensOf(event.currentTarget)
+          setPlaying(false)
+        }}
+      />
+      <header className="topbar">
+        <a className="brand" href="/" aria-label={w.siteTitle}>
+          S<span>&amp;</span>A
+        </a>
+        <nav>
+          {(Object.keys(titles) as Route[]).map((key) => (
+            <a key={key} href={ROUTE_PATHS[key]} aria-current={key === route ? 'page' : undefined}>
+              {titles[key]}
+            </a>
+          ))}
+        </nav>
+        <button
+          className="music"
+          type="button"
+          aria-label={playing ? 'Pause music' : 'Play music'}
+          title={musicError ? 'Retry music' : playing ? 'Pause music' : 'Play music'}
+          onClick={() => {
+            musicStarted.current = true
+            if (music.current?.paused) playMusic()
+            else music.current?.pause()
+          }}
+        >
+          {playing ? (
+            <span className="sound">
+              <i />
+              <i />
+              <i />
+              <i />
+              <i />
+            </span>
+          ) : (
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 17V5l12-3v13h-2V6L10 8v9Z" />
+              <ellipse cx="6" cy="18" rx="4" ry="3" />
+              <ellipse cx="16" cy="15" rx="4" ry="3" />
+            </svg>
+          )}
+        </button>
+      </header>
+      <main ref={root} className="scene" key={route} tabIndex={-1}>
+        {route === 'home' ? (
+          <Cover />
+        ) : route === 'our-story' ? (
+          <Story />
+        ) : route === 'details' ? (
+          <Details />
+        ) : (
+          <Reply />
         )}
+        {route !== 'home' && <Closing />}
       </main>
-    </>
+    </div>
   )
 }

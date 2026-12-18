@@ -1,61 +1,90 @@
 import { wedding } from '../data/wedding'
 
-export interface RsvpPayload {
+export const days = [23, 24] as const
+type Answer = 'yes' | 'no' | null
+export interface RsvpDraft {
   name: string
-  attending: boolean
-  plusOne: boolean
-  plusOneName: string
+  phone: string
+  guests: string
+  day23: Answer
+  day24: Answer
+  events: string[]
+  accommodation: Answer
+  accommodationGuests: string
   dietary: string
   message: string
-  submittedAt: string
 }
 
-export type RsvpResult =
-  | { status: 'delivered' }
-  | { status: 'dev-only'; reason: string }
-  | { status: 'failed'; reason: string }
+export type RsvpErrors = Partial<Record<keyof RsvpDraft | 'events23' | 'events24', string>>
+export const attending = (v: RsvpDraft) => v.day23 === 'yes' || v.day24 === 'yes'
+const phoneDigits = (value: string) => value.replace(/[\s().-]/g, '')
 
-const DEV_KEY = 'wedding:rsvp-dev-log'
-
-/**
- * Isolated submission adapter. Swap the body of `deliver` to target Google Sheets, Supabase, etc.
- * With no endpoint configured nothing leaves the browser and the result is explicitly `dev-only`.
- */
-export async function submitRsvp(payload: RsvpPayload, endpoint = wedding.rsvp.endpoint): Promise<RsvpResult> {
-  if (!endpoint) {
-    try {
-      const log = JSON.parse(localStorage.getItem(DEV_KEY) ?? '[]') as RsvpPayload[]
-      log.push(payload)
-      localStorage.setItem(DEV_KEY, JSON.stringify(log))
-    } catch {
-      /* storage unavailable: still dev-only */
+export function validateRsvp(v: RsvpDraft): RsvpErrors {
+  const errors: RsvpErrors = {}
+  const { maxGuests, maxMessageLength } = wedding.rsvp
+  const guests = Number(v.guests)
+  if (v.name.trim().length < 2 || v.name.trim().length > 100) errors.name = 'Please enter your full name.'
+  if (!/^\+?\d{10,15}$/.test(phoneDigits(v.phone))) errors.phone = 'Enter a phone number with 10 to 15 digits.'
+  if (attending(v) && (!Number.isInteger(guests) || guests < 1 || guests > maxGuests)) {
+    errors.guests = `Enter a guest count between 1 and ${maxGuests}.`
+  }
+  for (const day of days) {
+    const date = `${day}${day === 23 ? 'rd' : 'th'} January`
+    const answer = v[`day${day}`]
+    if (!answer) errors[`day${day}`] = `Please tell us if you can join on ${date}.`
+    if (answer === 'yes' && !wedding.events.some((ev) => ev.day === day && v.events.includes(ev.id))) {
+      errors[`events${day}`] = `Choose at least one event for ${date}.`
     }
-    console.info('[rsvp] Development mode: no endpoint configured. Response was NOT delivered.', payload)
-    return { status: 'dev-only', reason: 'No RSVP endpoint is configured.' }
+  }
+  if (attending(v)) {
+    if (!v.accommodation) errors.accommodation = 'Please tell us if you need accommodation.'
+    const rooms = Number(v.accommodationGuests)
+    if (v.accommodation === 'yes' && (!Number.isInteger(rooms) || rooms < 1 || rooms > guests)) {
+      errors.accommodationGuests = 'Enter the number staying, from 1 up to your total guest count.'
+    }
+    if (v.dietary.length > maxMessageLength) errors.dietary = `Limit dietary details to ${maxMessageLength} characters.`
+  }
+  if (v.message.length > maxMessageLength) errors.message = `Limit your message to ${maxMessageLength} characters.`
+  return errors
+}
+
+export async function submitRsvp(v: RsvpDraft): Promise<{ ok: true } | { ok: false; reason: string }> {
+  const url = import.meta.env.VITE_SUPABASE_URL?.trim()
+  const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY?.trim()
+  if (!url || !key?.startsWith('sb_publishable_')) {
+    return { ok: false, reason: 'RSVP is unavailable. Please contact Saumya & Animesh directly.' }
+  }
+  if (Object.keys(validateRsvp(v)).length) return { ok: false, reason: 'Please check your answers.' }
+  const staying = attending(v) && v.accommodation === 'yes'
+  const first = v.day23 === 'yes'
+  const second = v.day24 === 'yes'
+  const row = {
+    full_name: v.name.trim(),
+    phone: phoneDigits(v.phone),
+    guest_count: attending(v) ? Number(v.guests) : 0,
+    attending_23_jan: first,
+    attending_24_jan: second,
+    haldi_pool_party: first && v.events.includes('haldi-pool-party'),
+    sangeet_after_party: first && v.events.includes('sangeet-after-party'),
+    pheras: second && v.events.includes('pheras'),
+    reception: second && v.events.includes('reception'),
+    accommodation_required: staying,
+    accommodation_guests: staying ? Number(v.accommodationGuests) : 0,
+    dietary_requirements: attending(v) ? v.dietary.trim() || null : null,
+    message: v.message.trim() || null,
   }
   try {
-    const res = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
+    const { createClient } = await import('@supabase/supabase-js')
+    const db = createClient(url, key, {
+      auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
     })
-    if (!res.ok) return { status: 'failed', reason: `The server replied ${res.status}.` }
-    return { status: 'delivered' }
+    // No .select(): the invitation only has permission to insert.
+    const { error, status } = await db.from('wedding_rsvps').insert(row).abortSignal(AbortSignal.timeout(15000))
+    if (!error && status === 201) return { ok: true }
+    if (error?.code === '23505') return { ok: false, reason: 'An RSVP already exists. Please contact the couple to change it.' }
+    if (status) return { ok: false, reason: 'We could not save your RSVP. Please check your answers and try again.' }
   } catch {
-    return { status: 'failed', reason: 'Network error.' }
+    // Keep configuration, database diagnostics and guest information out of the UI.
   }
-}
-
-export type RsvpErrors = Partial<Record<'name' | 'attending' | 'plusOneName' | 'message', string>>
-
-export function validateRsvp(
-  v: { name: string; attending: boolean | null; plusOne: boolean; plusOneName: string; message: string },
-  maxMessage = wedding.rsvp.maxMessageLength,
-): RsvpErrors {
-  const e: RsvpErrors = {}
-  if (v.name.trim().length < 2) e.name = 'Please enter your full name.'
-  if (v.attending === null) e.attending = 'Please let us know if you can attend.'
-  if (v.attending && v.plusOne && v.plusOneName.trim().length < 2) e.plusOneName = 'Please enter your guest’s full name.'
-  if (v.message.length > maxMessage) e.message = `Please keep your message under ${maxMessage} characters.`
-  return e
+  return { ok: false, reason: 'We could not confirm your RSVP. Check your connection and try again.' }
 }

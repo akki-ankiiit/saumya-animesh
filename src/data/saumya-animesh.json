@@ -1,0 +1,119 @@
+{
+  "bride": "Saumya",
+  "groom": "Animesh",
+  "couple": "Saumya & Animesh",
+  "monogram": "S&A",
+  "dateDisplay": "23rd & 24th January 2027",
+  "weddingYear": 2027,
+  "timezone": "Asia/Kolkata",
+  "countdownTarget": "2027-01-24T11:00",
+  "venue": {
+    "name": "Grand Lotus",
+    "city": "Bilaspur",
+    "mapUrl": "https://maps.app.goo.gl/gKgmH5heS2ksLBst8"
+  },
+  "invitationType": "official-wedding-invitation",
+  "rsvpDeadline": null,
+  "welcome": "Together with our families, we warmly invite you to celebrate our wedding and bless us as we begin our life together.",
+  "guestMessage": "Please let us know which celebrations you’ll join us for on 23rd and 24th January and whether you’ll need accommodation.",
+  "closing": "We would love to see you there!",
+  "signature": "With love from Saumya and Animesh",
+  "events": [
+    {
+      "id": "haldi-pool-party",
+      "day": 23,
+      "month": "January",
+      "timeLabel": "Morning",
+      "name": "Haldi & Pool Party"
+    },
+    {
+      "id": "sangeet-after-party",
+      "day": 23,
+      "month": "January",
+      "timeLabel": "Evening",
+      "name": "Sangeet & After Party"
+    },
+    {
+      "id": "pheras",
+      "day": 24,
+      "month": "January",
+      "timeLabel": "11:00 AM",
+      "name": "Pheras"
+    },
+    {
+      "id": "reception",
+      "day": 24,
+      "month": "January",
+      "timeLabel": "Evening",
+      "name": "Reception"
+    }
+  ],
+  "photos": [
+    {
+      "file": "/assets/photographs/saumya-animesh/01-invitation-couple.webp",
+      "role": "Opening invitation and main portrait",
+      "alt": "Saumya and Animesh walking together in traditional attire",
+      "objectPosition": "50% 66%",
+      "width": 1365,
+      "height": 2048
+    },
+    {
+      "file": "/assets/photographs/saumya-animesh/02-save-the-date.webp",
+      "role": "Save the date / names section",
+      "alt": "The couple in traditional attire beside a railing",
+      "objectPosition": "48% 68%",
+      "width": 1365,
+      "height": 2048
+    },
+    {
+      "file": "/assets/photographs/saumya-animesh/03-traditional-portrait.webp",
+      "role": "Our Story / gallery",
+      "alt": "The couple standing outdoors in traditional attire",
+      "objectPosition": "50% 75%",
+      "width": 1365,
+      "height": 2048
+    },
+    {
+      "file": "/assets/photographs/saumya-animesh/04-garden-together.webp",
+      "role": "Our Story / casual photo",
+      "alt": "The couple together on a garden path",
+      "objectPosition": "50% 62%",
+      "width": 1646,
+      "height": 2048
+    },
+    {
+      "file": "/assets/photographs/saumya-animesh/05-evening-portrait.webp",
+      "role": "Evening portrait / gallery",
+      "alt": "The couple in formal attire against curtains",
+      "objectPosition": "50% 58%",
+      "width": 1365,
+      "height": 2048
+    },
+    {
+      "file": "/assets/photographs/saumya-animesh/06-romantic-evening.webp",
+      "role": "Closing message / gallery",
+      "alt": "Intimate formal portrait of the couple",
+      "objectPosition": "50% 46%",
+      "width": 1365,
+      "height": 2048
+    }
+  ],
+  "rsvp": {
+    "endpoint": null,
+    "availabilityDays": [
+      23,
+      24
+    ],
+    "collectEventAvailability": true,
+    "collectAccommodationNeeds": true
+  },
+  "unconfirmed": [
+    "Exact venue address",
+    "Exact event times",
+    "RSVP deadline and submission endpoint",
+    "Relationship story",
+    "Dress code",
+    "Accommodation details",
+    "Registry details"
+  ]
+}

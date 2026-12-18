@@ -10,6 +10,10 @@ __pycache__/
 !.env.example
 .DS_Store
 # temporary captures and large generated QA images
+qa/images/
+wedding-materials/
+scripts/scenes-orig/
+scripts/form-heights.json
 qa/screenshots/
 qa/videos/
 test-results/
