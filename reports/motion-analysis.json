@@ -1,0 +1,1521 @@
+{
+  "home": {
+    "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/",
+    "animations": [
+      {
+        "name": "spin",
+        "state": "paused",
+        "timing": {
+          "delay": 0,
+          "direction": "normal",
+          "duration": 12000,
+          "easing": "linear",
+          "endDelay": 0,
+          "fill": "none",
+          "iterationStart": 0,
+          "iterations": Infinity
+        },
+        "keyframes": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "transform": "rotate(0deg)",
+            "computedOffset": 0
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "transform": "rotate(360deg)",
+            "computedOffset": 1
+          }
+        ]
+      }
+    ],
+    "animatedElements": [
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "opacity",
+        "transitionDuration": "0.1s",
+        "easing": "ease-out",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "opacity",
+        "transitionDuration": "0.1s",
+        "easing": "ease-out",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "opacity",
+        "transitionDuration": "0.1s",
+        "easing": "ease-out",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "opacity",
+        "transitionDuration": "0.1s",
+        "easing": "ease-out",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "opacity",
+        "transitionDuration": "0.1s",
+        "easing": "ease-out",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "opacity",
+        "transitionDuration": "0.1s",
+        "easing": "ease-out",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "opacity",
+        "transitionDuration": "0.1s",
+        "easing": "ease-out",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "opacity",
+        "transitionDuration": "0.1s",
+        "easing": "ease-out",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "transform",
+        "transitionDuration": "0.3s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "transform",
+        "transitionDuration": "0.3s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "transform",
+        "transitionDuration": "0.3s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "transform",
+        "transitionDuration": "0.3s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "BUTTON",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "background-color",
+        "transitionDuration": "0.2s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "BUTTON",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "background-color",
+        "transitionDuration": "0.2s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "A",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "background-color",
+        "transitionDuration": "0.2s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "opacity",
+        "transitionDuration": "0.2s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "g",
+        "animation": "spin",
+        "duration": "12s",
+        "transition": "all",
+        "transitionDuration": "0s",
+        "easing": "ease",
+        "transform": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "opacity, visibility",
+        "transitionDuration": "0.35s, 0.35s",
+        "easing": "ease, ease",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "opacity, transform, visibility",
+        "transitionDuration": "0.35s",
+        "easing": "ease",
+        "transform": "matrix(1, 0, 0, 1, 0, 86.46)"
+      },
+      {
+        "tag": "BUTTON",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "background-color",
+        "transitionDuration": "0.2s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "SPAN",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "all",
+        "transitionDuration": "0.2s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "BUTTON",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "background-color",
+        "transitionDuration": "0.2s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "SPAN",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "all",
+        "transitionDuration": "0.2s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "opacity, transform, visibility",
+        "transitionDuration": "0.35s",
+        "easing": "ease",
+        "transform": "matrix(1, 0, 0, 1, 0, 56.1)"
+      },
+      {
+        "tag": "BUTTON",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "background-color",
+        "transitionDuration": "0.2s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "SPAN",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "all",
+        "transitionDuration": "0.2s",
+        "easing": "ease",
+        "transform": "none"
+      }
+    ],
+    "links": [
+      {
+        "text": "Home",
+        "href": "#page-PBxTVyp5yqN3jP5D"
+      },
+      {
+        "text": "Our Story",
+        "href": "#page-PB5G9T3TBBYG00hs"
+      },
+      {
+        "text": "Details",
+        "href": "#page-PBR9lwGqVFZvz7bg"
+      },
+      {
+        "text": "RSVP",
+        "href": "#page-PBZ59R65nn7kD4Hc"
+      },
+      {
+        "text": "Home",
+        "href": "#page-PBxTVyp5yqN3jP5D"
+      },
+      {
+        "text": "Our Story",
+        "href": "#page-PB5G9T3TBBYG00hs"
+      },
+      {
+        "text": "Details",
+        "href": "#page-PBR9lwGqVFZvz7bg"
+      },
+      {
+        "text": "RSVP",
+        "href": "#page-PBZ59R65nn7kD4Hc"
+      },
+      {
+        "text": "",
+        "href": "#page-1"
+      },
+      {
+        "text": "SL",
+        "href": "#page-1"
+      },
+      {
+        "text": "Designed with",
+        "href": "https://www.canva.com"
+      },
+      {
+        "text": "",
+        "href": "https://www.canva.com/policies/terms-of-use/"
+      },
+      {
+        "text": "",
+        "href": "https://www.canva.com/policies/acceptable-use-policy/"
+      },
+      {
+        "text": "",
+        "href": "https://www.canva.com/policies/privacy-policy/"
+      }
+    ]
+  },
+  "our-story": {
+    "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/our-story",
+    "animations": [
+      {
+        "name": "spin",
+        "state": "paused",
+        "timing": {
+          "delay": 0,
+          "direction": "normal",
+          "duration": 12000,
+          "easing": "linear",
+          "endDelay": 0,
+          "fill": "none",
+          "iterationStart": 0,
+          "iterations": Infinity
+        },
+        "keyframes": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "transform": "rotate(0deg)",
+            "computedOffset": 0
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "transform": "rotate(360deg)",
+            "computedOffset": 1
+          }
+        ]
+      }
+    ],
+    "animatedElements": [
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "opacity",
+        "transitionDuration": "0.1s",
+        "easing": "ease-out",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "opacity",
+        "transitionDuration": "0.1s",
+        "easing": "ease-out",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "opacity",
+        "transitionDuration": "0.1s",
+        "easing": "ease-out",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "opacity",
+        "transitionDuration": "0.1s",
+        "easing": "ease-out",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "opacity",
+        "transitionDuration": "0.1s",
+        "easing": "ease-out",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "opacity",
+        "transitionDuration": "0.1s",
+        "easing": "ease-out",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "opacity",
+        "transitionDuration": "0.1s",
+        "easing": "ease-out",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "opacity",
+        "transitionDuration": "0.1s",
+        "easing": "ease-out",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "transform",
+        "transitionDuration": "0.3s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "transform",
+        "transitionDuration": "0.3s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "transform",
+        "transitionDuration": "0.3s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "transform",
+        "transitionDuration": "0.3s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "transform",
+        "transitionDuration": "0.3s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "transform",
+        "transitionDuration": "0.3s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "transform",
+        "transitionDuration": "0.3s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "transform",
+        "transitionDuration": "0.3s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "transform",
+        "transitionDuration": "0.3s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "transform",
+        "transitionDuration": "0.3s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "BUTTON",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "background-color",
+        "transitionDuration": "0.2s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "BUTTON",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "background-color",
+        "transitionDuration": "0.2s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "A",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "background-color",
+        "transitionDuration": "0.2s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "opacity",
+        "transitionDuration": "0.2s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "g",
+        "animation": "spin",
+        "duration": "12s",
+        "transition": "all",
+        "transitionDuration": "0s",
+        "easing": "ease",
+        "transform": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "opacity, visibility",
+        "transitionDuration": "0.35s, 0.35s",
+        "easing": "ease, ease",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "opacity, transform, visibility",
+        "transitionDuration": "0.35s",
+        "easing": "ease",
+        "transform": "matrix(1, 0, 0, 1, 0, 86.46)"
+      },
+      {
+        "tag": "BUTTON",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "background-color",
+        "transitionDuration": "0.2s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "SPAN",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "all",
+        "transitionDuration": "0.2s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "BUTTON",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "background-color",
+        "transitionDuration": "0.2s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "SPAN",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "all",
+        "transitionDuration": "0.2s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "opacity, transform, visibility",
+        "transitionDuration": "0.35s",
+        "easing": "ease",
+        "transform": "matrix(1, 0, 0, 1, 0, 56.1)"
+      },
+      {
+        "tag": "BUTTON",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "background-color",
+        "transitionDuration": "0.2s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "SPAN",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "all",
+        "transitionDuration": "0.2s",
+        "easing": "ease",
+        "transform": "none"
+      }
+    ],
+    "links": [
+      {
+        "text": "Home",
+        "href": "#page-PBxTVyp5yqN3jP5D"
+      },
+      {
+        "text": "Our Story",
+        "href": "#page-PB5G9T3TBBYG00hs"
+      },
+      {
+        "text": "Details",
+        "href": "#page-PBR9lwGqVFZvz7bg"
+      },
+      {
+        "text": "RSVP",
+        "href": "#page-PBZ59R65nn7kD4Hc"
+      },
+      {
+        "text": "Home",
+        "href": "#page-PBxTVyp5yqN3jP5D"
+      },
+      {
+        "text": "Our Story",
+        "href": "#page-PB5G9T3TBBYG00hs"
+      },
+      {
+        "text": "Details",
+        "href": "#page-PBR9lwGqVFZvz7bg"
+      },
+      {
+        "text": "RSVP",
+        "href": "#page-PBZ59R65nn7kD4Hc"
+      },
+      {
+        "text": "Designed with",
+        "href": "https://www.canva.com"
+      },
+      {
+        "text": "",
+        "href": "https://www.canva.com/policies/terms-of-use/"
+      },
+      {
+        "text": "",
+        "href": "https://www.canva.com/policies/acceptable-use-policy/"
+      },
+      {
+        "text": "",
+        "href": "https://www.canva.com/policies/privacy-policy/"
+      }
+    ]
+  },
+  "details": {
+    "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/details",
+    "animations": [
+      {
+        "name": "spin",
+        "state": "paused",
+        "timing": {
+          "delay": 0,
+          "direction": "normal",
+          "duration": 12000,
+          "easing": "linear",
+          "endDelay": 0,
+          "fill": "none",
+          "iterationStart": 0,
+          "iterations": Infinity
+        },
+        "keyframes": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "transform": "rotate(0deg)",
+            "computedOffset": 0
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "transform": "rotate(360deg)",
+            "computedOffset": 1
+          }
+        ]
+      }
+    ],
+    "animatedElements": [
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "opacity",
+        "transitionDuration": "0.1s",
+        "easing": "ease-out",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "opacity",
+        "transitionDuration": "0.1s",
+        "easing": "ease-out",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "opacity",
+        "transitionDuration": "0.1s",
+        "easing": "ease-out",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "opacity",
+        "transitionDuration": "0.1s",
+        "easing": "ease-out",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "opacity",
+        "transitionDuration": "0.1s",
+        "easing": "ease-out",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "opacity",
+        "transitionDuration": "0.1s",
+        "easing": "ease-out",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "opacity",
+        "transitionDuration": "0.1s",
+        "easing": "ease-out",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "opacity",
+        "transitionDuration": "0.1s",
+        "easing": "ease-out",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "transform",
+        "transitionDuration": "0.3s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "transform",
+        "transitionDuration": "0.3s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "BUTTON",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "background-color",
+        "transitionDuration": "0.2s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "BUTTON",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "background-color",
+        "transitionDuration": "0.2s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "A",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "background-color",
+        "transitionDuration": "0.2s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "opacity",
+        "transitionDuration": "0.2s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "g",
+        "animation": "spin",
+        "duration": "12s",
+        "transition": "all",
+        "transitionDuration": "0s",
+        "easing": "ease",
+        "transform": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "opacity, visibility",
+        "transitionDuration": "0.35s, 0.35s",
+        "easing": "ease, ease",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "opacity, transform, visibility",
+        "transitionDuration": "0.35s",
+        "easing": "ease",
+        "transform": "matrix(1, 0, 0, 1, 0, 86.46)"
+      },
+      {
+        "tag": "BUTTON",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "background-color",
+        "transitionDuration": "0.2s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "SPAN",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "all",
+        "transitionDuration": "0.2s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "BUTTON",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "background-color",
+        "transitionDuration": "0.2s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "SPAN",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "all",
+        "transitionDuration": "0.2s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "opacity, transform, visibility",
+        "transitionDuration": "0.35s",
+        "easing": "ease",
+        "transform": "matrix(1, 0, 0, 1, 0, 56.1)"
+      },
+      {
+        "tag": "BUTTON",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "background-color",
+        "transitionDuration": "0.2s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "SPAN",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "all",
+        "transitionDuration": "0.2s",
+        "easing": "ease",
+        "transform": "none"
+      }
+    ],
+    "links": [
+      {
+        "text": "Home",
+        "href": "#page-PBxTVyp5yqN3jP5D"
+      },
+      {
+        "text": "Our Story",
+        "href": "#page-PB5G9T3TBBYG00hs"
+      },
+      {
+        "text": "Details",
+        "href": "#page-PBR9lwGqVFZvz7bg"
+      },
+      {
+        "text": "RSVP",
+        "href": "#page-PBZ59R65nn7kD4Hc"
+      },
+      {
+        "text": "Home",
+        "href": "#page-PBxTVyp5yqN3jP5D"
+      },
+      {
+        "text": "Our Story",
+        "href": "#page-PB5G9T3TBBYG00hs"
+      },
+      {
+        "text": "Details",
+        "href": "#page-PBR9lwGqVFZvz7bg"
+      },
+      {
+        "text": "RSVP",
+        "href": "#page-PBZ59R65nn7kD4Hc"
+      },
+      {
+        "text": "VISIT MAP",
+        "href": "https://maps.app.goo.gl/TEcVB79spMZFkgwM8"
+      },
+      {
+        "text": "VISIT MAP",
+        "href": "https://maps.app.goo.gl/J5DYK7Le5qmUPqZX6"
+      },
+      {
+        "text": "View Hotel",
+        "href": "https://www.parklanenewyork.com/?utm_source=google-gbp&utm_medium=organic&utm_campaign=gbp"
+      },
+      {
+        "text": "View Hotel",
+        "href": "https://www.theplazany.com"
+      },
+      {
+        "text": "Designed with",
+        "href": "https://www.canva.com"
+      },
+      {
+        "text": "",
+        "href": "https://www.canva.com/policies/terms-of-use/"
+      },
+      {
+        "text": "",
+        "href": "https://www.canva.com/policies/acceptable-use-policy/"
+      },
+      {
+        "text": "",
+        "href": "https://www.canva.com/policies/privacy-policy/"
+      }
+    ]
+  },
+  "rsvp": {
+    "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/rsvp",
+    "animations": [
+      {
+        "name": "spin",
+        "state": "paused",
+        "timing": {
+          "delay": 0,
+          "direction": "normal",
+          "duration": 12000,
+          "easing": "linear",
+          "endDelay": 0,
+          "fill": "none",
+          "iterationStart": 0,
+          "iterations": Infinity
+        },
+        "keyframes": [
+          {
+            "offset": 0,
+            "easing": "linear",
+            "composite": "auto",
+            "transform": "rotate(0deg)",
+            "computedOffset": 0
+          },
+          {
+            "offset": 1,
+            "easing": "linear",
+            "composite": "auto",
+            "transform": "rotate(360deg)",
+            "computedOffset": 1
+          }
+        ]
+      }
+    ],
+    "animatedElements": [
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "opacity",
+        "transitionDuration": "0.1s",
+        "easing": "ease-out",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "opacity",
+        "transitionDuration": "0.1s",
+        "easing": "ease-out",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "opacity",
+        "transitionDuration": "0.1s",
+        "easing": "ease-out",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "opacity",
+        "transitionDuration": "0.1s",
+        "easing": "ease-out",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "opacity",
+        "transitionDuration": "0.1s",
+        "easing": "ease-out",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "opacity",
+        "transitionDuration": "0.1s",
+        "easing": "ease-out",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "opacity",
+        "transitionDuration": "0.1s",
+        "easing": "ease-out",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "opacity",
+        "transitionDuration": "0.1s",
+        "easing": "ease-out",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "transform",
+        "transitionDuration": "0.3s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "BUTTON",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "background-color",
+        "transitionDuration": "0.2s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "BUTTON",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "background-color",
+        "transitionDuration": "0.2s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "A",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "background-color",
+        "transitionDuration": "0.2s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "opacity",
+        "transitionDuration": "0.2s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "g",
+        "animation": "spin",
+        "duration": "12s",
+        "transition": "all",
+        "transitionDuration": "0s",
+        "easing": "ease",
+        "transform": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "opacity, visibility",
+        "transitionDuration": "0.35s, 0.35s",
+        "easing": "ease, ease",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "opacity, transform, visibility",
+        "transitionDuration": "0.35s",
+        "easing": "ease",
+        "transform": "matrix(1, 0, 0, 1, 0, 86.46)"
+      },
+      {
+        "tag": "BUTTON",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "background-color",
+        "transitionDuration": "0.2s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "SPAN",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "all",
+        "transitionDuration": "0.2s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "BUTTON",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "background-color",
+        "transitionDuration": "0.2s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "SPAN",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "all",
+        "transitionDuration": "0.2s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "DIV",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "opacity, transform, visibility",
+        "transitionDuration": "0.35s",
+        "easing": "ease",
+        "transform": "matrix(1, 0, 0, 1, 0, 56.1)"
+      },
+      {
+        "tag": "BUTTON",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "background-color",
+        "transitionDuration": "0.2s",
+        "easing": "ease",
+        "transform": "none"
+      },
+      {
+        "tag": "SPAN",
+        "animation": "none",
+        "duration": "0s",
+        "transition": "all",
+        "transitionDuration": "0.2s",
+        "easing": "ease",
+        "transform": "none"
+      }
+    ],
+    "links": [
+      {
+        "text": "Home",
+        "href": "#page-PBxTVyp5yqN3jP5D"
+      },
+      {
+        "text": "Our Story",
+        "href": "#page-PB5G9T3TBBYG00hs"
+      },
+      {
+        "text": "Details",
+        "href": "#page-PBR9lwGqVFZvz7bg"
+      },
+      {
+        "text": "RSVP",
+        "href": "#page-PBZ59R65nn7kD4Hc"
+      },
+      {
+        "text": "Home",
+        "href": "#page-PBxTVyp5yqN3jP5D"
+      },
+      {
+        "text": "Our Story",
+        "href": "#page-PB5G9T3TBBYG00hs"
+      },
+      {
+        "text": "Details",
+        "href": "#page-PBR9lwGqVFZvz7bg"
+      },
+      {
+        "text": "RSVP",
+        "href": "#page-PBZ59R65nn7kD4Hc"
+      },
+      {
+        "text": "Designed with",
+        "href": "https://www.canva.com"
+      },
+      {
+        "text": "",
+        "href": "https://www.canva.com/policies/terms-of-use/"
+      },
+      {
+        "text": "",
+        "href": "https://www.canva.com/policies/acceptable-use-policy/"
+      },
+      {
+        "text": "",
+        "href": "https://www.canva.com/policies/privacy-policy/"
+      }
+    ]
+  },
+  "interaction": [
+    {
+      "frame": 0,
+      "elapsed_ms": 81,
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/"
+    },
+    {
+      "frame": 1,
+      "elapsed_ms": 305,
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/"
+    },
+    {
+      "frame": 2,
+      "elapsed_ms": 538,
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/"
+    },
+    {
+      "frame": 3,
+      "elapsed_ms": 768,
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/"
+    },
+    {
+      "frame": 4,
+      "elapsed_ms": 1010,
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/"
+    },
+    {
+      "frame": 5,
+      "elapsed_ms": 1238,
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/"
+    },
+    {
+      "frame": 6,
+      "elapsed_ms": 1483,
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/"
+    },
+    {
+      "frame": 7,
+      "elapsed_ms": 1731,
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/"
+    },
+    {
+      "frame": 8,
+      "elapsed_ms": 1966,
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/"
+    },
+    {
+      "frame": 9,
+      "elapsed_ms": 2198,
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/"
+    },
+    {
+      "frame": 10,
+      "elapsed_ms": 2428,
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/"
+    },
+    {
+      "frame": 11,
+      "elapsed_ms": 2649,
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/"
+    },
+    {
+      "frame": 12,
+      "elapsed_ms": 2877,
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/"
+    },
+    {
+      "frame": 13,
+      "elapsed_ms": 3119,
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/"
+    },
+    {
+      "frame": 14,
+      "elapsed_ms": 3364,
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/"
+    },
+    {
+      "frame": 15,
+      "elapsed_ms": 3604,
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/"
+    },
+    {
+      "frame": 16,
+      "elapsed_ms": 3856,
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/"
+    },
+    {
+      "frame": 17,
+      "elapsed_ms": 4095,
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/"
+    },
+    {
+      "frame": 18,
+      "elapsed_ms": 4339,
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/"
+    },
+    {
+      "frame": 19,
+      "elapsed_ms": 4589,
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/"
+    },
+    {
+      "frame": 20,
+      "elapsed_ms": 4832,
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/"
+    },
+    {
+      "frame": 21,
+      "elapsed_ms": 5072,
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/"
+    },
+    {
+      "frame": 22,
+      "elapsed_ms": 5321,
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/"
+    },
+    {
+      "frame": 23,
+      "elapsed_ms": 5572,
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/"
+    },
+    {
+      "frame": 24,
+      "elapsed_ms": 5821,
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/"
+    },
+    {
+      "frame": 25,
+      "elapsed_ms": 6072,
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/"
+    },
+    {
+      "frame": 26,
+      "elapsed_ms": 6319,
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/"
+    },
+    {
+      "frame": 27,
+      "elapsed_ms": 6564,
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/"
+    },
+    {
+      "frame": 28,
+      "elapsed_ms": 6805,
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/"
+    },
+    {
+      "frame": 29,
+      "elapsed_ms": 7055,
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/"
+    },
+    {
+      "frame": 30,
+      "elapsed_ms": 7308,
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/"
+    },
+    {
+      "frame": 31,
+      "elapsed_ms": 7554,
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/"
+    },
+    {
+      "frame": 32,
+      "elapsed_ms": 7806,
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/"
+    },
+    {
+      "frame": 33,
+      "elapsed_ms": 8054,
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/"
+    },
+    {
+      "frame": 34,
+      "elapsed_ms": 8307,
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/"
+    },
+    {
+      "frame": 35,
+      "elapsed_ms": 8554,
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/"
+    },
+    {
+      "frame": 36,
+      "elapsed_ms": 8799,
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/"
+    },
+    {
+      "frame": 37,
+      "elapsed_ms": 9036,
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/"
+    },
+    {
+      "frame": 38,
+      "elapsed_ms": 9290,
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/"
+    },
+    {
+      "frame": 39,
+      "elapsed_ms": 9541,
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/"
+    }
+  ]
+}

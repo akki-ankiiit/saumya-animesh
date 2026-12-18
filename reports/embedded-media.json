@@ -1,0 +1,134 @@
+{
+  "desktop": {
+    "html_size_kb": 300.51,
+    "elements": {
+      "svg": 6,
+      "img": 4
+    },
+    "data_uri_count": 0,
+    "blob_uri_count": 0,
+    "css_background_count": 10,
+    "srcset_count": 0,
+    "media_sources": [
+      {
+        "tag": "img",
+        "attribute": "src",
+        "value": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/cc1dc41c7094cb919f983d9f4b8758eb.png"
+      },
+      {
+        "tag": "img",
+        "attribute": "src",
+        "value": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/953e874989442d245738c516d9d7e109.png"
+      },
+      {
+        "tag": "img",
+        "attribute": "src",
+        "value": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/e59c40ea526c88a3f320be98fba4d7f1.png"
+      },
+      {
+        "tag": "img",
+        "attribute": "src",
+        "value": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/e59c40ea526c88a3f320be98fba4d7f1.png"
+      }
+    ]
+  },
+  "laptop": {
+    "html_size_kb": 300.68,
+    "elements": {
+      "svg": 6,
+      "img": 4
+    },
+    "data_uri_count": 0,
+    "blob_uri_count": 0,
+    "css_background_count": 10,
+    "srcset_count": 0,
+    "media_sources": [
+      {
+        "tag": "img",
+        "attribute": "src",
+        "value": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/cc1dc41c7094cb919f983d9f4b8758eb.png"
+      },
+      {
+        "tag": "img",
+        "attribute": "src",
+        "value": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/953e874989442d245738c516d9d7e109.png"
+      },
+      {
+        "tag": "img",
+        "attribute": "src",
+        "value": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/e59c40ea526c88a3f320be98fba4d7f1.png"
+      },
+      {
+        "tag": "img",
+        "attribute": "src",
+        "value": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/e59c40ea526c88a3f320be98fba4d7f1.png"
+      }
+    ]
+  },
+  "mobile": {
+    "html_size_kb": 300.63,
+    "elements": {
+      "svg": 6,
+      "img": 4
+    },
+    "data_uri_count": 0,
+    "blob_uri_count": 0,
+    "css_background_count": 10,
+    "srcset_count": 0,
+    "media_sources": [
+      {
+        "tag": "img",
+        "attribute": "src",
+        "value": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/cc1dc41c7094cb919f983d9f4b8758eb.png"
+      },
+      {
+        "tag": "img",
+        "attribute": "src",
+        "value": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/953e874989442d245738c516d9d7e109.png"
+      },
+      {
+        "tag": "img",
+        "attribute": "src",
+        "value": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/e59c40ea526c88a3f320be98fba4d7f1.png"
+      },
+      {
+        "tag": "img",
+        "attribute": "src",
+        "value": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/e59c40ea526c88a3f320be98fba4d7f1.png"
+      }
+    ]
+  },
+  "tablet": {
+    "html_size_kb": 300.64,
+    "elements": {
+      "svg": 6,
+      "img": 4
+    },
+    "data_uri_count": 0,
+    "blob_uri_count": 0,
+    "css_background_count": 10,
+    "srcset_count": 0,
+    "media_sources": [
+      {
+        "tag": "img",
+        "attribute": "src",
+        "value": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/cc1dc41c7094cb919f983d9f4b8758eb.png"
+      },
+      {
+        "tag": "img",
+        "attribute": "src",
+        "value": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/953e874989442d245738c516d9d7e109.png"
+      },
+      {
+        "tag": "img",
+        "attribute": "src",
+        "value": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/e59c40ea526c88a3f320be98fba4d7f1.png"
+      },
+      {
+        "tag": "img",
+        "attribute": "src",
+        "value": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/e59c40ea526c88a3f320be98fba4d7f1.png"
+      }
+    ]
+  }
+}

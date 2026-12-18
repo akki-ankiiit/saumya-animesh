@@ -1,0 +1,426 @@
+[
+  {
+    "device": "laptop",
+    "route": "our-story",
+    "file": "reference/screenshots/additional/laptop/our-story/00.png",
+    "top": 0,
+    "height": 750,
+    "total": 5301
+  },
+  {
+    "device": "laptop",
+    "route": "our-story",
+    "file": "reference/screenshots/additional/laptop/our-story/01.png",
+    "top": 600,
+    "height": 750,
+    "total": 5301
+  },
+  {
+    "device": "laptop",
+    "route": "our-story",
+    "file": "reference/screenshots/additional/laptop/our-story/02.png",
+    "top": 1200,
+    "height": 750,
+    "total": 5301
+  },
+  {
+    "device": "laptop",
+    "route": "our-story",
+    "file": "reference/screenshots/additional/laptop/our-story/03.png",
+    "top": 1800,
+    "height": 750,
+    "total": 5301
+  },
+  {
+    "device": "laptop",
+    "route": "our-story",
+    "file": "reference/screenshots/additional/laptop/our-story/04.png",
+    "top": 2400,
+    "height": 750,
+    "total": 5301
+  },
+  {
+    "device": "laptop",
+    "route": "our-story",
+    "file": "reference/screenshots/additional/laptop/our-story/05.png",
+    "top": 3000,
+    "height": 750,
+    "total": 5301
+  },
+  {
+    "device": "laptop",
+    "route": "our-story",
+    "file": "reference/screenshots/additional/laptop/our-story/06.png",
+    "top": 3600,
+    "height": 750,
+    "total": 5301
+  },
+  {
+    "device": "laptop",
+    "route": "our-story",
+    "file": "reference/screenshots/additional/laptop/our-story/07.png",
+    "top": 4200,
+    "height": 750,
+    "total": 5301
+  },
+  {
+    "device": "laptop",
+    "route": "our-story",
+    "file": "reference/screenshots/additional/laptop/our-story/08.png",
+    "top": 4551,
+    "height": 750,
+    "total": 5301
+  },
+  {
+    "device": "laptop",
+    "route": "details",
+    "file": "reference/screenshots/additional/laptop/details/00.png",
+    "top": 0,
+    "height": 750,
+    "total": 3879
+  },
+  {
+    "device": "laptop",
+    "route": "details",
+    "file": "reference/screenshots/additional/laptop/details/01.png",
+    "top": 600,
+    "height": 750,
+    "total": 3879
+  },
+  {
+    "device": "laptop",
+    "route": "details",
+    "file": "reference/screenshots/additional/laptop/details/02.png",
+    "top": 1200,
+    "height": 750,
+    "total": 3879
+  },
+  {
+    "device": "laptop",
+    "route": "details",
+    "file": "reference/screenshots/additional/laptop/details/03.png",
+    "top": 1800,
+    "height": 750,
+    "total": 3879
+  },
+  {
+    "device": "laptop",
+    "route": "details",
+    "file": "reference/screenshots/additional/laptop/details/04.png",
+    "top": 2400,
+    "height": 750,
+    "total": 3879
+  },
+  {
+    "device": "laptop",
+    "route": "details",
+    "file": "reference/screenshots/additional/laptop/details/05.png",
+    "top": 3000,
+    "height": 750,
+    "total": 3879
+  },
+  {
+    "device": "laptop",
+    "route": "details",
+    "file": "reference/screenshots/additional/laptop/details/06.png",
+    "top": 3129.5,
+    "height": 750,
+    "total": 3879
+  },
+  {
+    "device": "laptop",
+    "route": "rsvp",
+    "file": "reference/screenshots/additional/laptop/rsvp/00.png",
+    "top": 0,
+    "height": 750,
+    "total": 3244
+  },
+  {
+    "device": "laptop",
+    "route": "rsvp",
+    "file": "reference/screenshots/additional/laptop/rsvp/01.png",
+    "top": 600,
+    "height": 750,
+    "total": 3244
+  },
+  {
+    "device": "laptop",
+    "route": "rsvp",
+    "file": "reference/screenshots/additional/laptop/rsvp/02.png",
+    "top": 1200,
+    "height": 750,
+    "total": 3244
+  },
+  {
+    "device": "laptop",
+    "route": "rsvp",
+    "file": "reference/screenshots/additional/laptop/rsvp/03.png",
+    "top": 1800,
+    "height": 750,
+    "total": 3244
+  },
+  {
+    "device": "laptop",
+    "route": "rsvp",
+    "file": "reference/screenshots/additional/laptop/rsvp/04.png",
+    "top": 2400,
+    "height": 750,
+    "total": 3244
+  },
+  {
+    "device": "laptop",
+    "route": "rsvp",
+    "file": "reference/screenshots/additional/laptop/rsvp/05.png",
+    "top": 2494,
+    "height": 750,
+    "total": 3244
+  },
+  {
+    "device": "tablet",
+    "route": "our-story",
+    "file": "reference/screenshots/additional/tablet/our-story/00.png",
+    "top": 0,
+    "height": 974,
+    "total": 5058
+  },
+  {
+    "device": "tablet",
+    "route": "our-story",
+    "file": "reference/screenshots/additional/tablet/our-story/01.png",
+    "top": 779,
+    "height": 974,
+    "total": 5058
+  },
+  {
+    "device": "tablet",
+    "route": "our-story",
+    "file": "reference/screenshots/additional/tablet/our-story/02.png",
+    "top": 1558,
+    "height": 974,
+    "total": 5058
+  },
+  {
+    "device": "tablet",
+    "route": "our-story",
+    "file": "reference/screenshots/additional/tablet/our-story/03.png",
+    "top": 2337,
+    "height": 974,
+    "total": 5058
+  },
+  {
+    "device": "tablet",
+    "route": "our-story",
+    "file": "reference/screenshots/additional/tablet/our-story/04.png",
+    "top": 3116,
+    "height": 974,
+    "total": 5058
+  },
+  {
+    "device": "tablet",
+    "route": "our-story",
+    "file": "reference/screenshots/additional/tablet/our-story/05.png",
+    "top": 3895,
+    "height": 974,
+    "total": 5058
+  },
+  {
+    "device": "tablet",
+    "route": "our-story",
+    "file": "reference/screenshots/additional/tablet/our-story/06.png",
+    "top": 4084,
+    "height": 974,
+    "total": 5058
+  },
+  {
+    "device": "tablet",
+    "route": "details",
+    "file": "reference/screenshots/additional/tablet/details/00.png",
+    "top": 0,
+    "height": 974,
+    "total": 3580
+  },
+  {
+    "device": "tablet",
+    "route": "details",
+    "file": "reference/screenshots/additional/tablet/details/01.png",
+    "top": 779,
+    "height": 974,
+    "total": 3580
+  },
+  {
+    "device": "tablet",
+    "route": "details",
+    "file": "reference/screenshots/additional/tablet/details/02.png",
+    "top": 1558,
+    "height": 974,
+    "total": 3580
+  },
+  {
+    "device": "tablet",
+    "route": "details",
+    "file": "reference/screenshots/additional/tablet/details/03.png",
+    "top": 2337,
+    "height": 974,
+    "total": 3580
+  },
+  {
+    "device": "tablet",
+    "route": "details",
+    "file": "reference/screenshots/additional/tablet/details/04.png",
+    "top": 2606.5,
+    "height": 974,
+    "total": 3580
+  },
+  {
+    "device": "tablet",
+    "route": "rsvp",
+    "file": "reference/screenshots/additional/tablet/rsvp/00.png",
+    "top": 0,
+    "height": 974,
+    "total": 3042
+  },
+  {
+    "device": "tablet",
+    "route": "rsvp",
+    "file": "reference/screenshots/additional/tablet/rsvp/01.png",
+    "top": 779,
+    "height": 974,
+    "total": 3042
+  },
+  {
+    "device": "tablet",
+    "route": "rsvp",
+    "file": "reference/screenshots/additional/tablet/rsvp/02.png",
+    "top": 1558,
+    "height": 974,
+    "total": 3042
+  },
+  {
+    "device": "tablet",
+    "route": "rsvp",
+    "file": "reference/screenshots/additional/tablet/rsvp/03.png",
+    "top": 2067.5,
+    "height": 974,
+    "total": 3042
+  },
+  {
+    "device": "mobile",
+    "route": "our-story",
+    "file": "reference/screenshots/additional/mobile/our-story/00.png",
+    "top": 0,
+    "height": 794,
+    "total": 3840
+  },
+  {
+    "device": "mobile",
+    "route": "our-story",
+    "file": "reference/screenshots/additional/mobile/our-story/01.png",
+    "top": 635,
+    "height": 794,
+    "total": 3840
+  },
+  {
+    "device": "mobile",
+    "route": "our-story",
+    "file": "reference/screenshots/additional/mobile/our-story/02.png",
+    "top": 1270,
+    "height": 794,
+    "total": 3840
+  },
+  {
+    "device": "mobile",
+    "route": "our-story",
+    "file": "reference/screenshots/additional/mobile/our-story/03.png",
+    "top": 1905,
+    "height": 794,
+    "total": 3840
+  },
+  {
+    "device": "mobile",
+    "route": "our-story",
+    "file": "reference/screenshots/additional/mobile/our-story/04.png",
+    "top": 2540,
+    "height": 794,
+    "total": 3840
+  },
+  {
+    "device": "mobile",
+    "route": "our-story",
+    "file": "reference/screenshots/additional/mobile/our-story/05.png",
+    "top": 3045.5,
+    "height": 794,
+    "total": 3840
+  },
+  {
+    "device": "mobile",
+    "route": "details",
+    "file": "reference/screenshots/additional/mobile/details/00.png",
+    "top": 0,
+    "height": 794,
+    "total": 2921
+  },
+  {
+    "device": "mobile",
+    "route": "details",
+    "file": "reference/screenshots/additional/mobile/details/01.png",
+    "top": 635,
+    "height": 794,
+    "total": 2921
+  },
+  {
+    "device": "mobile",
+    "route": "details",
+    "file": "reference/screenshots/additional/mobile/details/02.png",
+    "top": 1270,
+    "height": 794,
+    "total": 2921
+  },
+  {
+    "device": "mobile",
+    "route": "details",
+    "file": "reference/screenshots/additional/mobile/details/03.png",
+    "top": 1905,
+    "height": 794,
+    "total": 2921
+  },
+  {
+    "device": "mobile",
+    "route": "details",
+    "file": "reference/screenshots/additional/mobile/details/04.png",
+    "top": 2127.5,
+    "height": 794,
+    "total": 2921
+  },
+  {
+    "device": "mobile",
+    "route": "rsvp",
+    "file": "reference/screenshots/additional/mobile/rsvp/00.png",
+    "top": 0,
+    "height": 794,
+    "total": 2519
+  },
+  {
+    "device": "mobile",
+    "route": "rsvp",
+    "file": "reference/screenshots/additional/mobile/rsvp/01.png",
+    "top": 635,
+    "height": 794,
+    "total": 2519
+  },
+  {
+    "device": "mobile",
+    "route": "rsvp",
+    "file": "reference/screenshots/additional/mobile/rsvp/02.png",
+    "top": 1270,
+    "height": 794,
+    "total": 2519
+  },
+  {
+    "device": "mobile",
+    "route": "rsvp",
+    "file": "reference/screenshots/additional/mobile/rsvp/03.png",
+    "top": 1724.5,
+    "height": 794,
+    "total": 2519
+  }
+]

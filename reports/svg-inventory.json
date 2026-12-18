@@ -1,0 +1,56 @@
+[
+  {
+    "file": "reference/svg/reference-01.svg",
+    "bytes": 296,
+    "viewBox": null,
+    "paths": 1,
+    "circles": 0,
+    "rectangles": 0,
+    "permission": "reference-only-unverified"
+  },
+  {
+    "file": "reference/svg/reference-02.svg",
+    "bytes": 145,
+    "viewBox": null,
+    "paths": 1,
+    "circles": 0,
+    "rectangles": 0,
+    "permission": "reference-only-unverified"
+  },
+  {
+    "file": "reference/svg/reference-03.svg",
+    "bytes": 296,
+    "viewBox": null,
+    "paths": 1,
+    "circles": 0,
+    "rectangles": 0,
+    "permission": "reference-only-unverified"
+  },
+  {
+    "file": "reference/svg/reference-04.svg",
+    "bytes": 296,
+    "viewBox": null,
+    "paths": 1,
+    "circles": 0,
+    "rectangles": 0,
+    "permission": "reference-only-unverified"
+  },
+  {
+    "file": "reference/svg/reference-05.svg",
+    "bytes": 3227,
+    "viewBox": "20 20 55 55",
+    "paths": 0,
+    "circles": 0,
+    "rectangles": 9,
+    "permission": "reference-only-unverified"
+  },
+  {
+    "file": "reference/svg/reference-06.svg",
+    "bytes": 2531,
+    "viewBox": "0 0 80 30",
+    "paths": 1,
+    "circles": 0,
+    "rectangles": 0,
+    "permission": "reference-only-unverified"
+  }
+]

@@ -1,0 +1,206 @@
+{
+  "baseURL": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/",
+  "pages": {
+    "our-story": {
+      "scrollHeight": 5655,
+      "viewportHeight": 756,
+      "positions": [
+        0,
+        700,
+        1400,
+        2100,
+        2800,
+        3500,
+        4200,
+        4899
+      ],
+      "files": [
+        {
+          "path": "reference/screenshots/additional/desktop/our-story/00.jpg",
+          "scrollTop": 0,
+          "size": [
+            1920,
+            862
+          ]
+        },
+        {
+          "path": "reference/screenshots/additional/desktop/our-story/01.jpg",
+          "scrollTop": 700,
+          "size": [
+            1920,
+            806
+          ]
+        },
+        {
+          "path": "reference/screenshots/additional/desktop/our-story/02.jpg",
+          "scrollTop": 1400,
+          "size": [
+            1920,
+            806
+          ]
+        },
+        {
+          "path": "reference/screenshots/additional/desktop/our-story/03.jpg",
+          "scrollTop": 2100,
+          "size": [
+            1920,
+            806
+          ]
+        },
+        {
+          "path": "reference/screenshots/additional/desktop/our-story/04.jpg",
+          "scrollTop": 2800,
+          "size": [
+            1920,
+            806
+          ]
+        },
+        {
+          "path": "reference/screenshots/additional/desktop/our-story/05.jpg",
+          "scrollTop": 3500,
+          "size": [
+            1920,
+            806
+          ]
+        },
+        {
+          "path": "reference/screenshots/additional/desktop/our-story/06.jpg",
+          "scrollTop": 4200,
+          "size": [
+            1920,
+            806
+          ]
+        },
+        {
+          "path": "reference/screenshots/additional/desktop/our-story/07.jpg",
+          "scrollTop": 4899,
+          "size": [
+            1920,
+            806
+          ]
+        }
+      ]
+    },
+    "details": {
+      "scrollHeight": 4138,
+      "viewportHeight": 812,
+      "positions": [
+        0,
+        700,
+        1400,
+        2100,
+        2800,
+        3326
+      ],
+      "files": [
+        {
+          "path": "reference/screenshots/additional/desktop/details/00.jpg",
+          "scrollTop": 0,
+          "size": [
+            1920,
+            862
+          ]
+        },
+        {
+          "path": "reference/screenshots/additional/desktop/details/01.jpg",
+          "scrollTop": 700,
+          "size": [
+            1920,
+            862
+          ]
+        },
+        {
+          "path": "reference/screenshots/additional/desktop/details/02.jpg",
+          "scrollTop": 1400,
+          "size": [
+            1920,
+            862
+          ]
+        },
+        {
+          "path": "reference/screenshots/additional/desktop/details/03.jpg",
+          "scrollTop": 2100,
+          "size": [
+            1920,
+            862
+          ]
+        },
+        {
+          "path": "reference/screenshots/additional/desktop/details/04.jpg",
+          "scrollTop": 2800,
+          "size": [
+            1920,
+            862
+          ]
+        },
+        {
+          "path": "reference/screenshots/additional/desktop/details/05.jpg",
+          "scrollTop": 3326,
+          "size": [
+            1920,
+            806
+          ]
+        }
+      ]
+    },
+    "rsvp": {
+      "scrollHeight": 3460,
+      "viewportHeight": 756,
+      "positions": [
+        0,
+        700,
+        1400,
+        2100,
+        2704
+      ],
+      "files": [
+        {
+          "path": "reference/screenshots/additional/desktop/rsvp/00.jpg",
+          "scrollTop": 0,
+          "size": [
+            1920,
+            806
+          ]
+        },
+        {
+          "path": "reference/screenshots/additional/desktop/rsvp/01.jpg",
+          "scrollTop": 700,
+          "size": [
+            1920,
+            806
+          ]
+        },
+        {
+          "path": "reference/screenshots/additional/desktop/rsvp/02.jpg",
+          "scrollTop": 1400,
+          "size": [
+            1920,
+            806
+          ]
+        },
+        {
+          "path": "reference/screenshots/additional/desktop/rsvp/03.jpg",
+          "scrollTop": 2100,
+          "size": [
+            1920,
+            806
+          ]
+        },
+        {
+          "path": "reference/screenshots/additional/desktop/rsvp/04.jpg",
+          "scrollTop": 2704,
+          "size": [
+            1920,
+            806
+          ]
+        }
+      ]
+    }
+  },
+  "notes": [
+    "Desktop only; viewport screenshots, not stitched full-page images.",
+    "Canva uses a nested scroll container rather than document scrolling.",
+    "RSVP was not submitted.",
+    "Captured images are for reference; design and asset rights not established."
+  ]
+}

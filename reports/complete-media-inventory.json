@@ -1,0 +1,394 @@
+{
+  "total_unique_media": 55,
+  "extensions": {
+    ".woff": 17,
+    ".png": 12,
+    ".jpg": 6,
+    ".woff2": 20
+  },
+  "media": [
+    {
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/images/b46630e470f4040eba7033cf2435edce.woff",
+      "extension": ".woff",
+      "mime": "application/octet-stream",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/fonts/7444da3fc08f1f85e84b6326027fcc4a.woff",
+      "extension": ".woff",
+      "mime": "application/octet-stream",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/fonts/e7d7067aaf811fc432ef1d1d532ea8f5.woff",
+      "extension": ".woff",
+      "mime": "application/octet-stream",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/fonts/818cdbfa3f86184a75336273d702457a.woff",
+      "extension": ".woff",
+      "mime": "application/octet-stream",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/fonts/864215ecd5165c9707b82b2710049121.woff",
+      "extension": ".woff",
+      "mime": "application/octet-stream",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/fonts/c026733dc20c14742056cd3d076a7221.woff",
+      "extension": ".woff",
+      "mime": "application/octet-stream",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/fonts/3532a94cecc43fb3830efc26730a4f42.woff",
+      "extension": ".woff",
+      "mime": "application/octet-stream",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/953e874989442d245738c516d9d7e109.png",
+      "extension": ".png",
+      "mime": "image/png",
+      "permission": "unverified"
+    },
+    {
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/e59c40ea526c88a3f320be98fba4d7f1.png",
+      "extension": ".png",
+      "mime": "image/png",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/cc1dc41c7094cb919f983d9f4b8758eb.png",
+      "extension": ".png",
+      "mime": "image/png",
+      "permission": "unverified"
+    },
+    {
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/images/2d0b56e7e51cf11036ad8734bdb67e2d.png",
+      "extension": ".png",
+      "mime": "image/png",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/fonts/097c50ebc72fd38873024f38fed43246.woff",
+      "extension": ".woff",
+      "mime": "application/octet-stream",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/fonts/e67e104b467c768afd3069a5a3d90311.woff",
+      "extension": ".woff",
+      "mime": "application/octet-stream",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/65a8ae72e494aae720eec1f80f91613e.png",
+      "extension": ".png",
+      "mime": "image/png",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/faa518f1bf92ae57d562a8e2b4a886b6.png",
+      "extension": ".png",
+      "mime": "image/png",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/fb483e78075093491afad312f586c758.jpg",
+      "extension": ".jpg",
+      "mime": "image/jpeg",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/55f30d36a3a0295185ce66e02eb5991a.png",
+      "extension": ".png",
+      "mime": "image/png",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/3c1d77b9707954369286c5c9e0c9f7f0.png",
+      "extension": ".png",
+      "mime": "image/png",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/fonts/5908656328e219c8eb2c2215af93c628.woff",
+      "extension": ".woff",
+      "mime": "application/octet-stream",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/fonts/c001539ac5318724ffb40446fe1705bc.woff",
+      "extension": ".woff",
+      "mime": "application/octet-stream",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/435402e52361a1759ffd6e643b0fbf98.png",
+      "extension": ".png",
+      "mime": "image/png",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/9fefbb7ac71652c4ed62f4367d3eaa6e.jpg",
+      "extension": ".jpg",
+      "mime": "image/jpeg",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/1dff0636c96d393272a7223d31374f6c.png",
+      "extension": ".png",
+      "mime": "image/png",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://www.tickcounter.com/static/fonts/Open_Sans_latin.woff2",
+      "extension": ".woff2",
+      "mime": "font/woff2",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/39481a38bb1a8efcdd7cef256363655c.jpg",
+      "extension": ".jpg",
+      "mime": "image/jpeg",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/beb4ac4fa091611bdde5527518cc9655.jpg",
+      "extension": ".jpg",
+      "mime": "image/jpeg",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/fonts/0803f40e19a074a5520c2746a6ba3c95.woff",
+      "extension": ".woff",
+      "mime": "application/octet-stream",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/fonts/834f64ff415fb8f4f5d92d8fd40507e9.woff",
+      "extension": ".woff",
+      "mime": "application/octet-stream",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/fonts/b07201e0e9fc452103c1c0345b0e7c1d.woff",
+      "extension": ".woff",
+      "mime": "application/octet-stream",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/fonts/711f50b3a8c00bb7e2e05ef85f982cb6.woff",
+      "extension": ".woff",
+      "mime": "application/octet-stream",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://static.canva.com/web/images/b46630e470f4040eba7033cf2435edce.woff",
+      "extension": ".woff",
+      "mime": "font/woff",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://static.canva.com/web/images/6c048c87aa6c6f65a133d9c7abec473e.woff",
+      "extension": ".woff",
+      "mime": "font/woff",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://font-public.canva.com/YAFdJsjwyrY/0/RoxboroughCF-RegularItalic.f145d351345e5.8fcd808085cfac90900cd1c16b36fbf1.woff2",
+      "extension": ".woff2",
+      "mime": "application/octet-stream",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://font-public.canva.com/YACgEXvxf8Q/0/Lora.c87345ceb65eb56514768c598074a102.7a.d51d32d25a0832a85337297cb0b316bf.woff2",
+      "extension": ".woff2",
+      "mime": "application/octet-stream",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://font-public.canva.com/YAFdJsjwyrY/0/RoxboroughCF-Bold.bea2d1baa0cc87d531816f.d16ae9c6c7288eddfb088e592848834d.woff2",
+      "extension": ".woff2",
+      "mime": "application/octet-stream",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://font-public.canva.com/YAFdJsjwyrY/0/RoxboroughCF-HeavyItalic.f22b39c77f18fb8.ca70989ebb55ad6e1a8d43d9b53c7dec.woff2",
+      "extension": ".woff2",
+      "mime": "application/octet-stream",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://font-public.canva.com/YAFdJsjwyrY/0/RoxboroughCF-DemiBold3046718442460681640.4f742e6fd6b03d0cbe95bda0bb03f938.woff2",
+      "extension": ".woff2",
+      "mime": "application/octet-stream",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://font-public.canva.com/YACgEXvxf8Q/0/LoraBoldItalic.04f84cd510525dede3ddfadff.c36e8feb45c64ee58d21daf8d711be7f.woff2",
+      "extension": ".woff2",
+      "mime": "application/octet-stream",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://font-public.canva.com/YAFdJsjwyrY/0/RoxboroughCF-BoldItalic.4f1b2c8786465ad4.b7d95df55fc54672667d08e867609209.woff2",
+      "extension": ".woff2",
+      "mime": "application/octet-stream",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://font-public.canva.com/YAFdJsjwyrY/0/RoxboroughCF-Heavy.23fd0004518a30132cf5f.9230e6823082bed26e3eb736a5a8db95.woff2",
+      "extension": ".woff2",
+      "mime": "application/octet-stream",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://font-public.canva.com/YACgEXvxf8Q/0/LoraBold.eb2b8c98a8fc70a6cf461d7ead627e9.0f7db73679d033f6685e696b412ba1ac.woff2",
+      "extension": ".woff2",
+      "mime": "application/octet-stream",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://font-public.canva.com/YAFdJsjwyrY/0/RoxboroughCF-DemiBoldItalic1206353953489.b5a659c415fb530c40f681253b80e727.woff2",
+      "extension": ".woff2",
+      "mime": "application/octet-stream",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://font-public.canva.com/YAFdJsjwyrY/0/RoxboroughCF-LightItalic.5e43cc60a3a2ceb.3c6cf6b4650fe6c2059e6f55d03b73f0.woff2",
+      "extension": ".woff2",
+      "mime": "application/octet-stream",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://font-public.canva.com/YAFdJsjwyrY/0/RoxboroughCF-Light.0f97aa8613f0ed668c239.67005d18e22ddfa67f7ed62781351d2a.woff2",
+      "extension": ".woff2",
+      "mime": "application/octet-stream",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://font-public.canva.com/YAFdJsjwyrY/0/RoxboroughCF-Medium2944421315411300020.9.11043441b9eaa10ef821c01fb0e4f761.woff2",
+      "extension": ".woff2",
+      "mime": "application/octet-stream",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://font-public.canva.com/YAFdJsjwyrY/0/RoxboroughCF-Thin.8a91b30eed75bcd528c455.bdc3af541d153ebc1fc6c23aad88b8ba.woff2",
+      "extension": ".woff2",
+      "mime": "application/octet-stream",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://font-public.canva.com/YACgEXvxf8Q/0/LoraItalic.d36745bb0ed7cc14897bf9b1bc042.09c3a29ae4457696386a8b779bb7705e.woff2",
+      "extension": ".woff2",
+      "mime": "application/octet-stream",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://font-public.canva.com/YAFdJsjwyrY/0/RoxboroughCF-ThinItalic.75a3ce5779a577bc.7a05d91e5ac69f0c28258e3c25ee8cbf.woff2",
+      "extension": ".woff2",
+      "mime": "application/octet-stream",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://font-public.canva.com/YAFdJsjwyrY/0/RoxboroughCF-Regular.e4d299895eb66bfcbe4.a14c8bf2ac9bfef7a1e1f7e3b79640cf.woff2",
+      "extension": ".woff2",
+      "mime": "application/octet-stream",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://font-public.canva.com/YAFdJsjwyrY/0/RoxboroughCF-MediumItalic104100729520966.235e492373f04962adca2a3826644f03.woff2",
+      "extension": ".woff2",
+      "mime": "application/octet-stream",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://font-public.canva.com/YAGL3ik3iNM/0/abramoscript.5c197ad6a7007a3a6c18e13ec3f.efcfbbf0-2504-4b86-9048-2645fed69c01.woff2",
+      "extension": ".woff2",
+      "mime": "",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/cc385da1e0390b2f8cc2f7090021e1a1.png",
+      "extension": ".png",
+      "mime": "image/png",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/1fb44b413da2471760733fe8e3d41b6a.jpg",
+      "extension": ".jpg",
+      "mime": "image/jpeg",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/63ea884027103fc56cc542d2a57951a2.png",
+      "extension": ".png",
+      "mime": "image/png",
+      "status": 200,
+      "permission": "unverified"
+    },
+    {
+      "url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/5dd8ea037447fead1cdcc7da8019b831.jpg",
+      "extension": ".jpg",
+      "mime": "image/jpeg",
+      "status": 200,
+      "permission": "unverified"
+    }
+  ]
+}

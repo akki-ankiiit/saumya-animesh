@@ -1,0 +1,20 @@
+# local reference corpus (kept on disk, never committed)
+reference/
+.venv
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+.DS_Store
+# temporary captures and large generated QA images
+qa/screenshots/
+qa/videos/
+test-results/
+playwright-report/
+reports/*.jpg
+reports/*.png
+reports/*.webm
+qa/results.json
