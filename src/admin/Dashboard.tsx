@@ -1,10 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
-import { BedDouble, CalendarDays, ChevronDown, ChevronLeft, ChevronRight, Download, Inbox, Mail, Phone, RefreshCw, Search, SlidersHorizontal, Users, Utensils, X } from 'lucide-react'
-import { attendance, beds, events, formatDate, guestCount, type Guest } from './data'
+import { BedDouble, CalendarDays, ChevronDown, ChevronLeft, ChevronRight, Download, Inbox, Mail, Phone, RefreshCw, Search, SlidersHorizontal, Trash2, Users, Utensils, X } from 'lucide-react'
+import { attendance, beds, DeleteError, deleteResponse, events, formatDate, guestCount, type Guest } from './data'
 import { Lotus } from '../components/Artwork'
 
 const sum = (rows: Guest[], get: (g: Guest) => number) => rows.reduce((total, g) => total + get(g), 0)
 const pageSize = 10
+
+function AttendanceBadge({ guest }: { guest: Guest }) {
+  const label = attendance(guest)
+  const variant = label === 'Both days' ? 'both-days' : label === 'Declined' ? 'declined' : ''
+  return <span className={`badge ${variant}`}>{label}</span>
+}
 
 function Summary({ rows }: { rows: Guest[] }) {
   const guests = sum(rows, guestCount)
@@ -40,24 +46,44 @@ function Summary({ rows }: { rows: Guest[] }) {
   </>
 }
 
-function Detail({ guest: g, close }: { guest: Guest; close: () => void }) {
+function Detail({ guest: g, close, onDeleted }: { guest: Guest; close: () => void; onDeleted: Props['onDeleted'] }) {
   const ref = useRef<HTMLDialogElement>(null)
+  const [mode, setMode] = useState<'detail' | 'confirm' | 'deleting' | 'failed'>('detail')
+  const deleting = mode === 'deleting'
+  const [deleteError, setDeleteError] = useState('')
+  const removeButton = useRef<HTMLButtonElement>(null)
+  const cancelButton = useRef<HTMLButtonElement>(null)
+  async function remove() {
+    if (deleting) return
+    setMode('deleting')
+    try {
+      await deleteResponse(g.id)
+      ref.current?.close()
+      onDeleted(g.id)
+    } catch (error) {
+      setDeleteError(error instanceof DeleteError ? error.message : 'Could not verify deletion. Check your connection and refresh the guest list before retrying.')
+      setMode('failed')
+    }
+  }
+  useEffect(() => {
+    if (mode === 'confirm' || mode === 'failed') cancelButton.current?.focus()
+  }, [mode])
   const count = guestCount(g)
   const selectedEvents = events.filter(([key]) => g[key])
   useEffect(() => { ref.current?.showModal() }, [])
-  return <dialog className="response-detail" ref={ref} aria-labelledby="guest-name" onClose={close} onClick={e => {
-    if (e.target === e.currentTarget) ref.current?.close()
+  return <dialog className="response-detail" ref={ref} aria-labelledby="guest-name" onClose={close} onCancel={e => { if (deleting) e.preventDefault() }} onClick={e => {
+    if (!deleting && e.target === e.currentTarget) ref.current?.close()
   }}>
     <div className="detail-heading">
       <div>
         <h2 id="guest-name" dir="auto">{g.full_name}</h2>
         <small>Received {formatDate(g)} IST</small>
       </div>
-      <button aria-label="Close details" onClick={() => ref.current?.close()}><X /></button>
+      <button aria-label="Close details" disabled={deleting} onClick={() => ref.current?.close()}><X /></button>
     </div>
-    <div className="detail-body" tabIndex={0}>
+    <div className="detail-body" tabIndex={0} hidden={mode !== 'detail'}>
       <div className="detail-status">
-        <span className={count ? 'badge' : 'badge declined'}>{attendance(g)}</span>
+        <AttendanceBadge guest={g} />
         <span><Users /> {count} {count === 1 ? 'guest' : 'guests'}</span>
       </div>
       <section className="detail-message">
@@ -72,14 +98,29 @@ function Detail({ guest: g, close }: { guest: Guest; close: () => void }) {
         <div><dt><BedDouble />Accommodation</dt><dd>{g.accommodation_required ? `${beds(g)} staying` : 'Not required'}</dd></div>
         <div><dt><Utensils />Dietary preferences</dt><dd dir="auto">{g.dietary_requirements?.trim() || 'None provided'}</dd></div>
       </dl>
+      <button ref={removeButton} className="delete-response" onClick={() => setMode('confirm')}><Trash2 />Delete response</button>
     </div>
+    {mode !== 'detail' && <div className="detail-body confirm-delete">
+      <h3>Delete this response?</h3>
+      <p id="delete-warning">This permanently removes the RSVP and guest message from <strong dir="auto">{g.full_name}</strong>. This cannot be undone.</p>
+      {mode === 'failed' && <p role="alert">{deleteError}</p>}
+      <div>
+        <button ref={cancelButton} disabled={deleting} onClick={() => {
+          setMode('detail')
+          requestAnimationFrame(() => removeButton.current?.focus())
+        }}>Cancel</button>
+        <button className="delete-response" aria-describedby="delete-warning" disabled={deleting} onClick={remove}>
+          <Trash2 />{deleting ? 'Deleting…' : 'Delete permanently'}
+        </button>
+      </div>
+    </div>}
   </dialog>
 }
 
-type Props = { rows: Guest[]; time: Date; loading: boolean; refresh: () => void }
+type Props = { rows: Guest[]; time: Date; loading: boolean; refresh: () => void; onDeleted: (id: string) => void }
 const defaults = { query: '', day: '', event: '', needs: '' }
 
-export function Dashboard({ rows, time, loading, refresh }: Props) {
+export function Dashboard({ rows, time, loading, refresh, onDeleted }: Props) {
   const [filters, setFilters] = useState(defaults)
   const [filtersOpen, setFiltersOpen] = useState(false)
   const activeFilters = [filters.day, filters.event, filters.needs].filter(Boolean).length
@@ -168,7 +209,7 @@ export function Dashboard({ rows, time, loading, refresh }: Props) {
         <tbody>{visible.map(g => (
           <tr key={g.id} onClick={() => select(g.id)}>
             <td><button className="name">{g.full_name}</button><small>{g.phone}</small>{g.dietary_requirements && <small><Utensils /> Dietary note</small>}</td>
-            <td><span className={guestCount(g) ? 'badge' : 'badge declined'}>{attendance(g)}</span></td>
+            <td><AttendanceBadge guest={g} /></td>
             <td data-label="Guests">{guestCount(g)}</td><td data-label="Staying">{beds(g)}</td>
             <td className="note">{g.message?.trim() ? <span dir="auto">{g.message}</span> : <small>No message</small>}</td>
             <td>{formatDate(g)}</td><td><ChevronRight /></td>
@@ -180,6 +221,9 @@ export function Dashboard({ rows, time, loading, refresh }: Props) {
           {index} / {pages}<button aria-label="Next page" disabled={index === pages} onClick={() => setPage(index + 1)}><ChevronRight /></button></div>
       </div>
     </section>
-    {current && <Detail guest={current} close={() => select(null)} />}
+    {current && <Detail guest={current} close={() => select(null)} onDeleted={id => {
+      select(null)
+      onDeleted(id)
+    }} />}
   </>
 }

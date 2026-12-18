@@ -96,6 +96,10 @@ blockquote { margin: 16px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; l
 .choices label:nth-child(3) { width: 180px }
 .choices select:hover { border-color: #b79a87 }
 .choices select:has(option:checked:not([value=""])), .filter-toggle[aria-expanded=true] { background: #fcf3ee; color: var(--ink); border-color: #bf9292 }
+input:focus, .choices select:focus {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
 .choices option { background: white; color: #43292a }
 .choices button { border: none; color: var(--ink) }
 .filter-toggle { display: none }
@@ -109,6 +113,7 @@ td svg { margin-right: 6px; color: var(--muted) }
 td:first-child { max-width: 250px; overflow-wrap: anywhere }
 .name { border: none; padding: 0; min-height: 0; display: block; text-align: left; background: none; color: var(--ink); overflow-wrap: anywhere; max-width: 100% }
 .badge { display: inline-block; padding: 4px 10px; font-size: 13px; background: #e3f3ea; color: #19553d; border-radius: 24px; font-weight: 600 }
+.badge.both-days { background: #fae9c7; color: var(--ink); box-shadow: inset 0 0 0 1px #e5c38a; white-space: nowrap }
 .declined { background: #f9eae6; color: #8c4332 }
 .pagination, .pagination div { font-size: 14px; font-weight: 500 }
 .pagination div { gap: 14px }
@@ -148,6 +153,13 @@ article { padding: var(--gap) }
 .detail-heading svg { width: 21px; height: 21px }
 .detail-body { padding: 20px var(--inset) 12px; overflow-y: auto; overscroll-behavior: contain; font-size: 16px }
 .detail-body:focus-visible { outline-offset: -3px }
+.detail-body > .delete-response { margin: 12px 0; color: #962638; border-color: #e6bbc0 }
+.confirm-delete { padding-bottom: var(--inset) }
+.confirm-delete h3 { font-size: 19px }
+.confirm-delete [role=alert] { color: #962638; margin-top: 12px }
+.confirm-delete > div { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; margin-top: 24px }
+.confirm-delete .delete-response { background: #982437; border-color: #982437; color: white }
+.response-detail .delete-response:hover:not(:disabled) { background: #771328; color: white; border-color: #771328 }
 .detail-status, .detail-status span, .detail-body dt { display: flex; align-items: center; gap: 9px }
 .detail-status { gap: 16px; font-size: 15px; font-weight: 600 }
 .detail-status .badge { font-size: 14px; padding: 5px 12px }

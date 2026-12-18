@@ -20,7 +20,7 @@ img { user-select: none; -webkit-user-drag: none; }
 .rf label, .rf legend { display: block; font-weight: 700; margin-bottom: 8px; padding: 0; line-height: 1.35; }
 .rf input[type=text], .rf input[type=tel], .rf textarea { width: 100%; font: inherit; color: #701c1c; background: transparent; border: 1px solid #c9969a; border-radius: 8px; padding: 9px 10px; }
 .rf textarea { resize: vertical; min-height: 64px; }
-.rf input:focus-visible, .rf textarea:focus-visible { outline: 2px solid #701c1c; outline-offset: 1px; }
+.rf input:focus, .rf textarea:focus { outline: 2px solid #701c1c; outline-offset: -2px; }
 .rf [aria-invalid=true] { border-color: #b3261e; border-width: 2px; }
 .rf .rf__opt { position: relative; display: block; font-weight: 400; background: #eedcd5; border-radius: 8px; padding: 14px 12px; margin-bottom: 8px; cursor: pointer; min-height: 44px; }
 .rf .rf__opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
@@ -36,7 +36,6 @@ img { user-select: none; -webkit-user-drag: none; }
 .rf--done { text-align: center; display: grid; gap: 14px; align-content: center; outline: none; }
 .rf__h { font-size: 20px; margin: 0; }
 .rf input[type=text], .rf input[type=number] { width: 100%; font: inherit; color: #701c1c; background: transparent; border: 1px solid #c9969a; border-radius: 8px; padding: 9px 10px; }
-.rf input[type=number]:focus-visible { outline: 2px solid #701c1c; outline-offset: 1px; }
 .rf__row { display: flex; gap: 8px; }
 .rf__row .rf__opt { flex: 1; margin-bottom: 0; text-align: center; padding: 12px 6px; }
 .rf .rf__opt--s { padding: 10px 12px; text-align: left; }

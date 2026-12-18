@@ -38,6 +38,30 @@ export const beds = (g: Guest) => g.accommodation_required ? g.accommodation_gue
 
 export class AccessDenied extends Error {}
 
+export class DeleteError extends Error {}
+
+export async function deleteResponse(id: Guest['id']) {
+  if (!db || !id) throw new AccessDenied()
+  // RLS can silently filter a DELETE. Require the exact returned row before updating the UI.
+  const { data, error, status } = await db.from('wedding_rsvps').delete().eq('id', id)
+    .select('id').abortSignal(AbortSignal.timeout(15000)).single()
+  if (status === 401) throw new DeleteError('Your session expired. Sign in again to delete responses.')
+  if (status === 403 || error?.code === '42501') {
+    throw new DeleteError('Supabase denied deletion. Check the administrator DELETE permission on wedding_rsvps.')
+  }
+  if (error?.code === 'PGRST116') {
+    // A row hidden by the DELETE policy can still be visible to the admin SELECT policy.
+    const check = await db.from('wedding_rsvps').select('id').eq('id', id)
+      .abortSignal(AbortSignal.timeout(8000)).maybeSingle()
+    if (!check.error && check.data?.id === id) {
+      throw new DeleteError('This RSVP is still present. Check the administrator DELETE policy on wedding_rsvps in Supabase.')
+    }
+    if (!check.error && !check.data) throw new DeleteError('This RSVP is no longer visible. Close the dialog and refresh the guest list.')
+  }
+  if (error?.code === '23503') throw new DeleteError('Another record references this RSVP. Resolve that link before deleting it.')
+  if (error || data?.id !== id) throw new Error('Deletion not confirmed')
+}
+
 export async function readResponses(signal: AbortSignal) {
   if (!db) throw new AccessDenied()
   const check = await db.rpc('is_wedding_admin').abortSignal(signal)

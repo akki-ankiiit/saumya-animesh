@@ -25,6 +25,8 @@ Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in `.env.local` and 
 
 ## Administrator dashboard
 
+Apply `supabase/migrations/202612190001_admin_delete_rsvp.sql` once in the Supabase SQL Editor to enable administrator-only deletion. It requires the existing `public.is_wedding_admin()` function and administrator SELECT policy. Open a guest’s details and select **Delete response** to review and confirm removal.
+
 Open `/admin/login` with the administrator's Supabase email and password. The browser keeps the session in tab storage and checks `is_wedding_admin()` before loading responses. Keep the table's administrator-only SELECT policy enabled. The dashboard refreshes on Postgres Changes when enabled for `wedding_rsvps`, and also every 30 seconds while visible. Totals include every database response. Export PDF saves all matching pages of guests or messages. Sign out after use.
 
 ## Hosting

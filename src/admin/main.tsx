@@ -153,7 +153,11 @@ function Admin() {
     <main className="wrap">
       {failed && <div className="error bar" role="alert">Could not refresh RSVPs. {snapshot && 'Showing the last successful update.'}
         <button disabled={loading} onClick={() => refresh.current()}>Retry</button></div>}
-      {snapshot?.user === user ? <Dashboard {...snapshot} loading={loading} refresh={() => refresh.current()} />
+      {snapshot?.user === user ? <Dashboard {...snapshot} loading={loading} refresh={() => refresh.current()}
+        onDeleted={id => {
+          setSnapshot(previous => previous?.user === user ? { ...previous, rows: previous.rows.filter(row => row.id !== id) } : previous)
+          refresh.current()
+        }} />
         : !failed && <p role="status">Checking access and loading responses…</p>}
     </main>
   </>

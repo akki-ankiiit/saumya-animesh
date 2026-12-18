@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 
 async function mockSupabase(page: Page) {
-  const state = { admin: true, reads: 0, checks: 0, invalid: false, offline: false }
+  const state = { admin: true, reads: 0, checks: 0, invalid: false, offline: false, deletes: [] as string[], allowDelete: false }
   const rows = Array.from({ length: 12 }, (_, i) => ({
     id: `mock-${i}`, full_name: `Party ${i + 1}`, phone: '2025550100', created_at: '2026-12-18T12:00:00Z',
     guest_count: i === 0 ? 3 : 1, attending_23_jan: i !== 11, attending_24_jan: i === 0,
@@ -22,8 +22,17 @@ async function mockSupabase(page: Page) {
     return route.fulfill({ json: state.admin })
   })
   await page.route('**/rest/v1/wedding_rsvps**', route => {
+    if (route.request().method() === 'DELETE') {
+      const id = new URL(route.request().url()).searchParams.get('id')
+      state.deletes.push(id ?? '')
+      const index = rows.findIndex(row => `eq.${row.id}` === id)
+      if (!state.allowDelete || index < 0) return route.fulfill({ status: 406, json: { code: 'PGRST116' } })
+      return route.fulfill({ json: { id: rows.splice(index, 1)[0].id } })
+    }
     state.reads++
     if (state.offline) return route.fulfill({ status: 403, json: { code: '42501' } })
+    const filter = new URL(route.request().url()).searchParams.get('id')
+    if (filter) return route.fulfill({ json: rows.filter(row => `eq.${row.id}` === filter).map(({id}) => ({id})) })
     const start = Number(new URL(route.request().url()).searchParams.get('offset'))
     // Simulate a server-side row limit smaller than the requested range.
     const batch = rows.slice(start, start + 7)
@@ -38,6 +47,29 @@ async function login(page: Page) {
   await page.getByLabel('Password').fill(crypto.randomUUID())
   await page.getByRole('button', { name: 'Sign in' }).click()
 }
+
+test('response deletion requires confirmation and updates totals only after a verified delete', async ({ page }) => {
+  const state = await mockSupabase(page)
+  await page.goto('/admin/login')
+  await login(page)
+  await expect(page.locator('tbody .both-days')).toHaveText('Both days')
+  await page.getByRole('button', { name: 'Party 1', exact: true }).click()
+  const dialog = page.getByRole('dialog')
+  await expect(dialog.locator('.both-days')).toHaveText('Both days')
+  await dialog.getByText('Delete response').click()
+  await dialog.getByText('Cancel').click()
+  expect(state.deletes).toEqual([])
+  await dialog.getByText('Delete response').click()
+  await dialog.getByText('Delete permanently').click()
+  await expect(dialog.getByRole('alert')).toContainText('DELETE policy')
+  await expect(page.locator('.metrics strong')).toHaveText(['12', '13', '2', '1'])
+  state.allowDelete = true
+  await dialog.getByText('Delete permanently').click()
+  await expect(dialog).toHaveCount(0)
+  await expect(page.locator('.metrics strong')).toHaveText(['11', '10', '0', '0'])
+  await expect(page.getByRole('button', { name: 'Party 1', exact: true })).toHaveCount(0)
+  expect(state.deletes).toEqual(['eq.mock-0', 'eq.mock-0'])
+})
 
 test('anonymous, invalid and non-admin sessions never query responses', async ({ page }) => {
   const state = await mockSupabase(page)
