@@ -188,36 +188,46 @@ function Reply() {
   )
 }
 
-export default function App() {
+export default function App({ music }: { music: HTMLAudioElement }) {
   const [route, setRoute] = useState(() => routeFromPath(location.pathname))
   const reduced = usePrefersReducedMotion()
   const root = useRef<HTMLElement>(null)
-  const music = useRef<HTMLAudioElement>(null)
-  const [playing, setPlaying] = useState(false)
-  const [musicError, setMusicError] = useState(false)
-  const musicStarted = useRef(false)
+  const [playing, setPlaying] = useState(!music.paused)
+  const [musicError, setMusicError] = useState(!!music.error)
+  const musicStarted = useRef(!music.paused)
   function playMusic() {
-    const audio = music.current!
     // The track includes a six-second fade-in and a low background level, including on iOS.
-    if (audio.currentTime > 0) {
-      gsap.fromTo(audio, { volume: 0 }, { volume: 1, duration: 1.5, ease: 'sine.inOut', overwrite: true })
+    if (music.currentTime > 0) {
+      gsap.fromTo(music, { volume: 0 }, { volume: 1, duration: 1.5, ease: 'sine.inOut', overwrite: true })
     }
     setMusicError(false)
-    void audio.play().catch((error) => {
+    void music.play().catch((error) => {
       if (error.name !== 'AbortError' && error.name !== 'NotAllowedError') setMusicError(true)
     })
   }
   useLayoutEffect(() => {
+    const syncPlayback = () => {
+      setPlaying(!music.paused)
+      if (music.paused) gsap.killTweensOf(music)
+      else musicStarted.current = true
+    }
+    syncPlayback()
+    music.addEventListener('playing', syncPlayback)
+    music.addEventListener('pause', syncPlayback)
     // Browsers that block audible autoplay require a user gesture before play().
     const start = (event: Event) => {
-      if (musicStarted.current || !music.current?.paused) return
+      if (musicStarted.current || !music.paused) return
       if (event.target instanceof Element && event.target.closest('.music')) return
       playMusic()
     }
-    const gestures = ['pointerup', 'keydown', 'click']
+    const gestures = ['pointerup', 'touchend', 'keydown', 'click']
     gestures.forEach((type) => window.addEventListener(type, start, true))
-    return () => gestures.forEach((type) => window.removeEventListener(type, start, true))
-  }, [])
+    return () => {
+      music.removeEventListener('playing', syncPlayback)
+      music.removeEventListener('pause', syncPlayback)
+      gestures.forEach((type) => window.removeEventListener(type, start, true))
+    }
+  }, [music])
   useLayoutEffect(() => {
     const back = () => setRoute(routeFromPath(location.pathname))
     history.scrollRestoration = 'manual'
@@ -334,20 +344,6 @@ export default function App() {
   return (
     <div onClick={navigate}>
       {!reduced && <Petals />}
-      <audio
-        ref={music}
-        src="/assets/mangal-rang.mp3"
-        loop
-        autoPlay
-        onPlaying={() => {
-          musicStarted.current = true
-          setPlaying(true)
-        }}
-        onPause={(event) => {
-          gsap.killTweensOf(event.currentTarget)
-          setPlaying(false)
-        }}
-      />
       <header className="topbar">
         <a className="brand" href="/" aria-label={w.siteTitle}>
           S<span>&amp;</span>A
@@ -366,8 +362,8 @@ export default function App() {
           title={musicError ? 'Retry music' : playing ? 'Pause music' : 'Play music'}
           onClick={() => {
             musicStarted.current = true
-            if (music.current?.paused) playMusic()
-            else music.current?.pause()
+            if (music.paused) playMusic()
+            else music.pause()
           }}
         >
           {playing ? (
