@@ -41,3 +41,7 @@ Serve `dist/` as static files with a fallback to `index.html` so that `/our-stor
 Tests run in Chromium and Playwright's WebKit (`npm test`). WebKit is not Safari and not a physical iPhone.
 
 `reference/` (the local research corpus) is not committed and is ignored by Git.
+
+## Original-template reconstruction (current)
+
+The site now reproduces the owner's Canva template from measured data: `qa/ref-dump2.mjs` (capture), `scripts/build_scenes.py` (-> `src/scenes`), `src/components/SceneView.tsx` (renderer). Fidelity numbers and limitations: `reports/visual-fidelity.md`. The earlier independent design is in `src/legacy/` and git commit `a6774b4`. Commercial fonts are untracked (`src/assets/fonts-restricted/`); do not deploy a local build that bundles them without licences.

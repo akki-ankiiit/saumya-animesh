@@ -12,7 +12,7 @@ export default defineConfig({
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 720 } } },
     // Playwright's WebKit build (not Safari itself, and not a physical iPhone): interaction specs only
-    { name: 'webkit', use: { ...devices['Desktop Safari'], viewport: { width: 1280, height: 720 } }, testMatch: /(envelope|navigation|rsvp|countdown)\.spec\.ts/ },
+    { name: 'webkit', use: { ...devices['Desktop Safari'], viewport: { width: 1280, height: 720 } }, testMatch: /original\.spec\.ts/ },
   ],
   webServer: external
     ? undefined

@@ -5,6 +5,7 @@ import { remainingUntil, zonedTimeToUtc } from '../lib/dates'
 const target = zonedTimeToUtc(wedding.date.local, wedding.date.timeZone)
 const pad = (n: number) => String(n).padStart(2, '0')
 
+/** Replaces the original's embedded countdown widget; same layout (DD : HH : MM : SS with small captions). */
 export function Countdown() {
   const [now, setNow] = useState(() => Date.now())
   useEffect(() => {
@@ -13,19 +14,15 @@ export function Countdown() {
   }, [])
   const r = remainingUntil(target, now)
   const { labels, doneText } = wedding.countdown
-  const units = [
-    ['days', r.days],
-    ['hours', r.hours],
-    ['minutes', r.minutes],
-    ['seconds', r.seconds],
-  ] as const
-  if (r.done) return <p className="countdown__done script" role="status">{doneText}</p>
+  if (r.done) return <p className="cd cd--done" role="status">{doneText}</p>
+  const units = [['days', r.days, String(r.days)], ['hours', r.hours, pad(r.hours)], ['minutes', r.minutes, pad(r.minutes)], ['seconds', r.seconds, pad(r.seconds)]] as const
   return (
-    <div className="countdown" role="timer" aria-label={`${r.days} days, ${r.hours} hours, ${r.minutes} minutes until the wedding`}>
-      {units.map(([key, value]) => (
-        <div className="countdown__unit" key={key}>
-          <span className="countdown__num" data-unit={key}>{key === 'days' ? String(value) : pad(value)}</span>
-          <span className="countdown__label">{labels[key]}</span>
+    <div className="cd" role="timer" aria-label={`${r.days} days, ${r.hours} hours, ${r.minutes} minutes until the wedding`}>
+      {units.map(([k, , txt], i) => (
+        <div className="cd__u" key={k}>
+          <span className="cd__n" data-unit={k}>{txt}</span>
+          <span className="cd__l">{labels[k]}</span>
+          {i < 3 && <span className="cd__c" aria-hidden="true">:</span>}
         </div>
       ))}
     </div>

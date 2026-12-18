@@ -1,126 +1,110 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Envelope } from './components/Envelope'
-import { Nav } from './components/Nav'
-import { SealDefs } from './components/WaxSeal'
-import { Details } from './sections/Details'
-import { OurStory } from './sections/OurStory'
-import { Rsvp } from './sections/Rsvp'
-import { SECTIONS, idToPath, pathToId, type SectionId } from './lib/nav'
+import { animate } from 'motion'
+import { OriginalNav } from './components/OriginalNav'
+import { SceneView } from './components/SceneView'
+import { Countdown } from './components/Countdown'
+import { RsvpForm } from './components/RsvpForm'
+import { HREF_TO_PATH, loadScene, routeFromPath, sampleFor, type Route, type Scene } from './lib/scenes'
 import { usePrefersReducedMotion } from './lib/hooks'
+import { installRestrictedFonts } from './lib/fonts'
+import { wedding } from './data/wedding'
 
-const OPENED_KEY = 'wedding:opened'
+installRestrictedFonts()
 
-const readOpened = () => {
-  try {
-    return sessionStorage.getItem(OPENED_KEY) === '1'
-  } catch {
-    return false
-  }
-}
+interface Shown { route: Route; scene: Scene; key: number }
 
-function scrollToId(id: SectionId, smooth: boolean) {
-  if (id === 'home') {
-    window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' })
-    return
-  }
-  const el = document.getElementById(id)
-  if (!el) return
-  const top = el.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) * 16 || 56) + 1
-  window.scrollTo({ top, behavior: smooth ? 'smooth' : 'auto' })
+function useViewport() {
+  const [v, setV] = useState({ w: window.innerWidth, h: window.innerHeight })
+  useEffect(() => {
+    let raf = 0
+    const on = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => setV({ w: window.innerWidth, h: window.innerHeight })) }
+    window.addEventListener('resize', on)
+    return () => window.removeEventListener('resize', on)
+  }, [])
+  return v
 }
 
 export default function App() {
-  // Deep links (/details etc.) skip the envelope: a guest opening a shared section link should land there.
-  const [initialOpen] = useState(() => readOpened() || pathToId(window.location.pathname) !== 'home')
-  const [opened, setOpened] = useState(initialOpen)
-  const [active, setActive] = useState<SectionId>(() => pathToId(window.location.pathname))
   const reduced = usePrefersReducedMotion()
-  const programmatic = useRef(false)
+  const vp = useViewport()
+  const [path, setPath] = useState(() => window.location.pathname)
+  const route = routeFromPath(path)
+  const [shown, setShown] = useState<Shown | null>(null)
+  const [leaving, setLeaving] = useState<(Shown & { y: number }) | null>(null)
+  const [navScene, setNavScene] = useState<Scene | null>(null)
+  const keyRef = useRef(0)
+  const shownRef = useRef<Shown | null>(null)
+  const leaveEl = useRef<HTMLDivElement>(null)
+  shownRef.current = shown
 
-  useEffect(() => {
-    document.documentElement.classList.toggle('is-locked', !opened)
-  }, [opened])
-
-  const onOpened = useCallback(() => {
-    try {
-      sessionStorage.setItem(OPENED_KEY, '1')
-    } catch {
-      /* private mode */
-    }
-    setOpened(true)
+  const go = useCallback((to: string) => {
+    if (to === window.location.pathname) return
+    window.history.pushState({}, '', to)
+    setPath(to)
   }, [])
 
-  const go = useCallback(
-    (id: SectionId) => {
-      const path = idToPath(id)
-      if (window.location.pathname !== path) window.history.pushState({}, '', path)
-      setActive(id)
-      programmatic.current = true
-      scrollToId(id, !reduced)
-      window.setTimeout(() => (programmatic.current = false), reduced ? 50 : 900)
-    },
-    [reduced],
-  )
-
-  // initial deep-link scroll, and history back/forward
   useEffect(() => {
     if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual'
-    const first = pathToId(window.location.pathname)
-    if (first !== 'home') requestAnimationFrame(() => scrollToId(first, false))
-    const onPop = () => {
-      const id = pathToId(window.location.pathname)
-      setActive(id)
-      programmatic.current = true
-      scrollToId(id, false)
-      window.setTimeout(() => (programmatic.current = false), 80)
-    }
-    window.addEventListener('popstate', onPop)
-    return () => window.removeEventListener('popstate', onPop)
+    const on = () => setPath(window.location.pathname)
+    window.addEventListener('popstate', on)
+    return () => window.removeEventListener('popstate', on)
   }, [])
 
-  // scroll spy keeps the nav and the URL in step with what is on screen
+  // navigation bar scene (from the home page sample for this width)
+  useEffect(() => { void loadScene('home', vp.w).then(setNavScene) }, [sampleFor(vp.w)])
+
   useEffect(() => {
-    if (!opened) return
-    let raf = 0
-    const update = () => {
-      raf = 0
-      const line = window.innerHeight * 0.4
-      let current: SectionId = 'home'
-      for (const s of SECTIONS) {
-        const el = document.getElementById(s.id)
-        if (el && el.getBoundingClientRect().top <= line) current = s.id
-      }
-      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4
-      if (atBottom) current = 'rsvp'
-      setActive(current)
-      if (!programmatic.current && window.location.pathname !== idToPath(current)) {
-        window.history.replaceState({}, '', idToPath(current))
-      }
-    }
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update)
-    }
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
-      if (raf) cancelAnimationFrame(raf)
-    }
-  }, [opened])
+    let cancelled = false
+    void loadScene(route, vp.w).then((scene) => {
+      if (cancelled) return
+      const cur = shownRef.current
+      if (cur && cur.route === route) { setShown({ ...cur, scene }); return }   // only the viewport sample changed
+      const y = window.scrollY
+      setLeaving(cur ? { ...cur, y } : null)
+      setShown({ route, scene, key: ++keyRef.current })
+      window.scrollTo(0, 0)
+      document.title = route === 'home' ? 'You are invited' : `${{ 'our-story': 'Our Story', details: 'Details', rsvp: 'RSVP' }[route]} | ${wedding.siteTitle}`
+    })
+    return () => { cancelled = true }
+  }, [route, sampleFor(vp.w)])
+
+  // outgoing page fades out over the page that is already mounted underneath (measured: ~0.23 s, ease-out)
+  useEffect(() => {
+    if (!leaving) return
+    if (reduced || !leaveEl.current) { setLeaving(null); return }
+    const c = animate(leaveEl.current, { opacity: [1, 0] }, { duration: 0.24, ease: [0.2, 0.6, 0.3, 1] })
+    void c.then(() => setLeaving(null))
+    return () => c.stop()
+  }, [leaving, reduced])
+
+  const renderPage = (p: Shown, interactive: boolean) => {
+    const s = vp.w / p.scene.w
+    const isHome = p.route === 'home'
+    const avail = vp.h - 50
+    const pageH = isHome ? avail : p.scene.h * s
+    const dy = isHome ? Math.max(0, (avail - p.scene.ch * s) / 2) : 0
+    return (
+      <div className={`page page--${p.route}`} style={{ height: pageH, width: vp.w }}>
+        <div style={{ position: 'absolute', left: 0, top: dy, width: vp.w }}>
+          <SceneView
+            scene={p.scene} scale={s} route={p.route} idPrefix={`${p.route}-${p.key}-`} reduced={reduced} play={interactive} onNavigate={go} hrefMap={HREF_TO_PATH}
+            renderFrame={(r) => (r.src === 'tickcounter' ? <Countdown /> : <RsvpForm width={r.w} height={r.h} />)}
+          />
+        </div>
+      </div>
+    )
+  }
 
   return (
     <>
-      <SealDefs />
-      <a className="skip" href="#our-story" onClick={(e) => { e.preventDefault(); go('our-story') }}>Skip to the invitation</a>
-      <Nav active={active} visible={opened} go={go} />
-      <main>
-        <Envelope initialOpen={initialOpen} onOpened={onOpened} go={go} />
-        <div className="below" inert={!opened}>
-          <OurStory />
-          <Details />
-          <Rsvp />
-        </div>
+      {navScene && <OriginalNav scene={navScene} vw={vp.w} active={route} onNavigate={go} reduced={reduced} />}
+      <main className="stage-root" style={{ paddingTop: 50 }}>
+        {shown && <div key={shown.key}>{renderPage(shown, true)}</div>}
+        {leaving && (
+          <div ref={leaveEl} className="leaving" style={{ top: 50, height: vp.h - 50 }}>
+            <div style={{ transform: `translateY(${-leaving.y}px)` }}>{renderPage(leaving, false)}</div>
+          </div>
+        )}
       </main>
     </>
   )

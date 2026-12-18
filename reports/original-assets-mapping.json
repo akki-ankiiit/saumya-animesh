@@ -1,0 +1,299 @@
+{
+  "note": "Ownership of the Canva template was confirmed by the user. Font files embedded in a Canva site are licensed to Canva, not automatically to the template owner, so commercial fonts are kept local and untracked.",
+  "base": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/",
+  "assets": [
+    {
+      "reference_url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/953e874989442d245738c516d9d7e109.png",
+      "local": "public/assets/original/953e874989442d245738c516d9d7e109.webp",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "usage": "Home: closed envelope with embossed floral flap (full-bleed background)",
+      "pages": "home",
+      "bytes": 500426,
+      "rights": "owner-confirmed (user states ownership of the Canva template and authorises reproduction)",
+      "caveats": "Photographs show identifiable people and appear AI-generated or stock-composited inside the template; confirm model/stock licensing before public use. These are template placeholders and will be replaced."
+    },
+    {
+      "reference_url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/e59c40ea526c88a3f320be98fba4d7f1.png",
+      "local": "public/assets/original/e59c40ea526c88a3f320be98fba4d7f1.webp",
+      "dimensions": [
+        799,
+        782
+      ],
+      "mode": "RGBA",
+      "usage": "Blank wax seal (home seal and opened-envelope seal)",
+      "pages": "home, our-story",
+      "bytes": 123362,
+      "rights": "owner-confirmed (user states ownership of the Canva template and authorises reproduction)",
+      "caveats": "Photographs show identifiable people and appear AI-generated or stock-composited inside the template; confirm model/stock licensing before public use. These are template placeholders and will be replaced."
+    },
+    {
+      "reference_url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/cc1dc41c7094cb919f983d9f4b8758eb.png",
+      "local": "public/assets/original/cc1dc41c7094cb919f983d9f4b8758eb.webp",
+      "dimensions": [
+        799,
+        754
+      ],
+      "mode": "RGBA",
+      "usage": "Wax seal with SL monogram (artwork; live text overlay used so initials stay editable)",
+      "pages": "home",
+      "bytes": 119264,
+      "rights": "owner-confirmed (user states ownership of the Canva template and authorises reproduction)",
+      "caveats": "Photographs show identifiable people and appear AI-generated or stock-composited inside the template; confirm model/stock licensing before public use. These are template placeholders and will be replaced."
+    },
+    {
+      "reference_url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/faa518f1bf92ae57d562a8e2b4a886b6.png",
+      "local": "public/assets/original/faa518f1bf92ae57d562a8e2b4a886b6.webp",
+      "dimensions": [
+        533,
+        800
+      ],
+      "mode": "RGBA",
+      "usage": "Opened envelope back with flap",
+      "pages": "our-story",
+      "bytes": 42596,
+      "rights": "owner-confirmed (user states ownership of the Canva template and authorises reproduction)",
+      "caveats": "Photographs show identifiable people and appear AI-generated or stock-composited inside the template; confirm model/stock licensing before public use. These are template placeholders and will be replaced."
+    },
+    {
+      "reference_url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/3c1d77b9707954369286c5c9e0c9f7f0.png",
+      "local": "public/assets/original/3c1d77b9707954369286c5c9e0c9f7f0.webp",
+      "dimensions": [
+        666,
+        799
+      ],
+      "mode": "RGBA",
+      "usage": "Envelope front pocket (embossed)",
+      "pages": "our-story",
+      "bytes": 153764,
+      "rights": "owner-confirmed (user states ownership of the Canva template and authorises reproduction)",
+      "caveats": "Photographs show identifiable people and appear AI-generated or stock-composited inside the template; confirm model/stock licensing before public use. These are template placeholders and will be replaced."
+    },
+    {
+      "reference_url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/55f30d36a3a0295185ce66e02eb5991a.png",
+      "local": "public/assets/original/55f30d36a3a0295185ce66e02eb5991a.webp",
+      "dimensions": [
+        533,
+        800
+      ],
+      "mode": "RGBA",
+      "usage": "Lace die-cut invitation card",
+      "pages": "our-story",
+      "bytes": 146412,
+      "rights": "owner-confirmed (user states ownership of the Canva template and authorises reproduction)",
+      "caveats": "Photographs show identifiable people and appear AI-generated or stock-composited inside the template; confirm model/stock licensing before public use. These are template placeholders and will be replaced."
+    },
+    {
+      "reference_url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/65a8ae72e494aae720eec1f80f91613e.png",
+      "local": "public/assets/original/65a8ae72e494aae720eec1f80f91613e.webp",
+      "dimensions": [
+        800,
+        263
+      ],
+      "mode": "RGBA",
+      "usage": "Envelope shadow",
+      "pages": "our-story",
+      "bytes": 19266,
+      "rights": "owner-confirmed (user states ownership of the Canva template and authorises reproduction)",
+      "caveats": "Photographs show identifiable people and appear AI-generated or stock-composited inside the template; confirm model/stock licensing before public use. These are template placeholders and will be replaced."
+    },
+    {
+      "reference_url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/63ea884027103fc56cc542d2a57951a2.png",
+      "local": "public/assets/original/63ea884027103fc56cc542d2a57951a2.webp",
+      "dimensions": [
+        532,
+        799
+      ],
+      "mode": "RGB",
+      "usage": "Couple photo (B&W) on card, mobile crop",
+      "pages": "our-story",
+      "bytes": 65268,
+      "rights": "owner-confirmed (user states ownership of the Canva template and authorises reproduction)",
+      "caveats": "Photographs show identifiable people and appear AI-generated or stock-composited inside the template; confirm model/stock licensing before public use. These are template placeholders and will be replaced."
+    },
+    {
+      "reference_url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/435402e52361a1759ffd6e643b0fbf98.png",
+      "local": "public/assets/original/435402e52361a1759ffd6e643b0fbf98.webp",
+      "dimensions": [
+        1023,
+        1537
+      ],
+      "mode": "RGB",
+      "usage": "Couple photo (B&W) on card, desktop crop",
+      "pages": "our-story",
+      "bytes": 173500,
+      "rights": "owner-confirmed (user states ownership of the Canva template and authorises reproduction)",
+      "caveats": "Photographs show identifiable people and appear AI-generated or stock-composited inside the template; confirm model/stock licensing before public use. These are template placeholders and will be replaced."
+    },
+    {
+      "reference_url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/fb483e78075093491afad312f586c758.jpg",
+      "local": "public/assets/original/fb483e78075093491afad312f586c758.jpg",
+      "dimensions": [
+        600,
+        800
+      ],
+      "mode": "RGB",
+      "usage": "Couple close-up (B&W)",
+      "pages": "our-story",
+      "bytes": 60480,
+      "rights": "owner-confirmed (user states ownership of the Canva template and authorises reproduction)",
+      "caveats": "Photographs show identifiable people and appear AI-generated or stock-composited inside the template; confirm model/stock licensing before public use. These are template placeholders and will be replaced."
+    },
+    {
+      "reference_url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/9fefbb7ac71652c4ed62f4367d3eaa6e.jpg",
+      "local": "public/assets/original/9fefbb7ac71652c4ed62f4367d3eaa6e.jpg",
+      "dimensions": [
+        640,
+        800
+      ],
+      "mode": "RGB",
+      "usage": "Rowing boat seen through a lens ring",
+      "pages": "our-story",
+      "bytes": 95949,
+      "rights": "owner-confirmed (user states ownership of the Canva template and authorises reproduction)",
+      "caveats": "Photographs show identifiable people and appear AI-generated or stock-composited inside the template; confirm model/stock licensing before public use. These are template placeholders and will be replaced."
+    },
+    {
+      "reference_url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/1dff0636c96d393272a7223d31374f6c.png",
+      "local": "public/assets/original/1dff0636c96d393272a7223d31374f6c.webp",
+      "dimensions": [
+        532,
+        799
+      ],
+      "mode": "RGB",
+      "usage": "Couple piggyback in Central Park",
+      "pages": "our-story",
+      "bytes": 129540,
+      "rights": "owner-confirmed (user states ownership of the Canva template and authorises reproduction)",
+      "caveats": "Photographs show identifiable people and appear AI-generated or stock-composited inside the template; confirm model/stock licensing before public use. These are template placeholders and will be replaced."
+    },
+    {
+      "reference_url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/cc385da1e0390b2f8cc2f7090021e1a1.png",
+      "local": "public/assets/original/cc385da1e0390b2f8cc2f7090021e1a1.webp",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "usage": "Ballroom dance (B&W), closing banner",
+      "pages": "rsvp",
+      "bytes": 182330,
+      "rights": "owner-confirmed (user states ownership of the Canva template and authorises reproduction)",
+      "caveats": "Photographs show identifiable people and appear AI-generated or stock-composited inside the template; confirm model/stock licensing before public use. These are template placeholders and will be replaced."
+    },
+    {
+      "reference_url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/1fb44b413da2471760733fe8e3d41b6a.jpg",
+      "local": "public/assets/original/1fb44b413da2471760733fe8e3d41b6a.jpg",
+      "dimensions": [
+        1066,
+        1599
+      ],
+      "mode": "RGB",
+      "usage": "Reception hall (venue photo)",
+      "pages": "details",
+      "bytes": 262970,
+      "rights": "owner-confirmed (user states ownership of the Canva template and authorises reproduction)",
+      "caveats": "Photographs show identifiable people and appear AI-generated or stock-composited inside the template; confirm model/stock licensing before public use. These are template placeholders and will be replaced."
+    },
+    {
+      "reference_url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/39481a38bb1a8efcdd7cef256363655c.jpg",
+      "local": "public/assets/original/39481a38bb1a8efcdd7cef256363655c.jpg",
+      "dimensions": [
+        1199,
+        1799
+      ],
+      "mode": "RGB",
+      "usage": "Reception hall (venue photo, large)",
+      "pages": "details",
+      "bytes": 317109,
+      "rights": "owner-confirmed (user states ownership of the Canva template and authorises reproduction)",
+      "caveats": "Photographs show identifiable people and appear AI-generated or stock-composited inside the template; confirm model/stock licensing before public use. These are template placeholders and will be replaced."
+    },
+    {
+      "reference_url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/5dd8ea037447fead1cdcc7da8019b831.jpg",
+      "local": "public/assets/original/5dd8ea037447fead1cdcc7da8019b831.jpg",
+      "dimensions": [
+        533,
+        800
+      ],
+      "mode": "RGB",
+      "usage": "Reception hall (venue photo, small)",
+      "pages": "details",
+      "bytes": 88531,
+      "rights": "owner-confirmed (user states ownership of the Canva template and authorises reproduction)",
+      "caveats": "Photographs show identifiable people and appear AI-generated or stock-composited inside the template; confirm model/stock licensing before public use. These are template placeholders and will be replaced."
+    },
+    {
+      "reference_url": "https://paperlovedigitalco.my.canva.site/template-work-space-digital-wendding-invatationa-love-letter/_assets/media/beb4ac4fa091611bdde5527518cc9655.jpg",
+      "local": "public/assets/original/beb4ac4fa091611bdde5527518cc9655.jpg",
+      "dimensions": [
+        474,
+        670
+      ],
+      "mode": "RGB",
+      "usage": "Gifts (registry section)",
+      "pages": "details",
+      "bytes": 30840,
+      "rights": "owner-confirmed (user states ownership of the Canva template and authorises reproduction)",
+      "caveats": "Photographs show identifiable people and appear AI-generated or stock-composited inside the template; confirm model/stock licensing before public use. These are template placeholders and will be replaced."
+    }
+  ],
+  "fonts": [
+    {
+      "family": "Lora (Canva id YACgEXvxf8Q)",
+      "local": "public/assets/fonts-ofl/lora-*.woff",
+      "usage": "body, nav, labels",
+      "rights": "SIL OFL 1.1 (Lora Project Authors): free to host",
+      "shipped": true
+    },
+    {
+      "family": "Grandiflora One (YAFyMaxWnZU)",
+      "local": "public/assets/fonts-ofl/grandiflora-400.woff",
+      "usage": "monogram",
+      "rights": "SIL OFL 1.1 (Grandiflora Project Authors)",
+      "shipped": true
+    },
+    {
+      "family": "Abramo Script (YAGL3ik3iNM)",
+      "local": "src/assets/fonts-restricted/abramo-script-400.woff (git-ignored)",
+      "usage": "handwritten text",
+      "rights": "(c) PeachCreme: commercial; web-embedding licence NOT verified",
+      "shipped": false
+    },
+    {
+      "family": "Roxborough CF (YAFdJsjwyrY)",
+      "local": "src/assets/fonts-restricted/roxborough-cf-400.woff (git-ignored)",
+      "usage": "display headings",
+      "rights": "(c) Connary Fagen: commercial; web licence NOT verified",
+      "shipped": false
+    },
+    {
+      "family": "Body face (YAHNdeyTR68)",
+      "local": "src/assets/fonts-restricted/modular-body-400.woff (git-ignored)",
+      "usage": "story body text",
+      "rights": "(c) Modular Infotech: commercial; NOT verified",
+      "shipped": false
+    },
+    {
+      "family": "Sans (YAFcfmHaXZk)",
+      "local": "src/assets/fonts-restricted/monotype-sans-*.woff (git-ignored)",
+      "usage": "venue and time text",
+      "rights": "(c) Monotype Imaging: commercial; NOT verified",
+      "shipped": false
+    },
+    {
+      "family": "Open Sans",
+      "local": "@fontsource/open-sans",
+      "usage": "countdown digits (original used it via tickcounter)",
+      "rights": "SIL OFL / Apache",
+      "shipped": true
+    }
+  ],
+  "not_available": [
+    "Opening animation video: none exists; the original animates image layers (see reports/visual-fidelity.md).",
+    "Countdown widget (tickcounter) and RSVP form (Canva form) are third-party embeds, rebuilt as native components."
+  ]
+}

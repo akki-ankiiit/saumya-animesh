@@ -43,9 +43,9 @@ export const wedding = {
 
   /** Wall-clock ceremony start and the IANA timezone it is expressed in. Drives the countdown and all date text. */
   date: {
-    local: '2027-10-09T16:00:00',
+    local: '2027-11-27T17:00:00',
     timeZone: 'America/New_York',
-    rsvpDeadline: '2027-08-28',
+    rsvpDeadline: '2027-10-01',
   },
 
   envelope: {

@@ -23,3 +23,11 @@ qa/results.json
 qa/visual-comparison/before/
 qa/visual-comparison/after/
 qa/visual-comparison/*.png
+# third-party commercial fonts from the reference (Roxborough CF, Abramo Script, Monotype, Modular Infotech):
+# kept locally for fidelity checks, never committed. See reports/asset-rights.json.
+src/assets/fonts-restricted/*.woff
+reference/dump/
+qa/legacy-tests/
+qa/visual-comparison/final/impl/
+reference/dump-h/
+reference/dump2/
