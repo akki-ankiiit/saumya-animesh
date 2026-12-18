@@ -39,20 +39,27 @@ button, input, textarea { font: inherit; color: inherit; }
 .measure { max-width: var(--measure); }
 
 .eyebrow {
+  text-wrap: balance;
   font-size: var(--step--1);
   font-weight: 600;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
   color: var(--wine-600);
 }
 .on-wine .eyebrow, .eyebrow--light { color: var(--gold-300); }
 
 .display {
+  font-family: var(--font-display);
+  text-wrap: balance;
   font-size: var(--step-3);
-  font-weight: 500;
-  line-height: 1.05;
-  letter-spacing: -0.01em;
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
 }
+.display--xl { font-size: var(--step-4); }
+.display .amp, .intro .amp { font-family: var(--font-script); text-transform: none; letter-spacing: 0; font-size: 1.55em; color: var(--wine-500); line-height: 0; padding-inline: 0.08em; position: relative; top: 0.07em; }
+.on-wine .display .amp { color: var(--gold-300); }
 .script { font-family: var(--font-script); font-weight: 400; line-height: 1.1; letter-spacing: 0; }
 
 .prose p + p { margin-top: 1em; }
@@ -78,12 +85,12 @@ button, input, textarea { font: inherit; color: inherit; }
   position: relative;
   isolation: isolate;
   background-color: var(--paper);
-  background-image: url('/assets/paper.webp');
-  background-size: 480px 480px;
+  background-image: url('/assets/stationery/paper.webp');
+  background-size: 512px 512px;
 }
 .paper-surface::after {
-  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.5;
-  background-image: url('/assets/emboss.webp'); background-size: 640px 640px;
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.36;
+  background-image: url('/assets/stationery/emboss.webp'); background-size: 640px 640px;
 }
 
 /* scroll reveal */

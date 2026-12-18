@@ -96,3 +96,11 @@ See `reports/asset-rights.json`. **No captured asset ships.** The reference has 
 **Defects found and fixed during QA**: clip-path reveals never triggered (IntersectionObserver treats a fully clipped element as hidden; now a clipped child inside an observed host); mirrored flap lining (back face needs its own inverted clip-path); card text hidden under the pocket; hidden cue link took keyboard focus; stage taller than viewport at 1440x900 and 1280x800; stray nav underline dot; non-seamless paper tile.
 
 **Layout of files**: `src/data/wedding.ts` (all content), `src/lib` (dates, rsvp adapter, nav, hooks), `src/components`, `src/sections`, `src/styles` (tokens, base, nav, envelope, sections, rsvp), `scripts/make_assets.py` (asset generator), `scripts/verify_build.py`, `tests/` (Playwright), `qa/` (screenshot helpers).
+
+## 9. Visual refinement addendum
+
+- **Layers.** The envelope is six independently animatable raster layers (interior, card, front panels, flap exterior, flap lining, wax seal) plus a ground shadow, in `public/assets/stationery/`. Landscape (1.42:1), phone-landscape (`-sm`) and phone-portrait (`-p`, 1.2:1) variants are selected by CSS custom properties in `envelope.css`.
+- **Flap.** A single element with `transform: perspective() rotateX()`; the exterior and lining are separate faces toggled at 90 degrees and the element's z-order drops behind the card at the same moment. This replaced `preserve-3d` + `backface-visibility` + `clip-path` (flagged as risky in Safari).
+- **Timeline.** One table (`T`, `D` in `Envelope.tsx`) of start times and durations; every Motion animation is started together with its own delay, so the sequence is read and tuned in one place.
+- **Seal.** `scripts/render_seal.py` (Blender Cycles) renders a blank wax seal with a real contact shadow; the monogram is live SVG text lit by a shared filter (`SealDefs`), so initials stay configurable.
+- **Assets.** `scripts/make_assets.py` runs the stationery and photo generators and writes `reports/production-assets.json`; `scripts/verify_build.py` checks the build against it.

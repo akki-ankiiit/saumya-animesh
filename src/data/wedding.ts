@@ -60,22 +60,23 @@ export const wedding = {
   },
 
   photos: {
-    card: { src: '/assets/photos/card.webp', alt: 'Sample photograph: rose-coloured hills at dusk', width: 900, height: 1200 },
-    welcome: { src: '/assets/photos/welcome.webp', alt: 'Sample photograph: calm sea beneath a pale sun', width: 1000, height: 1250 },
-    banner: { src: '/assets/photos/banner.webp', alt: 'Sample photograph: rose-gold dusk over layered hills', width: 1800, height: 900 },
-    storyPortrait: { src: '/assets/photos/story-1.webp', alt: 'Sample photograph: a sunlit stone archway', width: 1200, height: 1500 },
-    storyLandscape: { src: '/assets/photos/story-2.webp', alt: 'Sample photograph: a golden wheat field', width: 1200, height: 900 },
+    card: { src: '/assets/photos/card.webp', alt: 'Sample photograph: a bride\u2019s braided hair and lace back, held by her groom', width: 900, height: 1200 },
+    welcome: { src: '/assets/photos/welcome.webp', alt: 'Sample photograph: a wedding dress hanging in a sunlit hall', width: 1000, height: 1250 },
+    banner: { src: '/assets/photos/banner.webp', alt: 'Sample photograph: a couple seated beside a lake at sunset', width: 1800, height: 900 },
+    storyPortrait: { src: '/assets/photos/story-1.webp', alt: 'Sample photograph: a bouquet of pink roses held against a white dress', width: 1200, height: 1500 },
+    storyLandscape: { src: '/assets/photos/story-2.webp', alt: 'Sample photograph: a couple walking away down a country road', width: 1200, height: 900 },
+    closing: { src: '/assets/photos/closing.webp', alt: 'Sample photograph: a bride holding a bouquet of pink and white flowers', width: 1800, height: 1000 },
     gallery: [
-      { src: '/assets/photos/gallery-1.webp', alt: 'Sample photograph: blue-hour sea', width: 1200, height: 1500 },
-      { src: '/assets/photos/gallery-2.webp', alt: 'Sample photograph: garden blossoms in soft focus', width: 1200, height: 800 },
-      { src: '/assets/photos/gallery-3.webp', alt: 'Sample photograph: rose hills at sunset', width: 1200, height: 1200 },
-      { src: '/assets/photos/gallery-4.webp', alt: 'Sample photograph: a quiet meadow', width: 1200, height: 1600 },
+      { src: '/assets/photos/gallery-1.webp', alt: 'Sample photograph: a bride standing among river rocks in soft light', width: 1200, height: 1500 },
+      { src: '/assets/photos/gallery-2.webp', alt: 'Sample photograph: two wedding rings resting in open hands', width: 1200, height: 800 },
+      { src: '/assets/photos/gallery-3.webp', alt: 'Sample photograph: a couple kissing beneath a windblown veil, in black and white', width: 1200, height: 800 },
+      { src: '/assets/photos/gallery-4.webp', alt: 'Sample photograph: a bride seen from behind among cherry blossoms', width: 1200, height: 800 },
     ] as Photo[],
   },
 
   intro: {
     eyebrow: 'Save the date',
-    heading: 'We are getting married',
+    heading: 'are getting married',
     paragraphs: [
       'Avery and Jordan invite you to share in the beginning of their next chapter, an afternoon of vows, good food and long tables beneath the trees.',
     ],
@@ -98,6 +99,7 @@ export const wedding = {
   },
 
   story: {
+    pullQuote: 'Every love story is beautiful, but ours is our favourite.',
     eyebrow: 'Our story',
     heading: 'How it began',
     chapters: [
@@ -149,7 +151,7 @@ export const wedding = {
         note: 'The ceremony takes place outdoors on the lower lawn. Please arrive by 3:30 PM.',
         mapUrl: 'https://maps.google.com/?q=Hudson+Valley+NY',
         mapLabel: 'Open ceremony location in Maps',
-        photo: { src: '/assets/photos/ceremony.webp', alt: 'Sample photograph: green hills at the ceremony venue', width: 1400, height: 933 },
+        photo: { src: '/assets/photos/ceremony.webp', alt: 'Sample photograph: an outdoor ceremony aisle with a floral arch', width: 1400, height: 933 },
       },
       {
         id: 'reception',
@@ -161,7 +163,7 @@ export const wedding = {
         note: 'A short walk from the ceremony lawn. Dinner, toasts and dancing follow.',
         mapUrl: 'https://maps.google.com/?q=Hudson+Valley+NY+glasshouse',
         mapLabel: 'Open reception location in Maps',
-        photo: { src: '/assets/photos/reception.webp', alt: 'Sample photograph: candlelit reception in warm light', width: 1400, height: 933 },
+        photo: { src: '/assets/photos/reception.webp', alt: 'Sample photograph: a reception table with a pine-cone place card', width: 1400, height: 933 },
       },
     ] as Venue[],
   },

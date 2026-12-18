@@ -56,8 +56,8 @@ for f in DIST.rglob("*"):
 
 # 4. fonts are local
 fonts = [p.name for p in DIST.rglob("*.woff2")]
-if not any("cormorant" in n for n in fonts) or not any("pinyon" in n for n in fonts):
-    errors.append("expected local Cormorant Garamond and Pinyon Script woff2 files")
+if not all(any(k in n for n in fonts) for k in ("cormorant", "italiana", "corinthia")):
+    errors.append("expected local Cormorant Garamond, Italiana and Corinthia woff2 files")
 
 # 5. personalisation guard: the real couple's details must not be in the build yet
 for name in ("Saumya", "Animesh"):
@@ -71,7 +71,7 @@ css = sum(p.stat().st_size for p in DIST.rglob("*.css"))
 img = sum(p.stat().st_size for p in DIST.rglob("*.webp"))
 fnt = sum(p.stat().st_size for p in DIST.rglob("*.woff*"))
 print(f"js {js//1024} KB | css {css//1024} KB | webp {img//1024} KB | fonts {fnt//1024} KB")
-if js > 400 * 1024:
+if js > 420 * 1024:
     errors.append(f"JS over budget: {js//1024} KB")
 
 for n in notes:

@@ -13,8 +13,9 @@
     "test": "playwright test"
   },
   "dependencies": {
+    "@fontsource/corinthia": "^5.3.1",
     "@fontsource/cormorant-garamond": "^5.3.1",
-    "@fontsource/pinyon-script": "^5.3.1",
+    "@fontsource/italiana": "^5.3.1",
     "motion": "^15.0.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

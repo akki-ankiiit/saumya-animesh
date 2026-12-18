@@ -3,12 +3,14 @@ import { wedding } from '../data/wedding'
 import { formatCalendarDate } from '../lib/dates'
 import { submitRsvp, validateRsvp, type RsvpErrors, type RsvpResult } from '../lib/rsvp'
 import { Reveal } from '../components/Reveal'
-import { Sprig } from '../components/Ornaments'
+import { Title } from '../lib/text'
+import { WaxSeal } from '../components/WaxSeal'
+import { Picture } from '../components/Picture'
 
 type Status = 'idle' | 'submitting' | 'done'
 
 export function Rsvp() {
-  const { rsvp, faq, closing, footer } = wedding
+  const { rsvp, faq, closing, footer, photos } = wedding
   const L = rsvp.labels
   const deadline = formatCalendarDate(wedding.date.rsvpDeadline, { month: 'long', day: 'numeric', year: 'numeric' })
 
@@ -60,12 +62,12 @@ export function Rsvp() {
   const describedBy = (k: keyof RsvpErrors, hint?: string) => [errors[k] ? `${fieldId(k)}-error` : '', hint ?? ''].filter(Boolean).join(' ') || undefined
 
   return (
-    <section id="rsvp" className="section rsvp" aria-labelledby="rsvp-title">
+    <section id="rsvp" className="rsvp" aria-labelledby="rsvp-title">
       <div className="rsvp__wine on-wine">
         <div className="container rsvp__inner">
           <Reveal className="rsvp__head">
             <p className="eyebrow">{rsvp.eyebrow}</p>
-            <h2 className="display" id="rsvp-title">{rsvp.heading}</h2>
+            <h2 className="display display--xl" id="rsvp-title"><Title text={rsvp.heading} /></h2>
             <p className="prose">{rsvp.intro}</p>
             <p className="rsvp__deadline">Kindly reply by <time dateTime={wedding.date.rsvpDeadline}>{deadline}</time></p>
           </Reveal>
@@ -73,7 +75,7 @@ export function Rsvp() {
           <Reveal className="rsvp__sheet paper-surface" delay={100}>
             {status === 'done' && result && result.status !== 'failed' ? (
               <div className="confirm" role="status" tabIndex={-1} ref={doneRef} data-result={result.status}>
-                <Sprig className="ornament" />
+                <span className="confirm__seal"><WaxSeal /></span>
                 {result.status === 'dev-only' ? (
                   <>
                     <h3 className="confirm__title">Reply captured in development mode</h3>
@@ -194,7 +196,7 @@ export function Rsvp() {
         <div className="container faq__inner">
           <Reveal className="faq__head">
             <p className="eyebrow">{faq.eyebrow}</p>
-            <h2 className="display">{faq.heading}</h2>
+            <h2 className="display"><Title text={faq.heading} /></h2>
           </Reveal>
           <Reveal className="faq__list" delay={80}>
             {faq.items.map((f) => (
@@ -208,14 +210,15 @@ export function Rsvp() {
       </div>
 
       <div className="closing on-wine">
+        <Picture className="closing__img" photo={photos.closing} sizes="100vw" />
         <Reveal className="container closing__inner">
-          <Sprig className="ornament" />
+          <img className="divider divider--light" src="/assets/stationery/sprig.webp" alt="" width={960} height={120} loading="lazy" />
           <p className="eyebrow">{closing.eyebrow}</p>
           <h2 className="closing__h script">{closing.heading}</h2>
           {closing.paragraphs.map((p) => (
             <p className="prose closing__p" key={p}>{p}</p>
           ))}
-          <p className="closing__sign">{closing.signature}</p>
+          <p className="closing__sign script">{closing.signature}</p>
         </Reveal>
         <footer className="footer">
           <p>{footer.text}</p>

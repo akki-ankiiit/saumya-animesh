@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Envelope } from './components/Envelope'
 import { Nav } from './components/Nav'
+import { SealDefs } from './components/WaxSeal'
 import { Details } from './sections/Details'
 import { OurStory } from './sections/OurStory'
 import { Rsvp } from './sections/Rsvp'
@@ -110,6 +111,7 @@ export default function App() {
 
   return (
     <>
+      <SealDefs />
       <a className="skip" href="#our-story" onClick={(e) => { e.preventDefault(); go('our-story') }}>Skip to the invitation</a>
       <Nav active={active} visible={opened} go={go} />
       <main>

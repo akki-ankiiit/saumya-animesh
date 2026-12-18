@@ -1,5 +1,7 @@
 # QA report
 
+> Superseded in part by `reports/visual-qa.md` (visual refinement pass). Current result: **96 / 96 Playwright tests pass** on the production build (66 Chromium, 30 WebKit). The notes below describe the original functional pass.
+
 Run against the **production build** served by `vite preview` (Chromium headless via Playwright 1.66). Final run: **66 / 66 tests passed** (about 1 minute, 4 workers). `tsc --noEmit` and `vite build` pass. `scripts/verify_build.py`: OK (14 production assets verified, no Canva or reference strings, no real couple names, local fonts present).
 
 Build size: JS 328 KB (109 KB gzipped), CSS 32 KB, WebP images 1.9 MB (14 files), fonts 284 KB on disk (woff2 about 130 KB downloaded).

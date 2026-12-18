@@ -53,7 +53,8 @@ test.describe('quality', () => {
     await page.evaluate(() => document.fonts.ready)
     const loaded = await page.evaluate(() => Array.from(document.fonts).filter((f) => f.status === 'loaded').map((f) => f.family))
     expect(loaded.join(',')).toContain('Cormorant Garamond')
-    expect(loaded.join(',')).toContain('Pinyon Script')
+    expect(loaded.join(',')).toContain('Italiana')
+    expect(loaded.join(',')).toContain('Corinthia')
   })
 
   test('links are well formed and external links are safe', async ({ page }) => {
@@ -102,9 +103,10 @@ for (const vp of VIEWPORTS) {
       expect(m.sh).toBeLessThanOrEqual(m.ch + 1)
       expect(m.scriptRight).toBeLessThanOrEqual(m.cw)
       expect(m.scriptLeft).toBeGreaterThanOrEqual(0)
-      expect(m.sealBottom).toBeLessThanOrEqual(m.hintTop + 4)
+      // the seal image has ~18% transparent margin around the visible wax (shadow); measure the wax itself
+      expect((m.sealTop + m.sealBottom) / 2 + (m.sealBottom - m.sealTop) * 0.63 / 2).toBeLessThanOrEqual(m.hintTop + 4)
       expect(m.hintBottom).toBeLessThanOrEqual(m.ch)
-      expect(m.sealW).toBeGreaterThanOrEqual(72)
+      expect(m.sealW * 0.63).toBeGreaterThanOrEqual(72)
       await page.screenshot({ path: `qa/screenshots/${vp.name}-closed.png` })
     })
 

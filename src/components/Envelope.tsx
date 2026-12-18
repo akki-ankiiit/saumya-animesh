@@ -14,17 +14,49 @@ interface Props {
   go: (id: SectionId) => void
 }
 
-const wait = (ms: number) => new Promise<void>((r) => window.setTimeout(r, ms))
-const CARD_RISE = '-43.5%'
+/**
+ * Opening choreography. Every animation is started together from t = 0 with its own delay, so the whole
+ * sequence is one timeline that can be read (and tuned) from this table. Times are in seconds.
+ *
+ *   0.00  press       seal sinks under the thumb
+ *   0.10  release     seal lifts and the closed sheet's lettering fades
+ *   0.34  wash        ivory sheet dissolves into burgundy while the seal floats on its own to the flap
+ *   0.95  arrive      cream envelope eases into frame (slight camera push-in), ground shadow settles
+ *   1.75  handoff     floating seal becomes the seal on the flap (same pixels)
+ *   1.80  flap        flap rotates about its hinge; passes behind the card past vertical
+ *   2.45  card        card slides up out of the pocket as the flap clears it
+ *   3.05  settle      names, line and navigation arrive
+ */
+const T = { press: 0, release: 0.1, wash: 0.38, arrive: 0.95, handoff: 1.75, flap: 1.8, card: 2.45, settle: 3.05, end: 4.0 }
+const D = { press: 0.12, release: 0.24, wash: 0.85, fly: 0.95, arrive: 0.85, flap: 1.1, card: 1.25, settle: 0.9 }
+const CARD_RISE = '-43%'
+const PERSPECTIVE = 1500
+
+const flapTransform = (deg: number) => `perspective(${PERSPECTIVE}px) rotateX(${deg}deg)`
 
 function decodeAll(root: HTMLElement | null) {
   const imgs = Array.from(root?.querySelectorAll('img') ?? [])
   return Promise.all(imgs.map((i) => (i.complete ? Promise.resolve() : i.decode().catch(() => undefined))))
 }
 
+function preloadImages(urls: string[]) {
+  return Promise.all(
+    urls.map(
+      (u) =>
+        new Promise<void>((res) => {
+          const i = new Image()
+          i.onload = i.onerror = () => res()
+          i.src = u
+        }),
+    ),
+  )
+}
+
 export function Envelope({ initialOpen, onOpened, go }: Props) {
   const [phase, setPhase] = useState<Phase>(initialOpen ? 'open' : 'closed')
   const busy = useRef(false)
+  const controls = useRef<{ stop?: () => void; cancel?: () => void; complete?: () => void }[]>([])
+  const timers = useRef<number[]>([])
   const reduced = usePrefersReducedMotion()
 
   const stage = useRef<HTMLElement>(null)
@@ -32,7 +64,10 @@ export function Envelope({ initialOpen, onOpened, go }: Props) {
   const paperText = useRef<HTMLDivElement>(null)
   const sealWrap = useRef<HTMLDivElement>(null)
   const envWrap = useRef<HTMLDivElement>(null)
+  const ground = useRef<HTMLDivElement>(null)
   const flap = useRef<HTMLDivElement>(null)
+  const flapFront = useRef<HTMLDivElement>(null)
+  const flapBack = useRef<HTMLDivElement>(null)
   const flapShadow = useRef<HTMLDivElement>(null)
   const card = useRef<HTMLDivElement>(null)
   const anchor = useRef<HTMLSpanElement>(null)
@@ -44,9 +79,20 @@ export function Envelope({ initialOpen, onOpened, go }: Props) {
   const dateText = formatInZone(ts, wedding.date.timeZone, { month: 'long', day: 'numeric', year: 'numeric' })
   const place = details.venues[0].city
 
-  // Warm the opening assets so no phase waits on the network.
+  useEffect(
+    () => () => {
+      controls.current.forEach((c) => c.stop?.())
+      timers.current.forEach((t) => window.clearTimeout(t))
+    },
+    [],
+  )
+
+  // Warm every opening asset so no phase waits on the network.
   useEffect(() => {
     if (initialOpen) return
+    const phone = window.matchMedia('(max-width: 600px)').matches
+    const sm = phone ? (window.matchMedia('(orientation: portrait)').matches ? '-p' : '-sm') : ''
+    void preloadImages(['pocket', 'env-back', 'flap-front', 'flap-back', 'card'].map((n) => `/assets/stationery/${n}${sm}.webp`))
     void decodeAll(stage.current)
   }, [initialOpen])
 
@@ -68,49 +114,58 @@ export function Envelope({ initialOpen, onOpened, go }: Props) {
     const dx = tgt.left + tgt.width / 2 - (box.left + box.width / 2)
     const dy = tgt.top + tgt.height / 2 - (box.top + box.height / 2)
     const s = tgt.width / box.width
-
-    // 1. press, release and lift the seal
-    await animate(sealEl, { scale: 0.93 }, { duration: 0.12, ease: 'easeOut' })
-    animate(paperText.current!, { opacity: 0 }, { duration: 0.35, ease: 'easeOut' })
-    await animate(sealEl, { scale: 1.08, y: -10 }, { duration: 0.26, ease: [0.2, 0.7, 0.2, 1] })
-
-    // 2. wash to burgundy while the seal floats alone to the flap
-    animate(paper.current!, { opacity: 0 }, { duration: 0.8, ease: [0.45, 0, 0.25, 1] })
-    const fly = animate(sealEl, { x: dx, y: dy, scale: s }, { duration: 0.85, ease: [0.55, 0, 0.2, 1] })
-
-    // 3. the cream envelope comes into the composition under the seal
-    await wait(480)
-    const fade = animate(envWrap.current!, { opacity: [0, 1] }, { duration: 0.6, ease: 'easeOut' })
-    await Promise.all([fly, fade])
-    stage.current!.dataset.sealSwap = '1'
-
-    // 4. the flap rotates about its hinge; it drops behind the card once past vertical
     const flapEl = flap.current!
+    const ease = { out: [0.22, 0.7, 0.2, 1] as const, inOut: [0.45, 0, 0.25, 1] as const, fly: [0.5, 0, 0.2, 1] as const }
+    const keep = <C extends { stop?: () => void }>(c: C) => (controls.current.push(c), c)
+    const at = (fn: () => void, t: number) => timers.current.push(window.setTimeout(fn, t * 1000))
+
+    // press, release, lift
+    keep(animate(sealEl, { scale: [1, 0.93] }, { delay: T.press, duration: D.press, ease: 'easeOut' }))
+    keep(animate(paperText.current!, { opacity: 0 }, { delay: T.release + 0.05, duration: 0.35, ease: 'easeOut' }))
+    keep(animate(sealEl, { scale: [0.93, 1.07], y: [0, -10] }, { delay: T.release + 0.02, duration: D.release, ease: ease.out }))
+
+    // wash to burgundy; the seal floats alone to the flap
+    keep(animate(paper.current!, { opacity: [1, 0] }, { delay: T.wash, duration: D.wash, ease: ease.inOut }))
+    keep(animate(sealEl, { x: [0, dx], y: [-10, dy], scale: [1.07, s] }, { delay: T.wash, duration: D.fly, ease: ease.fly }))
+
+    // the cream envelope arrives with a slight push-in
+    keep(animate(envWrap.current!, { opacity: [0, 1], y: ['16px', '0px'], scale: [0.965, 1] }, { delay: T.arrive, duration: D.arrive, ease: ease.out }))
+    keep(animate(ground.current!, { opacity: [0, 1], scale: [0.86, 1] }, { delay: T.arrive + 0.1, duration: 1.1, ease: ease.out }))
+    at(() => {
+      stage.current!.dataset.sealSwap = '1'
+    }, T.handoff)
+
+    // flap: rotates about its hinge, drops behind the card once past vertical
     let behind = false
-    const flapAnim = animate(0, 1, {
-      duration: 1.05,
-      ease: [0.5, 0, 0.25, 1],
-      onUpdate: (p) => {
-        flapEl.style.transform = `rotateX(${180 * p}deg)`
-        if (!behind && p > 0.5) {
-          behind = true
-          flapEl.classList.add('is-behind')
-        }
-        flapShadow.current!.style.opacity = String(Math.max(0, 1 - p * 6))
-      },
-    })
+    keep(
+      animate(0, 1, {
+        delay: T.flap,
+        duration: D.flap,
+        ease: ease.inOut,
+        onUpdate: (p) => {
+          flapEl.style.transform = flapTransform(180 * p)
+          flapFront.current!.style.filter = `brightness(${1 - 0.3 * Math.min(1, p * 2)})`
+          flapBack.current!.style.filter = `brightness(${0.74 + 0.3 * Math.max(0, p * 2 - 1)})`
+          flapShadow.current!.style.opacity = String(Math.max(0, 1 - p * 5))
+          if (!behind && p > 0.5) {
+            behind = true
+            flapEl.dataset.face = 'back'
+            flapEl.classList.add('is-behind')
+          }
+        },
+      }),
+    )
 
-    // 5. the card slides up out of the envelope as the flap clears it
-    await wait(600)
-    const cardAnim = animate(card.current!, { y: ['0%', CARD_RISE] }, { duration: 1.1, ease: [0.22, 0.7, 0.2, 1] })
+    // card slides out of the pocket as the flap clears it
+    keep(animate(card.current!, { y: ['0%', CARD_RISE] }, { delay: T.card, duration: D.card, ease: ease.out }))
 
-    // 6. settle into the wedding content
-    await wait(620)
-    onOpened()
-    const copyAnim = animate(copy.current!, { opacity: [0, 1], y: ['14px', '0px'] }, { duration: 0.8, ease: [0.22, 0.7, 0.2, 1] })
-    await Promise.all([flapAnim, cardAnim, copyAnim])
-    setPhase('open')
-    heading.current?.focus({ preventScroll: true })
+    // settle into the wedding content
+    at(onOpened, T.settle)
+    keep(animate(copy.current!, { opacity: [0, 1], y: ['14px', '0px'] }, { delay: T.settle, duration: D.settle, ease: ease.out }))
+    at(() => {
+      setPhase('open')
+      heading.current?.focus({ preventScroll: true })
+    }, T.end)
   }
 
   const hint = (
@@ -121,21 +176,15 @@ export function Envelope({ initialOpen, onOpened, go }: Props) {
   )
 
   return (
-    <section
-      id="home"
-      ref={stage}
-      className={`stage ${reduced ? 'is-reduced' : ''}`}
-      data-phase={phase}
-      aria-label="Invitation"
-    >
+    <section id="home" ref={stage} className={`stage ${reduced ? 'is-reduced' : ''}`} data-phase={phase} aria-label="Invitation">
       <div className="stage__scene">
         <div className="env-wrap" ref={envWrap}>
-          <div className="env-ground" />
+          <div className="env-ground" ref={ground} />
           <div className="env">
             <div className="env__back" />
 
             <div className="env__card" ref={card}>
-              <div className="card__frame">
+              <div className="card__content">
                 <figure className="card__photo">
                   <img src={photos.card.src} alt={photos.card.alt} width={photos.card.width} height={photos.card.height} decoding="async" />
                 </figure>
@@ -150,27 +199,15 @@ export function Envelope({ initialOpen, onOpened, go }: Props) {
               </div>
             </div>
 
-            <div className="env__pocket">
-              <div className="pocket__tri pocket__tri--l" />
-              <div className="pocket__tri pocket__tri--r" />
-              <div className="pocket__tri pocket__tri--b" />
-              <svg className="pocket__lines" viewBox="0 0 142 100" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M0 0L71 52L142 0" />
-                <path d="M0 100L71 52L142 100" />
-              </svg>
-            </div>
-
-            <div className="flap-shadow" ref={flapShadow}>
-              <div className="flap-shadow__shape" />
-            </div>
+            <div className="env__pocket" />
+            <div className="flap-shadow" ref={flapShadow} />
 
             <div className="env__flap" ref={flap}>
-              <div className="flap__face flap__face--front">
-                <span className="flap__seal" ref={anchor}>
-                  <WaxSeal />
-                </span>
-              </div>
-              <div className="flap__face flap__face--back" />
+              <div className="flap__face flap__face--front" ref={flapFront} />
+              <div className="flap__face flap__face--back" ref={flapBack} />
+              <span className="flap__seal" ref={anchor}>
+                <WaxSeal />
+              </span>
             </div>
           </div>
         </div>
@@ -178,7 +215,7 @@ export function Envelope({ initialOpen, onOpened, go }: Props) {
         <div className="stage__copy" ref={copy} inert={phase === 'closed'}>
           <p className="eyebrow eyebrow--light">{envelope.afterOpenEyebrow}</p>
           <h1 className="stage__names" ref={heading} tabIndex={-1}>
-            {couple.partnerOne.first} <span className="script">{couple.joiner}</span> {couple.partnerTwo.first}
+            {couple.partnerOne.first} <span className="amp">{couple.joiner}</span> {couple.partnerTwo.first}
           </h1>
           <p className="stage__line script">{envelope.afterOpenLine}</p>
           <a
@@ -210,7 +247,16 @@ export function Envelope({ initialOpen, onOpened, go }: Props) {
       </div>
 
       <div className="seal-float" ref={sealWrap}>
-        <button type="button" className="seal-btn" onClick={(e) => { e.stopPropagation(); void open() }} aria-label={envelope.sealLabel} disabled={phase !== 'closed'}>
+        <button
+          type="button"
+          className="seal-btn"
+          onClick={(e) => {
+            e.stopPropagation()
+            void open()
+          }}
+          aria-label={envelope.sealLabel}
+          disabled={phase !== 'closed'}
+        >
           <WaxSeal />
         </button>
       </div>

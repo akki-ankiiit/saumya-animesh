@@ -18,3 +18,8 @@ reports/*.jpg
 reports/*.png
 reports/*.webm
 qa/results.json
+.cache/
+# raw visual-QA captures stay local; contact sheets (jpg) are committed
+qa/visual-comparison/before/
+qa/visual-comparison/after/
+qa/visual-comparison/*.png

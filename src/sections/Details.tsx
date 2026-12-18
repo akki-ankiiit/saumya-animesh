@@ -1,6 +1,7 @@
 import { wedding } from '../data/wedding'
 import { formatInZone, zonedTimeToUtc } from '../lib/dates'
-import { Arrow, Sprig, TimelineIcon } from '../components/Ornaments'
+import { Title } from '../lib/text'
+import { Arrow, TimelineIcon } from '../components/Ornaments'
 import { Picture } from '../components/Picture'
 import { Reveal } from '../components/Reveal'
 
@@ -12,11 +13,12 @@ export function Details() {
   const tzName = formatInZone(ts, tz, { timeZoneName: 'short' }).split(', ').pop()
 
   return (
-    <section id="details" className="section details" aria-labelledby="details-title">
+    <section id="details" className="details" aria-labelledby="details-title">
       <div className="container">
         <Reveal className="details__head">
           <p className="eyebrow">{details.eyebrow}</p>
-          <h2 className="display" id="details-title">{details.heading}</h2>
+          <h2 className="display display--xl" id="details-title"><Title text={details.heading} /></h2>
+          <img className="divider" src="/assets/stationery/sprig.webp" alt="" width={960} height={120} loading="lazy" />
           <p className="details__when">
             <time dateTime={wedding.date.local}>{full}</time>
             <span>Ceremony at {formatInZone(ts, tz, { hour: 'numeric', minute: '2-digit' })} {tzName}</span>
@@ -27,13 +29,13 @@ export function Details() {
         <div className="venues">
           {details.venues.map((v, i) => (
             <article className={`venue ${i % 2 ? 'venue--flip' : ''}`} key={v.id}>
-              <Reveal clip className="venue__photo">
-                <Picture photo={v.photo} sizes="(min-width: 64rem) 40rem, 100vw" />
+              <Reveal clip className="venue__photo frame">
+                <Picture photo={v.photo} sizes="(min-width: 64rem) 42rem, 100vw" />
               </Reveal>
-              <Reveal className="venue__text" delay={100}>
+              <Reveal className="venue__plate paper-surface" delay={140}>
                 <p className="eyebrow">{v.label}</p>
                 <h3 className="venue__name">{v.name}</h3>
-                <p className="venue__time">{v.time}</p>
+                <p className="venue__time script">{v.time}</p>
                 <address className="venue__addr">
                   {v.address.map((l) => (
                     <span key={l}>{l}</span>
@@ -51,9 +53,9 @@ export function Details() {
 
       <div className="timeline-band paper-surface">
         <div className="container">
-          <Reveal className="details__head details__head--center">
+          <Reveal className="details__head details__head--tight">
             <p className="eyebrow">{timeline.eyebrow}</p>
-            <h2 className="display">{timeline.heading}</h2>
+            <h2 className="display"><Title text={timeline.heading} /></h2>
           </Reveal>
           <ol className="timeline">
             {timeline.items.map((it, i) => (
@@ -74,7 +76,7 @@ export function Details() {
         <div className="container practical__grid">
           <Reveal className="practical__col" id="dress-code">
             <p className="eyebrow">{dressCode.eyebrow}</p>
-            <h2 className="practical__h">{dressCode.heading}</h2>
+            <h2 className="display"><Title text={dressCode.heading} /></h2>
             <p className="practical__title script">{dressCode.title}</p>
             <p className="prose">{dressCode.text}</p>
             <ul className="palette" aria-label="Suggested colours">
@@ -89,8 +91,7 @@ export function Details() {
           </Reveal>
           <Reveal className="practical__col" delay={100} id="registry">
             <p className="eyebrow">{registry.eyebrow}</p>
-            <h2 className="practical__h">{registry.heading}</h2>
-            <Sprig className="ornament ornament--left" />
+            <h2 className="display"><Title text={registry.heading} /></h2>
             <p className="prose">{registry.text}</p>
             <ul className="linklist">
               {registry.links.map((l) => (
@@ -107,7 +108,7 @@ export function Details() {
           <Reveal className="stay" id="accommodation">
             <div className="stay__head">
               <p className="eyebrow">{accommodation.eyebrow}</p>
-              <h2 className="practical__h">{accommodation.heading}</h2>
+              <h2 className="display"><Title text={accommodation.heading} /></h2>
               <p className="prose">{accommodation.text}</p>
             </div>
             <ul className="stay__list">

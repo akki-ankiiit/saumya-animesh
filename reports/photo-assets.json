@@ -1,0 +1,146 @@
+{
+  "card": {
+    "file": "public/assets/photos/card.webp",
+    "bytes": 87986,
+    "size": [
+      900,
+      1200
+    ],
+    "source_title": "File:Fort Collins wedding embrace (Unsplash).jpg",
+    "author": "Josh Applegate joshapplegate",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Fort_Collins_wedding_embrace_(Unsplash).jpg"
+  },
+  "welcome": {
+    "file": "public/assets/photos/welcome.webp",
+    "bytes": 51602,
+    "size": [
+      1000,
+      1250
+    ],
+    "source_title": "File:Wedding dress hangs from chandelier (Unsplash).jpg",
+    "author": "Mike&amp;Noemi Gonzalez mikenoemi_g",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Wedding_dress_hangs_from_chandelier_(Unsplash).jpg"
+  },
+  "banner": {
+    "file": "public/assets/photos/banner.webp",
+    "bytes": 89112,
+    "size": [
+      1800,
+      900
+    ],
+    "source_title": "File:Bride and groom sit by pond (Unsplash).jpg",
+    "author": "freestocks.org freestocks",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bride_and_groom_sit_by_pond_(Unsplash).jpg"
+  },
+  "story-1": {
+    "file": "public/assets/photos/story-1.webp",
+    "bytes": 83276,
+    "size": [
+      1200,
+      1500
+    ],
+    "source_title": "File:Bride with a regal bouquet (Unsplash).jpg",
+    "author": "Beatriz P\u00e9rez Moya beatriz_perez",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bride_with_a_regal_bouquet_(Unsplash).jpg"
+  },
+  "story-2": {
+    "file": "public/assets/photos/story-2.webp",
+    "bytes": 117136,
+    "size": [
+      1200,
+      900
+    ],
+    "source_title": "File:Bride and groom on rural road (Unsplash).jpg",
+    "author": "Andrew Itaga and73w",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bride_and_groom_on_rural_road_(Unsplash).jpg"
+  },
+  "ceremony": {
+    "file": "public/assets/photos/ceremony.webp",
+    "bytes": 97296,
+    "size": [
+      1400,
+      933
+    ],
+    "source_title": "File:Aisle for a Wedding (Unsplash).jpg",
+    "author": "Shardayyy Photography shardayyy",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Aisle_for_a_Wedding_(Unsplash).jpg"
+  },
+  "reception": {
+    "file": "public/assets/photos/reception.webp",
+    "bytes": 36810,
+    "size": [
+      1400,
+      933
+    ],
+    "source_title": "File:Pinecone at the bride's seat (Unsplash).jpg",
+    "author": "Clem Onojeghuo clemono2",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Pinecone_at_the_bride%27s_seat_(Unsplash).jpg"
+  },
+  "gallery-1": {
+    "file": "public/assets/photos/gallery-1.webp",
+    "bytes": 127582,
+    "size": [
+      1200,
+      1500
+    ],
+    "source_title": "File:Bride poses at Shelburne Falls (Unsplash).jpg",
+    "author": "Stephanie Craig stephcraigphoto",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bride_poses_at_Shelburne_Falls_(Unsplash).jpg"
+  },
+  "gallery-2": {
+    "file": "public/assets/photos/gallery-2.webp",
+    "bytes": 19204,
+    "size": [
+      1200,
+      800
+    ],
+    "source_title": "File:Bride holds wedding bands (Unsplash).jpg",
+    "author": "Petr Ovralov petrov",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bride_holds_wedding_bands_(Unsplash).jpg"
+  },
+  "gallery-3": {
+    "file": "public/assets/photos/gallery-3.webp",
+    "bytes": 54702,
+    "size": [
+      1200,
+      800
+    ],
+    "source_title": "File:Windy wedding on a beach (Unsplash).jpg",
+    "author": "Hisu lee lee_hisu",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Windy_wedding_on_a_beach_(Unsplash).jpg"
+  },
+  "gallery-4": {
+    "file": "public/assets/photos/gallery-4.webp",
+    "bytes": 110172,
+    "size": [
+      1200,
+      800
+    ],
+    "source_title": "File:Bride in an orchard (Unsplash).jpg",
+    "author": "Anne Edgar anneedgarphoto",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bride_in_an_orchard_(Unsplash).jpg"
+  },
+  "closing": {
+    "file": "public/assets/photos/closing.webp",
+    "bytes": 106012,
+    "size": [
+      1800,
+      1000
+    ],
+    "source_title": "File:Wedding Day (Unsplash).jpg",
+    "author": "Luis Tosta luis_tosta",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Wedding_Day_(Unsplash).jpg"
+  }
+}

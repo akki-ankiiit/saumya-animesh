@@ -39,10 +39,15 @@ test.describe('envelope', () => {
     expect(flap).toContain('rotateX(180deg)')
   })
 
-  test('keyboard: Enter on the focused seal opens it', async ({ page }) => {
+  test('keyboard: Enter on the focused seal opens it', async ({ page, browserName }) => {
     await page.goto('/')
-    await page.keyboard.press('Tab') // skip link
-    await page.keyboard.press('Tab')
+    if (browserName === 'webkit') {
+      // Safari does not Tab to buttons unless "Press Tab to highlight each item" is enabled
+      await page.locator('.seal-btn').focus()
+    } else {
+      await page.keyboard.press('Tab') // skip link
+      await page.keyboard.press('Tab')
+    }
     await expect(page.locator('.seal-btn')).toBeFocused()
     await page.keyboard.press('Enter')
     await expect(page.locator('#home')).toHaveAttribute('data-phase', 'open', { timeout: 12_000 })
