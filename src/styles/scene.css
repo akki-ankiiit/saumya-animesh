@@ -16,3 +16,9 @@
 @media (prefers-reduced-motion: reduce) { .slowfade { opacity: var(--o, 1); transition: none; } .letter { animation: none; opacity: 1; } }
 .scene .sc { pointer-events: none; }
 .scene .sc-hit, .scene .sc-frame { pointer-events: auto; }
+
+/* card assembly: static clip below the envelope, moving parent inside */
+.sc-cardclip { overflow: hidden; }
+.sc-cardgroup { position: absolute; left: 0; top: 0; width: 100%; will-change: transform; }
+.cardtext { animation: cardtext-in 0.5s ease-out 0.35s backwards; }
+@keyframes cardtext-in { from { opacity: 0; } }

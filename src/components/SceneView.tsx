@@ -11,7 +11,6 @@ const FAMILY: Record<string, string> = {
   msans: "'MonoSansO','Cormorant Garamond',sans-serif",
 }
 const CARD = '55f30d36a3a0295185ce66e02eb5991a'
-const PHOTO = ['63ea884027103fc56cc542d2a57951a2', '435402e52361a1759ffd6e643b0fbf98']
 const POCKET = '3c1d77b9707954369286c5c9e0c9f7f0'
 const EXP_TAU = 0.62 // seconds; measured on the original (exponential ease-out)
 const RISE_S = 4.0
@@ -45,6 +44,14 @@ export function SceneView({ scene, scale, route, idPrefix, reduced, play = false
   const rows = scene.rows.filter((r) => includeNav || r.y + r.h > 0.5)
   const pocket = rows.find((r): r is Extract<Row, { k: 'i' }> => r.k === 'i' && r.h5 === POCKET)
   const riseDy = pocket ? pocket.h * 0.954 : 0
+  // The card assembly (lace card, clip defs, photo, handwriting, date) is every row between the card image and the front
+  // pocket in document order. It moves as ONE group so printed content can never separate from the card backing.
+  const iCard = rows.findIndex((r) => r.k === 'i' && r.h5 === CARD)
+  const iPocket = rows.findIndex((r) => r.k === 'i' && r.h5 === POCKET)
+  const grouped = route === 'our-story' && iCard >= 0 && iPocket > iCard
+  const pocketRow = rows[iPocket]
+  const clipBottom = pocketRow && pocketRow.k === 'i' && pocketRow.cl ? Math.min(pocketRow.cl[3], scene.h) : scene.h
+  const group: ReactNode[] = []
 
   // entrance animations measured on the original
   useEffect(() => {
@@ -53,7 +60,7 @@ export function SceneView({ scene, scale, route, idPrefix, reduced, play = false
     const stops: { stop: () => void }[] = []
     if (play && !reduced && riseDy) {
       const ease = (t: number) => (1 - Math.exp(-(t * RISE_S) / EXP_TAU)) / (1 - Math.exp(-RISE_S / EXP_TAU))
-      el.querySelectorAll<HTMLElement>('[data-rise]').forEach((n) => {
+      el.querySelectorAll<HTMLElement>('[data-card-group]').forEach((n) => {
         stops.push(animate(n, { y: [riseDy, 0], opacity: [0, 1] }, { y: { duration: RISE_S, ease }, opacity: { duration: 0.05, ease: 'linear' } }))
       })
     }
@@ -73,6 +80,8 @@ export function SceneView({ scene, scale, route, idPrefix, reduced, play = false
   const seenHref = new Set<string>()
   const out: ReactNode[] = []
   rows.forEach((r, i) => {
+    const sink = grouped && i >= iCard && i < iPocket ? group : out
+    if (grouped && i === iCard) out.push(<div key="card-clip" className="sc sc-cardclip" style={{ left: 0, top: 0, width: scene.w, height: clipBottom }}><div data-card-group="" className="sc-cardgroup" style={{ height: clipBottom }}>{group}</div></div>)
     const o = r.o ?? 1
     if (r.k === 'b') {
       const cl = clampBox(r.cl, scene)
@@ -80,7 +89,7 @@ export function SceneView({ scene, scale, route, idPrefix, reduced, play = false
       if (cl && (cl[0] > r.x + 0.5 || cl[1] > r.y + 0.5 || cl[2] < r.x + r.w - 0.5 || cl[3] < r.y + r.h - 0.5)) {
         st.clipPath = `inset(${Math.max(0, cl[1] - r.y)}px ${Math.max(0, r.x + r.w - cl[2])}px ${Math.max(0, r.y + r.h - cl[3])}px ${Math.max(0, cl[0] - r.x)}px)`
       }
-      out.push(<div key={i} className="sc sc-box" style={st} />)
+      sink.push(<div key={i} className="sc sc-box" style={st} />)
     } else if (r.k === 't') {
       const slow = route === 'our-story' && (r.f === 'abramo' || r.f === 'rox') && r.z >= 37 && o > 0.5
       const isLetter = route === 'home' && r.f === 'abramo' && r.s.length === 1
@@ -88,13 +97,13 @@ export function SceneView({ scene, scale, route, idPrefix, reduced, play = false
       const st: CSSProperties & Record<string, any> = { left: r.x, top: r.y, height: r.h, lineHeight: px(r.h), fontFamily: FAMILY[r.f], fontSize: r.z, color: r.c, opacity: o, fontWeight: r.b ? Number(r.b) : 400, fontStyle: r.i ? 'italic' : 'normal', letterSpacing: r.l ? r.l : undefined, textDecoration: r.u ? 'underline' : undefined, textShadow: r.ts }
       if (r.r) { st.left = r.x + r.w / 2; st.top = r.y + r.h / 2; st.transform = `translate(-50%,-50%) rotate(${r.r}deg)` }
       let cls = 'sc sc-t'
+      if (grouped && i >= iCard && i < iPocket && !reduced) cls += ' cardtext'
       if (slow) { cls += ' slowfade'; st['--o'] = o; st.opacity = undefined }
       if (isLetter && !reduced) { cls += ' letter'; const n = letter++; st.animationDelay = `${(1.0 + ((n * 37) % 17) / 17 * 1.7).toFixed(2)}s` }
-      out.push(<span key={i} className={cls} style={st}>{textOverrides?.[r.s] ?? r.s}</span>)
+      sink.push(<span key={i} className={cls} style={st}>{textOverrides?.[r.s] ?? r.s}</span>)
     } else if (r.k === 'i') {
       const cl = clampBox(r.cl, scene)
       const src = `/assets/original/${r.h5}${r.e}`
-      const rise = play && (r.h5 === CARD || PHOTO.includes(r.h5))
       const imgStyle = (ox: number, oy: number, k: number): CSSProperties => {
         const cx = (r.x + r.w / 2 - ox) / k, cy = (r.y + r.h / 2 - oy) / k
         const W = r.r ? r.W / k : r.w / k, H = r.r ? r.H / k : r.h / k
@@ -109,21 +118,21 @@ export function SceneView({ scene, scale, route, idPrefix, reduced, play = false
           </div>
         )
       } else {
-        inner = <img data-rise={rise ? '' : undefined} src={src} alt="" decoding="async" draggable={false} style={{ ...imgStyle(cl ? cl[0] : 0, cl ? cl[1] : 0, 1), opacity: o, filter: r.fi }} />
+        inner = <img src={src} alt="" decoding="async" draggable={false} style={{ ...imgStyle(cl ? cl[0] : 0, cl ? cl[1] : 0, 1), opacity: o, filter: r.fi }} />
       }
-      if (cl) out.push(<div key={i} className="sc sc-clip" style={{ left: cl[0], top: cl[1], width: cl[2] - cl[0], height: cl[3] - cl[1] }}>{inner}</div>)
-      else out.push(<div key={i} className="sc sc-clip" style={{ left: 0, top: 0, width: 0, height: 0, overflow: 'visible' }}>{inner}</div>)
+      if (cl) sink.push(<div key={i} className="sc sc-clip" style={{ left: cl[0], top: cl[1], width: cl[2] - cl[0], height: cl[3] - cl[1] }}>{inner}</div>)
+      else sink.push(<div key={i} className="sc sc-clip" style={{ left: 0, top: 0, width: 0, height: 0, overflow: 'visible' }}>{inner}</div>)
     } else if (r.k === 's') {
-      out.push(<div key={i} className={`sc sc-svg ${r.w < 1 ? 'sc-svg0' : ''}`} style={{ left: r.x, top: r.y, width: r.w, height: r.h, color: r.c, opacity: o }} dangerouslySetInnerHTML={{ __html: prefixIds(r.html, idPrefix) }} />)
+      sink.push(<div key={i} className={`sc sc-svg ${r.w < 1 ? 'sc-svg0' : ''}`} style={{ left: r.x, top: r.y, width: r.w, height: r.h, color: r.c, opacity: o }} dangerouslySetInnerHTML={{ __html: prefixIds(r.html, idPrefix) }} />)
     } else if (r.k === 'f') {
-      out.push(<div key={i} className="sc sc-frame" style={{ left: r.x, top: r.y, width: r.w, height: r.h }}>{renderFrame?.(r)}</div>)
+      sink.push(<div key={i} className="sc sc-frame" style={{ left: r.x, top: r.y, width: r.w, height: r.h }}>{renderFrame?.(r)}</div>)
     } else if (r.k === 'c' && r.tag === 'A') {
       const path = r.href ? hrefMap[r.href] : undefined
       const external = r.href && /^https?:/.test(r.href)
       if (path || external) {
         const dup = r.href === '#page-1' && seenHref.has(r.href)
         if (r.href) seenHref.add(r.href)
-        out.push(
+        sink.push(
           <a key={i} className="sc sc-hit" style={{ left: r.x, top: r.y, width: r.w, height: r.h }} href={path ?? r.href} aria-label={dup ? undefined : labelFor(r) || undefined} {...(dup ? { 'aria-hidden': true, tabIndex: -1 } : {})}
             {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
             onClick={(e) => { if (path && onNavigate && !(e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0)) { e.preventDefault(); onNavigate(path) } }} />,
