@@ -14,7 +14,7 @@ data = json.loads((root / 'src/data/saumya-animesh.json').read_text())
 photos = {photo['file'] for photo in data['photos']}
 files = [file for file in dist.rglob('*') if file.is_file()]
 text = '\n'.join(file.read_text() for file in files if file.suffix in {'.css', '.js', '.html'})
-assets = set(re.findall(r'(?<!\.)/assets/[\w./-]+\.(?:webp|svg|woff2?|ics|mp3)', text))
+assets = set(re.findall(r'(?<!\.)/assets/[\w./-]+\.(?:webp|jpg|svg|woff2?|ics|mp3)', text))
 for path in photos | assets:
     output = dist / path.lstrip('/')
     if not output.is_file() or not output.stat().st_size:
