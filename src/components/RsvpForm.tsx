@@ -50,7 +50,7 @@ export function RsvpForm() {
     return (
       <div className="rf rf--done" role="status" tabIndex={-1} ref={(node) => node?.focus()} data-result="delivered">
         <h3 className="rf__h">Thank you, {draft.name.trim().split(/\s/)[0]}!</h3>
-        <p>Your RSVP has been received. {joining ? wedding.rsvp.thanksAccepted : wedding.rsvp.thanksDeclined}</p>
+        <p>Your RSVP has been received.<br />{joining ? wedding.rsvp.thanksAccepted : wedding.rsvp.thanksDeclined}</p>
       </div>
     )
   }

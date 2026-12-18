@@ -758,6 +758,20 @@ html:has(.album[open]) {
   background: var(--cream);
   overflow: visible;
 }
+.rf.rf--done {
+  text-align: center;
+  padding-block: clamp(32px, 4vw, 52px);
+  overflow-wrap: anywhere;
+  gap: 12px;
+}
+.rf--done .rf__h {
+  font: 600 clamp(30px, 3vw, 42px)/1.15 var(--display);
+  text-wrap: balance;
+}
+.rf--done p {
+  margin: 0 auto;
+  text-wrap: balance;
+}
 .rf__fields {
   border: 0;
   margin: 0;
