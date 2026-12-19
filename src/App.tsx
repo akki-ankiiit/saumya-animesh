@@ -268,8 +268,8 @@ export default function App({ music }: { music: HTMLAudioElement }) {
         gsap.timeline({ defaults: { ease: 'power2.out' } })
           .from(card, { yPercent: 20, rotation: -7, scale: 0.91, duration: 2.2 })
           .from(card, { opacity: 0, duration: 0.9 }, 0)
-          .from('.photo-window img', { scale: 1.13, duration: 3.4 }, 0)
-          .fromTo('.photo-sheen', { xPercent: -110 }, { xPercent: 110, duration: 1.8, ease: 'sine.inOut' }, 0.55)
+          .from('.lace .photo-window img', { scale: 1.13, duration: 3.4 }, 0)
+          .fromTo('.lace .photo-sheen', { xPercent: -110 }, { xPercent: 110, duration: 1.8, ease: 'sine.inOut' }, 0.55)
       }
       if (route === 'home') {
         gsap.timeline({ defaults: { ease: 'power2.out' } })
@@ -290,15 +290,21 @@ export default function App({ music }: { music: HTMLAudioElement }) {
           scrollTrigger: { trigger: calendar.querySelector('.cd'), start: 'top 91%', once: true },
         })
       }
-      const gallery = page.querySelector('.gallery')
-      if (gallery)
-        gsap.from(gallery.children, {
-          clipPath: 'inset(0 0 100% 0)',
-          stagger: 0.12,
-          duration: 0.9,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: gallery, start: 'top 88%', once: true },
+      page.querySelectorAll('.gallery button').forEach((frame, i) => {
+        const side = i % 2 ? -1 : 1
+        const sheen = frame.querySelector('.photo-sheen')!
+        gsap.set(frame, { transformPerspective: 1000 })
+        gsap.timeline({
+          delay: i * 0.08,
+          scrollTrigger: { trigger: frame, start: 'top 88%', once: true },
         })
+          .from(frame, { opacity: 0, duration: 0.55, ease: 'power2.out' }, 0)
+          .from(frame, {
+            rotationX: -55, rotation: side * 5,
+            duration: 2.2, ease: 'elastic.out(1, 0.55)',
+          }, 0)
+          .fromTo(sheen, { xPercent: -110 }, { xPercent: 110, duration: 1.8, ease: 'sine.inOut' }, 0.35)
+      })
       const night = page.querySelector('footer')
       if (night) {
         gsap.from('.jharokha', {

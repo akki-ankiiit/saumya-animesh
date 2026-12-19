@@ -96,6 +96,22 @@
       "objectPosition": "50% 46%",
       "width": 1365,
       "height": 2048
+    },
+    {
+      "file": "/assets/photographs/saumya-animesh/07-bamboo-garden.webp",
+      "role": "Our Story gallery",
+      "alt": "Saumya and Animesh standing among bamboo in pink and plum traditional attire",
+      "objectPosition": "50% 50%",
+      "width": 1175,
+      "height": 1256
+    },
+    {
+      "file": "/assets/photographs/saumya-animesh/08-palm-portrait.webp",
+      "role": "Our Story gallery",
+      "alt": "Animesh with his arm around Saumya beside a potted palm",
+      "objectPosition": "50% 50%",
+      "width": 1169,
+      "height": 1434
     }
   ],
   "rsvp": {

@@ -3,6 +3,17 @@ import { wedding } from '../data/wedding'
 
 const portraits = [wedding.photos.welcome, ...wedding.photos.gallery]
 
+function Cord() {
+  return (
+    <svg className="gallery-cord" viewBox="0 0 1000 60" fill="none" aria-hidden="true">
+      {['#875222', '#e2b978', '#fff0bc'].map((stroke, i) => (
+        <path key={stroke} d="M0 0 Q500 120 1000 0" stroke={stroke} strokeWidth={4 - i * 1.5}
+          strokeDasharray={i === 2 ? '3 2' : undefined} vectorEffect="non-scaling-stroke" />
+      ))}
+    </svg>
+  )
+}
+
 export function Gallery() {
   const strip = useRef<HTMLDivElement>(null)
   const [nearby, setNearby] = useState(false)
@@ -28,9 +39,27 @@ export function Gallery() {
   return (
     <>
       <div className="gallery" ref={strip}>
+        <Cord />
+        <Cord />
         {portraits.map((photo, i) => (
           <button type="button" aria-label={`Enlarge: ${photo.alt}`} key={photo.src} onClick={() => setIndex(i)}>
-            <img className="portrait" {...photo} src={nearby ? photo.src : undefined} decoding="async" />
+            <span className="hanging-print">
+              <svg className="frame-wire" viewBox="0 0 200 40" fill="none" aria-hidden="true">
+                <path d="M30 53 100 0 170 53" stroke="currentColor" />
+                <path d="M30 53 100 0 170 53" stroke="#ffedc1" strokeWidth="2.6" strokeLinecap="round" strokeDasharray=".2 5" />
+                <g fill="#852439" stroke="currentColor" strokeWidth="1.5">
+                  <path d="M100 8q-10 11 0 15 10-4 0-15Z" />
+                  <circle cx="100" r="7" />
+                  <circle cx="100" r="3" fill="#ffedc1" />
+                </g>
+              </svg>
+              <span className="photo-frame">
+                <span className="photo-window">
+                  <img className="portrait" {...photo} src={nearby ? photo.src : undefined} decoding="async" />
+                  <span className="photo-sheen" aria-hidden="true" />
+                </span>
+              </span>
+            </span>
           </button>
         ))}
       </div>

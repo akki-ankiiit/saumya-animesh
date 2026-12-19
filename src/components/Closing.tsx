@@ -40,7 +40,7 @@ export function Closing() {
           <path d={arch} strokeWidth="6" />
         </g>
         <g clipPath="url(#arch)">
-          <image href={wedding.photos.closing.src} x="-62" y="-64" width="484" height="726" />
+          <image href={wedding.photos.closing.src} x="-62" y="-118" width="484" height="726" />
         </g>
       </svg>
       <div className="farewell">

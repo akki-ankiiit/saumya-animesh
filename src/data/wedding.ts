@@ -75,8 +75,8 @@ export const wedding = {
     banner: photo(5),
     storyPortrait: photo(2),
     storyLandscape: photo(3),
-    closing: photo(5),
-    gallery: [photo(2), photo(3), photo(4)] as Photo[],
+    closing: photo(4),
+    gallery: [photo(2), photo(6), photo(7)] as Photo[],
   },
 
   events: data.events,
