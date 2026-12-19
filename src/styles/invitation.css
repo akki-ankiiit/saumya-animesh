@@ -425,6 +425,8 @@ footer .lotus {
   height: 100%;
   object-fit: cover;
   object-position: center bottom;
+}
+.lace .photo-window .portrait {
   scale: 1.25;
   transform-origin: center bottom;
 }
