@@ -8,6 +8,19 @@ const endOfWeddingDay = wedding.date.local
   : 0
 const pad = (n: number) => String(n).padStart(2, '0')
 
+const calendarParams = new URLSearchParams({
+  action: 'TEMPLATE',
+  text: `${wedding.siteTitle}’s wedding`,
+  // Google Calendar uses an exclusive end date for all-day events.
+  dates: '20270123/20270125',
+  ctz: wedding.date.timeZone,
+  location: `${wedding.venue.name}, ${wedding.venue.city}`,
+  details: wedding.events
+    .map(({ day, month, timeLabel, name }) => `${day} ${month} · ${timeLabel} — ${name}`)
+    .join('\n'),
+})
+const calendarUrl = `https://calendar.google.com/calendar/render?${calendarParams}`
+
 function Digit({ value }: { value: string }) {
   const reel = useRef<HTMLSpanElement>(null)
   const previous = useRef(value)
@@ -78,8 +91,8 @@ export function Countdown() {
           </div>
         ))}
       </div>
-      <a className="calendar-link" href="/assets/wedding.ics" download>
-        Save both days to calendar
+      <a className="calendar-link" href={calendarUrl} target="_blank" rel="noreferrer">
+        Save both days to Google Calendar
       </a>
     </>
   )

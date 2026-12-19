@@ -71,7 +71,6 @@ function Story() {
               <img className="portrait" fetchPriority="high" {...w.photos.card} />
               <span className="photo-sheen" aria-hidden="true" />
             </div>
-            <span className="script">{w.envelope.cardTitle}</span>
           </div>
         </div>
         <div className="copy">
@@ -271,7 +270,6 @@ export default function App({ music }: { music: HTMLAudioElement }) {
           .from(card, { opacity: 0, duration: 0.9 }, 0)
           .from('.photo-window img', { scale: 1.13, duration: 3.4 }, 0)
           .fromTo('.photo-sheen', { xPercent: -110 }, { xPercent: 110, duration: 1.8, ease: 'sine.inOut' }, 0.55)
-          .from('.lace .script', { y: 10, opacity: 0, duration: 1 }, 0.95)
       }
       if (route === 'home') {
         gsap.timeline({ defaults: { ease: 'power2.out' } })

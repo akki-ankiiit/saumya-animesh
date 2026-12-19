@@ -407,15 +407,25 @@ footer .lotus {
 }
 .photo-window {
   position: absolute;
-  inset: 12% 12% auto;
-  width: 76%;
-  height: 65%;
+  inset: 10%;
   overflow: hidden;
+  /* Follow the paper's embossed inner edge on all four sides. */
+  clip-path: polygon(
+    0 9%, 1% 6.5%, 3% 5%, 8% 3.75%, 10% 1.75%, 13% 1%,
+    41% 1%, 45% 1.25%, 48% 2.5%, 50% 4%, 52% 2.5%, 55% 1.25%, 59% 1%,
+    87% 1%, 90% 1.75%, 92% 3.75%, 97% 5%, 99% 6.5%, 100% 9%,
+    100% 44.5%, 99% 47%, 96% 49.5%, 99% 52%, 100% 54.5%,
+    100% 91%, 99% 93.5%, 97% 95%, 92% 96.25%, 90% 98.25%, 87% 99%,
+    59% 99%, 55% 98.75%, 52% 97.5%, 50% 96%, 48% 97.5%, 45% 98.75%, 41% 99%,
+    13% 99%, 10% 98.25%, 8% 96.25%, 3% 95%, 1% 93.5%, 0 91%,
+    0 54.5%, 1% 52%, 4% 49.5%, 1% 47%, 0 44.5%
+  );
 }
 .photo-window .portrait {
   height: 100%;
   object-fit: cover;
-  object-position: 50% 70%;
+  object-position: center bottom;
+  transform-origin: center bottom;
 }
 @media (prefers-reduced-motion: no-preference) {
   .photo-sheen,
@@ -454,13 +464,6 @@ footer .lotus {
       transform: translateX(35%);
     }
   }
-}
-.lace .script {
-  position: absolute;
-  bottom: 9%;
-  width: 100%;
-  font-size: 13cqw;
-  color: var(--wine);
 }
 .copy {
   max-width: 520px;
