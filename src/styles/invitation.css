@@ -425,6 +425,7 @@ footer .lotus {
   height: 100%;
   object-fit: cover;
   object-position: center bottom;
+  scale: 1.25;
   transform-origin: center bottom;
 }
 @media (prefers-reduced-motion: no-preference) {
