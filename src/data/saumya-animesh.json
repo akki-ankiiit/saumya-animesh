@@ -112,6 +112,30 @@
       "objectPosition": "50% 50%",
       "width": 1169,
       "height": 1434
+    },
+    {
+      "file": "/assets/photographs/saumya-animesh/09-palm-garden.webp",
+      "role": "Our Story hero",
+      "alt": "Saumya and Animesh smiling together among palm trees and white bougainvillea at golden hour",
+      "objectPosition": "50% 45%",
+      "width": 1400,
+      "height": 1741
+    },
+    {
+      "file": "/assets/photographs/saumya-animesh/10-curtain-portrait.webp",
+      "role": "Gallery",
+      "alt": "Saumya and Animesh in evening wear against a champagne curtain",
+      "objectPosition": "50% 45%",
+      "width": 1400,
+      "height": 2100
+    },
+    {
+      "file": "/assets/photographs/saumya-animesh/11-kiss-portrait.webp",
+      "role": "Gallery",
+      "alt": "Saumya and Animesh sharing a tender moment in a softly lit evening portrait",
+      "objectPosition": "50% 50%",
+      "width": 1400,
+      "height": 2100
     }
   ],
   "rsvp": {

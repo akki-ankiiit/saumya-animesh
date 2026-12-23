@@ -70,13 +70,14 @@ export const wedding = {
   },
 
   photos: {
-    card: photo(0),
+    card: photo(8),
     welcome: photo(1),
     banner: photo(5),
     storyPortrait: photo(2),
     storyLandscape: photo(3),
     closing: photo(4),
     gallery: [photo(2), photo(6), photo(7)] as Photo[],
+    hanging: [photo(6), photo(7), photo(10), photo(9)] as Photo[],
   },
 
   events: data.events,

@@ -601,13 +601,8 @@ footer .lotus {
   background: url('/assets/original/55f30d36a3a0295185ce66e02eb5991a.webp') center / 100% 100%;
   filter: drop-shadow(0 2px 0 #ac7d46) drop-shadow(0 10px 9px #00151c88);
 }
-.gallery button:nth-of-type(1) img {
-  transform: scale(1.45);
-  transform-origin: 46% 84%;
-}
-.gallery button:nth-of-type(2) img {
-  transform: scale(1.65);
-  transform-origin: 50% 100%;
+.gallery button:nth-of-type(n + 3) .photo-sheen {
+  display: none;
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .hanging-print { transition: transform 250ms ease; }

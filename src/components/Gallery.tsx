@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { wedding } from '../data/wedding'
 
-const portraits = [wedding.photos.welcome, ...wedding.photos.gallery]
+const portraits = wedding.photos.hanging
 
 function Cord() {
   return (
