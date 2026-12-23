@@ -1,10 +1,9 @@
-export type SectionId = 'home' | 'our-story' | 'details' | 'rsvp'
+export type SectionId = 'home' | 'our-story' | 'details'
 
 export const SECTIONS: { id: SectionId; path: string; label: string }[] = [
   { id: 'home', path: '/', label: 'Home' },
   { id: 'our-story', path: '/our-story', label: 'Our Story' },
   { id: 'details', path: '/details', label: 'Details' },
-  { id: 'rsvp', path: '/rsvp', label: 'RSVP' },
 ]
 
 export function pathToId(pathname: string): SectionId {

@@ -1,12 +1,13 @@
 import { useLayoutEffect, useRef, useState, type MouseEvent } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { Check, Copy, MapPin } from 'lucide-react'
 import { Petals } from './components/Petals'
 import { Artwork, Lotus } from './components/Artwork'
 import { Countdown } from './components/Countdown'
+import { Celebration } from './components/Celebration'
 import { Closing } from './components/Closing'
 import { Gallery } from './components/Gallery'
-import { RsvpForm } from './components/RsvpForm'
 import { wedding as w } from './data/wedding'
 import { routeFromPath, ROUTE_PATHS, type Route } from './lib/scenes'
 import { usePrefersReducedMotion } from './lib/hooks'
@@ -18,7 +19,7 @@ import './styles/invitation.css'
 
 installRestrictedFonts()
 gsap.registerPlugin(ScrollTrigger)
-const titles = { home: 'Home', 'our-story': 'Our Story', details: 'Details', rsvp: 'RSVP' }
+const titles = { home: 'Home', 'our-story': 'Our Story', details: 'Details' }
 const place = `${w.venue.name}, ${w.venue.city}`
 
 function Cover() {
@@ -31,9 +32,10 @@ function Cover() {
           <span className="paper-light" aria-hidden="true" />
           <div className="ink">
             <Lotus />
-            <h1>{w.siteTitle.toUpperCase()}</h1>
+            <h1>{w.siteTitle}</h1>
             <span className="script">{w.envelope.script}</span>
           </div>
+          <span className="letter-date">{w.date.display}</span>
           <div className="wax">
             <img src="/assets/champagne-wax.webp" alt="" width="799" height="782" />
             <span className="wax-light" aria-hidden="true" />
@@ -45,7 +47,7 @@ function Cover() {
             </div>
           </div>
         </div>
-        <span className="open">CLICK TO OPEN</span>
+        <span className="open">{w.envelope.sealLabel}</span>
       </a>
     </section>
   )
@@ -78,14 +80,19 @@ function Story() {
           <h1>{w.siteTitle}</h1>
           <p className="script">are getting married</p>
           <p>{w.welcomeNote}</p>
+          <ul className="parents">
+            {w.parents.map((p) => (
+              <li key={p.child}>
+                <span>{p.child}, {p.relation.toLowerCase()}</span>
+                <strong>{p.names}</strong>
+              </li>
+            ))}
+          </ul>
           <p>
             <span>{w.date.display}</span>
             <br />
             {place}
           </p>
-          <a className="action" href="/rsvp">
-            RSVP
-          </a>
         </div>
       </section>
       <Calendar />
@@ -110,27 +117,29 @@ function Timeline() {
             </div>
             <div className="track" aria-hidden="true">
               <i />
-              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.7">
-                <path
-                  id={event.id}
-                  d="M16 28C13 25 2 18 2 11A7.5 7.5 0 0 1 16 7A7.5 7.5 0 0 1 30 11C30 18 19 25 16 28Z"
-                />
-                <use href={`#${event.id}`} fill="currentColor" />
-              </svg>
+              <Celebration id={event.id} />
             </div>
             <strong>{event.name}</strong>
           </li>
         ))}
       </ol>
-      <p>{place}</p>
-      <a className="action" href="/rsvp">
-        Send your RSVP
+      <a className="venue-link" href={w.venue.mapUrl} target="_blank" rel="noreferrer">
+        <MapPin size={18} aria-hidden="true" />{place}
       </a>
     </section>
   )
 }
 
 function Details() {
+  const [copyState, setCopyState] = useState<'ready' | 'copied' | 'manual'>('ready')
+  async function copyVenue() {
+    try {
+      await navigator.clipboard.writeText(`${place} — ${w.venue.mapUrl}`)
+      setCopyState('copied')
+    } catch {
+      setCopyState('manual')
+    }
+  }
   return (
     <>
       <section className="wine venue">
@@ -139,49 +148,25 @@ function Details() {
         <h1>{w.venue.name}</h1>
         <div className="script">{w.venue.city}</div>
         <p>{w.date.display}</p>
-        <a href={w.venue.mapUrl} className="action" target="_blank" rel="noreferrer">
-          View map
-        </a>
+        <div className="venue-actions">
+          <a href={w.venue.mapUrl} className="action" target="_blank" rel="noreferrer">
+            <MapPin size={18} aria-hidden="true" /> View map
+          </a>
+          <button type="button" onClick={copyVenue} aria-live="polite">
+            {copyState === 'copied' ? <Check size={18} aria-hidden="true" /> : <Copy size={18} aria-hidden="true" />}
+            {copyState === 'copied' ? 'Link copied' : 'Copy location'}
+          </button>
+        </div>
+        {copyState === 'manual' && <p role="status">Copy this map link: <span className="map-url">{w.venue.mapUrl}</span></p>}
       </section>
       <Calendar />
       <Timeline />
       <section className="travel">
         <h2>Stay &amp; travel</h2>
         <p>
-          All four celebrations will take place at {place}. If you’re travelling to join us, please let us know
-          when you RSVP how many rooms you’ll need and for which nights.
+          All four celebrations will take place at {place}. If you need a room, please let our families know
+          which nights you’ll be staying.
         </p>
-      </section>
-    </>
-  )
-}
-
-function Reply() {
-  return (
-    <>
-      <section className="wine reply">
-        <Artwork />
-        <Lotus />
-        <h1>Kindly respond</h1>
-        <p>{w.guestMessage}</p>
-        <RsvpForm />
-      </section>
-      <section className="questions">
-        <h2>Guest questions</h2>
-        <details>
-          <summary>When is the wedding ceremony?</summary>
-          <p>Join us for the Pheras at 11:00 AM IST on 24th January 2027 at {place}.</p>
-        </details>
-        <details>
-          <summary>When and where are we celebrating?</summary>
-          <p>
-            {w.details.intro} <a href="/details">View the wedding timeline and map.</a>
-          </p>
-        </details>
-        <details>
-          <summary>Can I attend just one day?</summary>
-          <p>Yes. Select the day you can join us, then choose the events you’ll attend.</p>
-        </details>
       </section>
     </>
   )
@@ -325,16 +310,9 @@ export default function App({ music }: { music: HTMLAudioElement }) {
         scrollTrigger: { trigger: list, start: 'top 64%', end: 'bottom 64%', scrub: 0.45 },
       })
       list.querySelectorAll('li').forEach((row, i) => {
-        const heart = row.querySelector('svg')!
         sequence
           .from(row.querySelector('i'), { scaleY: 0, transformOrigin: 'top', duration: 1, ease: 'none' }, i)
-          .fromTo(
-            heart.querySelector('use'),
-            { clipPath: 'inset(100% 0 0 0)' },
-            { clipPath: 'inset(0% 0 0 0)', duration: 0.42, ease: 'none' },
-            i + 0.29,
-          )
-          .to(heart, { scale: 1.22, duration: 0.2, yoyo: true, repeat: 1 }, i + 0.38)
+          .from(row.querySelector('svg'), { scale: .91, rotation: -6, duration: .45, ease: 'power2.out' }, i + .12)
       })
     }, page)
     const observer = new ResizeObserver(() => ScrollTrigger.refresh())
@@ -392,10 +370,8 @@ export default function App({ music }: { music: HTMLAudioElement }) {
           <Cover />
         ) : route === 'our-story' ? (
           <Story />
-        ) : route === 'details' ? (
-          <Details />
         ) : (
-          <Reply />
+          <Details />
         )}
         {route !== 'home' && <Closing />}
       </main>

@@ -10,16 +10,16 @@ export type Row =
   | (RowBase & { k: 'c'; tag: string; href?: string; type?: string; ph?: string; name?: string; id?: string; aria?: string })
 
 export interface Scene { w: number; vh: number; h: number; top: number; ch: number; rows: Row[] }
-export type Route = 'home' | 'our-story' | 'details' | 'rsvp'
+export type Route = 'home' | 'our-story' | 'details'
 
-export const ROUTE_PATHS: Record<Route, string> = { home: '/', 'our-story': '/our-story', details: '/details', rsvp: '/rsvp' }
+export const ROUTE_PATHS: Record<Route, string> = { home: '/', 'our-story': '/our-story', details: '/details' }
 export const routeFromPath = (p: string): Route => {
   const c = p.replace(/\/+$/, '') || '/'
   return (Object.entries(ROUTE_PATHS).find(([, v]) => v === c)?.[0] as Route) ?? 'home'
 }
 /** Canva's own anchors map onto the real paths the original site pushes. */
 export const HREF_TO_PATH: Record<string, string> = {
-  '#page-PBxTVyp5yqN3jP5D': '/', '#page-PB5G9T3TBBYG00hs': '/our-story', '#page-PBR9lwGqVFZvz7bg': '/details', '#page-PBZ59R65nn7kD4Hc': '/rsvp', '#page-1': '/our-story',
+  '#page-PBxTVyp5yqN3jP5D': '/', '#page-PB5G9T3TBBYG00hs': '/our-story', '#page-PBR9lwGqVFZvz7bg': '/details', '#page-1': '/our-story',
 }
 
 export const sampleFor = (vw: number): number => SAMPLE_WIDTHS.reduce<number>((acc, s) => (vw >= s ? s : acc), SAMPLE_WIDTHS[0])

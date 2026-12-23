@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { wedding } from '../data/wedding'
 
 const portraits = wedding.photos.hanging
@@ -15,17 +15,6 @@ function Cord() {
 }
 
 export function Gallery() {
-  const strip = useRef<HTMLDivElement>(null)
-  const [nearby, setNearby] = useState(false)
-  useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return
-      setNearby(true)
-      observer.disconnect()
-    }, { rootMargin: '600px' })
-    observer.observe(strip.current!)
-    return () => observer.disconnect()
-  }, [])
   const dialog = useRef<HTMLDialogElement>(null)
   const touch = useRef<{ x: number; y: number } | null>(null)
   const [index, setIndex] = useState<number | null>(null)
@@ -38,7 +27,7 @@ export function Gallery() {
   }
   return (
     <>
-      <div className="gallery" ref={strip}>
+      <div className="gallery">
         <Cord />
         <Cord />
         {portraits.map((photo, i) => (
@@ -55,7 +44,7 @@ export function Gallery() {
               </svg>
               <span className="photo-frame">
                 <span className="photo-window">
-                  <img className="portrait" {...photo} src={nearby ? photo.src : undefined} decoding="async" />
+                  <img className="portrait" {...photo} loading="lazy" decoding="async" />
                   <span className="photo-sheen" aria-hidden="true" />
                 </span>
               </span>

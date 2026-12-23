@@ -44,6 +44,11 @@ export const wedding = {
     joiner: '&',
   },
 
+  parents: [
+    { child: 'Saumya', relation: 'Daughter of', names: 'Smt. Shraddha & Pravin Mishra' },
+    { child: 'Animesh', relation: 'Son of', names: 'Smt. Seema & Akhilesh Pathak' },
+  ],
+
   /** Local start of the Pheras in Bilaspur. */
   date: {
     local: data.countdownTarget as string | null,
@@ -133,30 +138,6 @@ export const wedding = {
   registry: { eyebrow: '', heading: '', text: '', links: [] as { label: string; url: string }[] },
   accommodation: { eyebrow: '', heading: '', text: '', items: [] as { name: string; note: string; url: string }[] },
   story: { pullQuote: '', eyebrow: '', heading: '', chapters: [] as { title: string; paragraphs: string[] }[] },
-
-  rsvp: {
-    eyebrow: 'Kindly reply',
-    heading: 'RSVP',
-    intro: data.guestMessage,
-    allowPlusOne: true,
-    maxMessageLength: 500,
-    maxGuests: 10,
-    labels: {
-      name: 'Full name',
-      attending: 'Will you be joining us?',
-      yes: 'Joyfully accepts',
-      no: 'Regretfully declines',
-      plusOne: 'I will bring a guest',
-      plusOneName: 'Guest full name',
-      dietary: 'Dietary requirements',
-      dietaryHint: 'Allergies, vegetarian, vegan or anything else we should know.',
-      message: 'A message for Saumya & Animesh',
-      optional: 'optional',
-      submit: 'Submit RSVP',
-    },
-    thanksAccepted: data.closing,
-    thanksDeclined: 'We will miss you, and thank you for letting us know.',
-  },
 
   faq: { eyebrow: 'Questions', heading: 'Good to know', items: [] as { q: string; a: string }[] },
 

@@ -4,7 +4,7 @@ import { HREF_TO_PATH } from '../lib/scenes'
 
 /** The original's top bar (50 px) rendered from the measured home-page navigation rows. */
 export function OriginalNav({ scene, vw, active, onNavigate, reduced }: { scene: Scene; vw: number; active: Route; onNavigate: (p: string) => void; reduced: boolean }) {
-  const label: Record<string, Route> = { Home: 'home', 'Our Story': 'our-story', Details: 'details', RSVP: 'rsvp' }
+  const label: Record<string, Route> = { Home: 'home', 'Our Story': 'our-story', Details: 'details' }
   const navScene: Scene = {
     ...scene,
     h: 50,

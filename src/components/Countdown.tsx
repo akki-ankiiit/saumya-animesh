@@ -91,9 +91,9 @@ export function Countdown() {
           </div>
         ))}
       </div>
-      <a className="calendar-link" href={calendarUrl} target="_blank" rel="noreferrer">
-        Save both days to Google Calendar
-      </a>
+      <div className="calendar-options">
+        <a href={calendarUrl} target="_blank" rel="noreferrer">Save both days to Google Calendar</a>
+      </div>
     </>
   )
 }

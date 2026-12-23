@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the current invitation's production assets and separate guest/admin budgets."""
+"""Check the current invitation's production assets and bundle budgets."""
 import json
 import re
 from pathlib import Path
@@ -33,10 +33,9 @@ if re.search(r'paperlovedigitalco|canva-embed|tickcounter\.com', text, re.I):
 if not any('lora-400.woff2' in path for path in assets):
     errors.append('Missing local Lora font')
 
-# Supabase and PDF export load separately and are not part of the guest entry bundle.
 for name, group, limit in [
     ('Guest entry and shared runtime', [f for f in files if re.match(r'(invitation|Artwork|index|rolldown-runtime)-.*\.js$', f.name)], 410),
-    ('All routes including admin exports', files, 8192),
+    ('All routes', files, 8192),
 ]:
     size = sum(f.stat().st_size for f in group) / 1024
     print(f'{name}: {size:.0f} KiB')

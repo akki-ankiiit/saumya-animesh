@@ -1,4 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 580" fill="none" stroke="#e4b779" stroke-width="1.4">
+ <style>
+  @media (prefers-reduced-motion: no-preference) {
+   .sway { animation: breeze 3.4s ease-in-out infinite alternate; }
+   .small { animation-duration: 2.8s; animation-delay: -1.8s; }
+   .low { animation-delay: -2.2s; }
+  }
+  @keyframes breeze {
+   from { transform: rotate(-5deg) scaleY(.97); }
+   to { transform: rotate(5deg) scaleY(1.03); }
+  }
+ </style>
  <defs>
   <linearGradient id="pink" x2=".3" y2="1"><stop stop-color="#fff1d6"/><stop offset=".46" stop-color="#f3a49b"/><stop offset="1" stop-color="#ac3850"/></linearGradient>
   <linearGradient id="jade" x2=".6" y2="1"><stop stop-color="#78917b"/><stop offset="1" stop-color="#183e41"/></linearGradient>
@@ -17,7 +28,8 @@
  <path stroke-width="3" d="M30 605C176 408 0 332 82 174M-10 595Q164 491 173 366M130 614Q21 425-30 372M71 600Q89 528 235 505M16 599Q185 439 39 280"/>
  <use href="#sprig" transform="translate(39 237) rotate(-12)"/><use href="#sprig" transform="translate(160 475) rotate(36)"/><use href="#sprig" transform="translate(206 573) rotate(64)"/>
  <use href="#leaf" transform="translate(19 372) rotate(-34) scale(1.32)"/><use href="#leaf" transform="translate(88 488) rotate(22)"/>
- <use href="#bloom" transform="translate(82 174) rotate(18) scale(.94)"/><use href="#bloom" transform="translate(173 366) rotate(22) scale(.7)"/>
+ <g transform="translate(82 174) rotate(18) scale(.94)"><use class="sway" href="#bloom"/></g>
+ <g transform="translate(173 366) rotate(22) scale(.7)"><use class="sway small" href="#bloom"/></g>
  <use href="#leaf" transform="translate(238 539) rotate(29) scale(.82)"/><use href="#leaf" transform="translate(59 583) rotate(-23) scale(1.4)"/>
- <use href="#bloom" transform="translate(134 570) rotate(13) scale(1.05)"/>
+ <g transform="translate(134 570) rotate(13) scale(1.05)"><use class="sway low" href="#bloom"/></g>
 </svg>
