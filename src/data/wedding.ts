@@ -80,7 +80,7 @@ export const wedding = {
     banner: photo(5),
     storyPortrait: photo(2),
     storyLandscape: photo(3),
-    closing: photo(4),
+    closing: photo(11),
     gallery: [photo(2), photo(6), photo(7)] as Photo[],
     hanging: [photo(6), photo(7), photo(10), photo(9)] as Photo[],
   },

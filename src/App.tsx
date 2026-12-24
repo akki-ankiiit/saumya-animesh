@@ -292,13 +292,6 @@ export default function App({ music }: { music: HTMLAudioElement }) {
       })
       const night = page.querySelector('footer')
       if (night) {
-        gsap.from('.jharokha', {
-          y: 24,
-          opacity: 0,
-          duration: 1,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: night, start: 'top 92%', once: true },
-        })
         gsap
           .timeline({ scrollTrigger: { trigger: night, start: 'top bottom', end: 'bottom bottom', scrub: 0.6 } })
           .from('.moon', { y: 100, opacity: 0.25, duration: 1, ease: 'none' }, 0)
