@@ -32,14 +32,24 @@ export function revealText(page: HTMLElement) {
 
   page.querySelectorAll('.schedule li').forEach((row) => {
     const pair = row.querySelectorAll('.moment, strong')
-    gsap.from(pair, {
+    const entrance = gsap.timeline({
+      scrollTrigger: { trigger: row, start: 'center 90%', once: true },
+    })
+    entrance.from(pair, {
       x: (i) => i ? 14 : -14,
       opacity: 0,
       duration: .68,
       stagger: .08,
       ease: 'power3.out',
       clearProps: 'opacity,transform',
-      scrollTrigger: { trigger: row, start: 'center 90%', once: true },
     })
+    const note = row.querySelector('.dress-note')
+    if (note) {
+      entrance
+        .from(note.querySelector('img'), {
+          opacity: 0, scaleX: .55, scaleY: .7, duration: 1.15, ease: 'power2.out', clearProps: 'opacity,transform',
+        }, .12)
+        .from(note.querySelector('span'), { opacity: 0, y: 5, duration: .55, ease: 'power2.out' }, .36)
+    }
   })
 }

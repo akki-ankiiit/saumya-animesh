@@ -24,14 +24,15 @@
       "day": 23,
       "month": "January",
       "timeLabel": "Morning",
-      "name": "Haldi & Pool Party"
+      "name": "Haldi & Pool Party",
+      "note": "Colour theme Yellow"
     },
     {
       "id": "sangeet-after-party",
       "day": 23,
       "month": "January",
       "timeLabel": "Evening",
-      "name": "Sangeet & After Party"
+      "name": "Sangeet"
     },
     {
       "id": "pheras",
@@ -45,7 +46,7 @@
       "day": 24,
       "month": "January",
       "timeLabel": "Evening",
-      "name": "Reception"
+      "name": "Reception & After Party"
     }
   ],
   "photos": [

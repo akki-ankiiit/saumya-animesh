@@ -16,7 +16,7 @@ const calendarParams = new URLSearchParams({
   ctz: wedding.date.timeZone,
   location: `${wedding.venue.name}, ${wedding.venue.city}`,
   details: wedding.events
-    .map(({ day, month, timeLabel, name }) => `${day} ${month} · ${timeLabel} — ${name}`)
+    .map(({ day, month, timeLabel, name, note }) => `${day} ${month} · ${timeLabel} — ${name}${note ? ` (${note})` : ''}`)
     .join('\n'),
 })
 const calendarUrl = `https://calendar.google.com/calendar/render?${calendarParams}`

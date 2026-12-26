@@ -59,7 +59,9 @@ test.describe('content', () => {
   test('all four events, both dates and the venue are exact; no sample content remains', async ({ page }) => {
     await page.goto('/our-story'); await settle(page)
     const story = await page.locator('main').innerText()
-    for (const t of ['Haldi & Pool Party', 'Sangeet & After Party', 'Pheras', 'Reception', 'Grand Lotus, Bilaspur']) expect(story).toContain(t)
+    for (const t of ['Haldi & Pool Party', 'Colour theme Yellow', 'Sangeet', 'Pheras', 'Reception', 'Grand Lotus, Bilaspur']) expect(story).toContain(t)
+    expect(story).not.toContain('Sangeet & After Party')
+    expect(story).toContain('Reception & After Party')
     await page.goto('/details'); await settle(page)
     const details = await page.locator('main').innerText()
     for (const t of ['Haldi', 'Sangeet', 'Pheras', 'Reception', 'Grand Lotus', '23rd & 24th']) expect(details).toContain(t)

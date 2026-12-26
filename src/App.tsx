@@ -120,6 +120,12 @@ function Timeline() {
               <Celebration id={event.id} />
             </div>
             <strong>{event.name}</strong>
+            {event.note && (
+              <span className="dress-note">
+                <img src="/assets/haldi-wash.webp" alt="" />
+                <span>{event.note}</span>
+              </span>
+            )}
           </li>
         ))}
       </ol>
